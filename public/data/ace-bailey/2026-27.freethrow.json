@@ -4,22 +4,22 @@
     "player": "Ace Bailey",
     "playerId": 1642846,
     "season": "2026-27",
-    "dataThrough": "2026-11-23",
-    "gamesIncluded": 19,
-    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-11-25T063009.json",
-    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-11-25T063009.json",
-    "leagueTotalsPullDate": "2026-11-25",
-    "seasonFga": 229,
-    "seasonPoints": 253,
-    "seasonFtm": 18,
-    "seasonFta": 23,
+    "dataThrough": "2026-11-27",
+    "gamesIncluded": 20,
+    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-11-29T063011.json",
+    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-11-29T063011.json",
+    "leagueTotalsPullDate": "2026-11-29",
+    "seasonFga": 237,
+    "seasonPoints": 261,
+    "seasonFtm": 19,
+    "seasonFta": 25,
     "technicalFtm": 0,
     "technicalFta": 0,
     "splitFtm": 0,
     "splitFta": 0,
-    "totalTrips": 13,
+    "totalTrips": 14,
     "tripClassCounts": {
-      "shootingFoul2": 6,
+      "shootingFoul2": 7,
       "shootingFoul3": 0,
       "bonus": 2,
       "andOne": 4,
@@ -29,8 +29,8 @@
       "clearPath": 0,
       "fouledDuringMake": 0
     },
-    "gamesExpected": 19,
-    "gamesLoaded": 19,
+    "gamesExpected": 20,
+    "gamesLoaded": 20,
     "sourceGames": [
       {
         "gameId": "0022600028",
@@ -46,6 +46,11 @@
         "gameId": "0022600049",
         "playByPlayPullDate": "2026-11-23",
         "boxScorePullDate": "2026-11-23"
+      },
+      {
+        "gameId": "0022600072",
+        "playByPlayPullDate": "2026-11-27",
+        "boxScorePullDate": "2026-11-27"
       },
       {
         "gameId": "0022600089",
@@ -167,6 +172,15 @@
       "shotId": null
     },
     {
+      "gameId": "0022600072",
+      "period": 3,
+      "clock": "PT06M59.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
       "gameId": "0022600100",
       "period": 3,
       "clock": "PT10M47.00S",
@@ -249,9 +263,9 @@
     }
   ],
   "leagueBaseline": {
-    "ftm": 9796,
-    "fta": 12571,
-    "fga": 45385,
-    "points": 58552
+    "ftm": 10561,
+    "fta": 13578,
+    "fga": 49412,
+    "points": 63483
   }
 }

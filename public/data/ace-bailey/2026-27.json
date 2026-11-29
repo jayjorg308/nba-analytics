@@ -5,14 +5,14 @@
     "playerId": 1642846,
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "pullDate": "2026-11-25",
-    "dataThrough": "2026-11-23",
-    "gamesIncluded": 19,
-    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-11-25T063009-discovery.json",
-    "totalShots": 229,
+    "pullDate": "2026-11-29",
+    "dataThrough": "2026-11-27",
+    "gamesIncluded": 20,
+    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-11-29T063011-discovery.json",
+    "totalShots": 237,
     "zoneConflictsDropped": 0,
-    "usagePct": 0.199,
-    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-11-25T063009.json"
+    "usagePct": 0.197,
+    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-11-29T063011.json"
   },
   "shots": [
     {
@@ -644,6 +644,150 @@
       "distanceFt": 23,
       "locX": -238,
       "locY": 11
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 17,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 1,
+      "minutesRemaining": 11,
+      "secondsRemaining": 3,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "16-24 ft",
+      "distanceFt": 18,
+      "locX": 181,
+      "locY": 29
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 47,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 1,
+      "minutesRemaining": 8,
+      "secondsRemaining": 15,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": -106,
+      "locY": 231
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 59,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 1,
+      "minutesRemaining": 7,
+      "secondsRemaining": 5,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Right Corner 3",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 23,
+      "locX": 233,
+      "locY": 49
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 265,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 2,
+      "minutesRemaining": 4,
+      "secondsRemaining": 39,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Right Side Center(RC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": 233,
+      "locY": 107
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 275,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 2,
+      "minutesRemaining": 3,
+      "secondsRemaining": 52,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 23,
+      "locX": -237,
+      "locY": -9
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 342,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 3,
+      "minutesRemaining": 11,
+      "secondsRemaining": 30,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 1,
+      "locX": 11,
+      "locY": 8
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 591,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 4,
+      "minutesRemaining": 5,
+      "secondsRemaining": 54,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 4,
+      "locX": -40,
+      "locY": 14
+    },
+    {
+      "gameId": "0022600072",
+      "gameEventId": 632,
+      "gameDate": "2026-11-27",
+      "opponent": "DEN",
+      "home": true,
+      "period": 4,
+      "minutesRemaining": 2,
+      "secondsRemaining": 33,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 23,
+      "locX": -239,
+      "locY": 0
     },
     {
       "gameId": "0022600089",
@@ -4142,56 +4286,56 @@
     {
       "grain": "basic",
       "zone": "Restricted Area",
-      "fga": 12753,
-      "fgm": 8417
+      "fga": 13999,
+      "fgm": 9236
     },
     {
       "grain": "basic",
       "zone": "In The Paint (Non-RA)",
-      "fga": 8677,
-      "fgm": 3836
+      "fga": 9477,
+      "fgm": 4194
     },
     {
       "grain": "basic",
       "zone": "Mid-Range",
-      "fga": 4653,
-      "fgm": 1866
+      "fga": 5089,
+      "fgm": 2045
     },
     {
       "grain": "basic",
       "zone": "Left Corner 3",
-      "fga": 2886,
-      "fgm": 1048
+      "fga": 3149,
+      "fgm": 1142
     },
     {
       "grain": "basic",
       "zone": "Right Corner 3",
-      "fga": 2535,
-      "fgm": 923
+      "fga": 2774,
+      "fgm": 1003
     },
     {
       "grain": "basic",
       "zone": "Above the Break 3",
-      "fga": 14409,
-      "fgm": 5051
+      "fga": 15770,
+      "fgm": 5489
     },
     {
       "grain": "basic",
       "zone": "Backcourt",
-      "fga": 9,
+      "fga": 10,
       "fgm": 7
     },
     {
       "grain": "midRangeBand",
       "band": "8-16 ft",
-      "fga": 2558,
-      "fgm": 1045
+      "fga": 2813,
+      "fgm": 1159
     },
     {
       "grain": "midRangeBand",
       "band": "16-24 ft",
-      "fga": 2095,
-      "fgm": 821
+      "fga": 2276,
+      "fgm": 886
     }
   ]
 }
