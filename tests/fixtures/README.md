@@ -2,9 +2,11 @@
 
 The committed handshake between the Python derive steps and the TypeScript
 payload contracts (see ADR-0007, ADR-0030). `data/` is gitignored; these
-fixtures are not. There are four independent golden contracts — the shot,
-creation, shot-context, and free-throw payloads version on different clocks
-(ADR-0030/0032/0053), so each has its own fixtures and schema version.
+fixtures are not. There are six independent golden contracts — the shot,
+creation, shot-context, free-throw, team shot, and game payloads version on
+different clocks (ADR-0030/0032/0053/0082/0088), so each has its own fixtures
+and schema version. The season index's golden sits beside the game payload's
+and is regenerated with it.
 
 ## Shot payload (ADR-0007; schema v5 — frontier metadata added by ADR-0058, usage metadata by ADR-0069)
 
@@ -127,10 +129,13 @@ creation, shot-context, and free-throw payloads version on different clocks
 
 - `ingestion/test_derive_payload.py` asserts `derive(truncated) == golden`;
   `ingestion/test_derive_creation.py`, `ingestion/test_derive_shot_context.py`,
-  and `ingestion/test_derive_freethrow.py` do the same for their pairs.
+  `ingestion/test_derive_freethrow.py`, and
+  `ingestion/test_derive_team_payload.py` do the same for their pairs. The
+  game payload's handshake is its own section, below.
 - `src/domain/payload.test.ts`, `src/domain/creationPayload.test.ts`,
-  `src/domain/shotContextPayload.test.ts`, and
-  `src/domain/freethrowPayload.test.ts` assert each golden strict-parses
+  `src/domain/shotContextPayload.test.ts`,
+  `src/domain/freethrowPayload.test.ts`, and
+  `src/domain/teamShotPayload.test.ts` assert each golden strict-parses
   through its Zod schema (unknown keys rejected).
 
 Any payload-shape change on either side breaks one of the suites until the
@@ -140,7 +145,8 @@ payload out. Bump the schema version on any breaking change (shot:
 `ingestion/derive_payload.py` + `src/domain/payload.ts`; creation:
 `ingestion/derive_creation.py` + `src/domain/creationPayload.ts`; context:
 `ingestion/derive_shot_context.py` + `src/domain/shotContextPayload.ts`;
-free throw: `ingestion/derive_freethrow.py` + `src/domain/freethrowPayload.ts`).
+free throw: `ingestion/derive_freethrow.py` + `src/domain/freethrowPayload.ts`;
+team shot: `ingestion/team_payload.py` + `src/domain/teamShotPayload.ts`).
 
 ## Game payload (ADR-0088; schema v1 — both teams, one file per game)
 

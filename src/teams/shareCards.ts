@@ -114,12 +114,15 @@ export function gamePageMeta(team: TeamConfig, season: string, row: IndexGame): 
   const date = formatGameDate(row.gameDate)
   const matchup = formatMatchup(row.opponent, row.home)
   const score = `${row.teamScore > row.opponentScore ? 'W' : 'L'} ${row.teamScore}–${row.opponentScore}`
+  // The alt text names what the card draws: the photograph stands where the
+  // court would (ADR-0094).
+  const imageAlt = gamePhotoOf(row.slug) === undefined ? REPORT_COPY.shareImageAlt : REPORT_COPY.sharePhotoImageAlt
   return {
     // Mirrors the card page's runtime document.title.
     title: `${team.name} ${score} ${matchup} · ${date}`,
     description: REPORT_COPY.shareDescription(team.name, date, matchup),
     imageUrl: `${SITE_ORIGIN}/${gameCardPath(team, row.slug)}`,
-    imageAlt: REPORT_COPY.shareImageAlt(team.name, score, date, matchup),
+    imageAlt: imageAlt(team.name, score, date, matchup),
     url: `${SITE_ORIGIN}/${team.slug}/${row.slug}`,
     preloadPaths: gamePreloadPaths(team, season, row.gameId),
   }

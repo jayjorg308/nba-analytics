@@ -8,7 +8,8 @@
 // without an og:url. The player season pages (ADR-0095) show their season's
 // card under their own title and og:url, one page per shooter, each landing
 // on the route that renders him. A player's night (ADR-0096) shows its
-// game's card, one page per appearance.
+// game's card, one page per appearance. A card's alt text names what that
+// card draws, the game's court or its photograph (ADR-0094).
 
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -21,6 +22,8 @@ import { parseTeamSeasonIndex } from '../domain/teamSeasonIndex'
 import { parseTeamShotPayload } from '../domain/teamShotPayload'
 import { formatSignedGap } from '../format'
 import { heroPageHtml, rootPageHtml, SITE_ORIGIN } from '../heroes/socialCards'
+import { PHOTO_MARKER_KEY, pngText } from './gamePhotoAuthoring'
+import { GAME_PHOTOS } from './gamePhotos'
 import { publishedSeasons, TEAMS_ROOT } from './published'
 import { utahJazz, TEAMS } from './registry'
 import {
@@ -49,6 +52,18 @@ describe('gamePageMeta', () => {
     expect(meta.imageUrl).toBe(`${SITE_ORIGIN}/social-cards/jazz/2026-01-03-gsw.png`)
     expect(meta.title).toBe('Utah Jazz L 30–39 @ GSW · Jan 3, 2026')
     expect(meta.description).not.toContain('—')
+  })
+
+  it('describes the card it points at: the game’s court, or its photograph (ADR-0094)', () => {
+    expect(meta.imageAlt).toBe('Utah Jazz report card, L 30–39 @ GSW, Jan 3, 2026, with the game’s shot chart')
+    const slug = Object.keys(GAME_PHOTOS)[0]!
+    const photographed = { ...row, slug }
+    expect(gamePageMeta(utahJazz, '2026-27', photographed).imageAlt).toBe(
+      'Utah Jazz report card, L 30–39 @ GSW, Jan 3, 2026, with a photograph from the game',
+    )
+    // A player's night shows the same card, so it says the same thing.
+    const player = row.players[0]!
+    expect(nightPageMeta(utahJazz, '2026-27', photographed, player).imageAlt).toContain('with a photograph from the game')
   })
 
   it('preloads exactly what the card page fetches at boot', () => {
@@ -270,7 +285,12 @@ describe('gameCardSpec', () => {
 const published = TEAMS.flatMap((team) =>
   publishedSeasons(team).flatMap((season) => {
     const file = path.join(TEAMS_ROOT, team.tricode.toLowerCase(), season, 'index.json')
-    return parseTeamSeasonIndex(JSON.parse(readFileSync(file, 'utf-8'))).games.map((g) => ({ team, slug: g.slug }))
+    return parseTeamSeasonIndex(JSON.parse(readFileSync(file, 'utf-8'))).games.map((g) => ({
+      team,
+      season,
+      row: g,
+      slug: g.slug,
+    }))
   }),
 )
 
@@ -282,6 +302,16 @@ describe.skipIf(published.length === 0)('committed game cards (one per published
       const png = readFileSync(card)
       expect(png.readUInt32BE(16), slug).toBe(1200)
       expect(png.readUInt32BE(20), slug).toBe(630)
+    }
+  })
+
+  it('are described as drawn: a photograph exactly where the card carries one', () => {
+    for (const { team, season, row, slug } of published) {
+      const card = readFileSync(path.resolve(process.cwd(), 'public', gameCardPath(team, slug)))
+      const drawnWithPhoto = pngText(card, PHOTO_MARKER_KEY) !== undefined
+      const alt = gamePageMeta(team, season, row).imageAlt
+      expect(alt.includes('photograph'), slug).toBe(drawnWithPhoto)
+      expect(alt.includes('shot chart'), slug).toBe(!drawnWithPhoto)
     }
   })
 })

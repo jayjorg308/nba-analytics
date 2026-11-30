@@ -186,8 +186,13 @@ export const REPORT_COPY = {
   // The emitted share page's meta (the ADR-0067 pattern at game grain).
   shareDescription: (team: string, date: string, matchup: string) =>
     `${team} report card, ${date} ${matchup}. Shot diet and conversion against the league as it stood that day, both teams on the same terms.`,
+  // Two forms because the card has two: the game's court, or its photograph
+  // in the court's place (ADR-0094). The photograph is named, not described:
+  // its authored alt text covers the whole frame, and the card crops it.
   shareImageAlt: (team: string, score: string, date: string, matchup: string) =>
     `${team} report card, ${score} ${matchup}, ${date}, with the game’s shot chart`,
+  sharePhotoImageAlt: (team: string, score: string, date: string, matchup: string) =>
+    `${team} report card, ${score} ${matchup}, ${date}, with a photograph from the game`,
   noSuchGame: (team: string, segment: string) => `No ${team} game on file for ${segment}.`,
   seasonNotOnFile: (team: string, segment: string) => `No ${team} season on file for ${segment}.`,
 } as const
