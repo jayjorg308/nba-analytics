@@ -619,3 +619,58 @@ is credited "photograph via the Utah Jazz".
   box score has him on the floor for 23:35. The counter agrees, following
   the 11-20 photograph's `DSC02080` on the same body (the 11-22 frames
   came from another). No game clock is in frame, so no shot is matched.
+
+The photo finder listed three team frames for 11-27 and one for 11-29
+after the 06:30 session of 2026-11-30, and each game's recap frame was
+picked the same day. Pulled 2026-11-30 by `game:photo` and retained in
+`data/game-sources/2026-11-27-den.jpg` and `2026-11-29-phx.jpg`; both
+records carry an empty credit and neither file any embedded metadata, so
+both are credited "photograph via the Utah Jazz".
+
+- `public/img/games/2026-11-27-den.jpg`, Jusuf Nurkić (30, black) holding
+  the ball low at his far hip as a Denver defender in white (the edge of
+  the Nuggets wordmark in view, his number turned away, so he is not
+  named) stretches an arm across his chest, a third player in white cut
+  off at the left edge: the header of the
+  Jazz's 11-27 recap, posted 11-28 05:28 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/11/ZMR01035.jpg`
+  (3988x2821). **The game is verified by the venue and the player**: the
+  courtside rows behind the play carry the Delta marks of the Delta
+  Center, and 11-27 is Nurkić's first game of 2026-27 (the recap's
+  headline; he is in no earlier box score of the season). The two
+  preseason meetings are ruled out: 10-04, which he played, was at the CU
+  Events Center in Boulder, and he missed 10-06 at the Delta Center with
+  the foot injury of 10-04 (per Fox Sports and Roundtable). Arms cover
+  the patch, so it decides nothing here, but 2025-26 has no such game:
+  Nurkić is in neither Denver visit's box score (2026-03-02, 2026-04-01),
+  and that preseason was at Houston, at San Antonio, Dallas, and
+  Portland. The box score has Nurkić on the floor for 17:50. The counter
+  does not argue: this body's 11-22 frames were
+  `ZMR08122` and `ZMR08575`, so it has wrapped since. The finder's other
+  frames, `.../2026/11/DSC04827.jpg` (Jaxson Hayes, 11, and Ace Bailey,
+  19, black, slapping hands, no opponent in frame) and
+  `.../2026/11/DSC04608.jpg` (Peterson, 22, black, from behind among four
+  teammates, a Nuggets mark on the shorts at the left edge), headed later
+  articles and were passed over for the recap's. No game clock is in
+  frame, so no shot is matched.
+- `public/img/games/2026-11-29-phx.jpg`, Nurkić (30, white) shouting as he
+  slaps hands with Keyonte George (3, white, the start of his nameplate in
+  view), a Suns player in black turned away behind George, and fans
+  standing with raised arms behind them: the header of the Jazz's 11-29
+  recap, posted 11-30 01:25 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/11/DSC05884.jpg`
+  (5950x4116 on the record; the CDN serves 5000x3459). **The game is
+  verified by the uniforms and the player**: the Suns have visited twice
+  in 2026-27, and on 11-20 they wore white against the Jazz in black (the
+  Peterson photograph, above), with Nurkić not in the box score; the one
+  Suns preseason game was at Phoenix. Nurkić and George were both Jazz
+  players in 2025-26, and both played the one home game against the Suns
+  that season, 2025-10-27, but the Jazz wore purple and the Suns white
+  that night (the Deseret News gallery of the game), the reverse of this
+  frame's white and black. Neither patch is in view. Nurkić's number is
+  mostly hidden by his arm, the top of the 3 and the edge of the 0
+  showing; the recap tags both players, and the box score has Nurkić on
+  the floor for 21:29 and George for 38:50. The Suns player's number is
+  turned away, and he is not named. The counter agrees, following the
+  11-27 frames `DSC04608` and `DSC04827` on the same body. No game clock
+  is in frame, so no shot is matched.
