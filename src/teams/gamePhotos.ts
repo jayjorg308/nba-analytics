@@ -165,6 +165,20 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '75% 40%',
     imagePositionWide: '55% 30%',
   },
+  '2026-11-27-den': {
+    imagePath: 'img/games/2026-11-27-den.jpg',
+    imageAlt: 'Jusuf Nurkić holds the ball away from a Denver defender whose arm stretches across his chest, in the black Jazz number 30 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '80% 40%',
+    imagePositionWide: '60% 30%',
+  },
+  '2026-11-29-phx': {
+    imagePath: 'img/games/2026-11-29-phx.jpg',
+    imageAlt: 'Jusuf Nurkić shouts as he slaps hands with Keyonte George in the white Jazz number 30 and number 3 jerseys, a Phoenix player turned away behind them',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '32% 40%',
+    imagePositionWide: '0% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
