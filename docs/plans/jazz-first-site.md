@@ -966,6 +966,9 @@ backup bucket, set the task's power settings (done 2026-09-24).
 
 One PR each, interrupting whatever phase is running, in whatever order the
 gates pass. Nobody can schedule these, so the phases above leave slack.
+_Ace Bailey's flipped 2026-11-23 (#107), five days after his gates first
+passed. Keyonte George and Darryn Peterson still run dark: at the 2026-11-27
+frontier each fails only the volume gate, on the two corner threes._
 
 ### Phase 5: consolidation (December 7 into January)
 
