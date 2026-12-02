@@ -179,6 +179,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '32% 40%',
     imagePositionWide: '0% 30%',
   },
+  '2026-12-01-gsw': {
+    imagePath: 'img/games/2026-12-01-gsw.jpg',
+    imageAlt: 'Ace Bailey holds his follow-through as a Golden State defender reaches to contest the shot, in the white Jazz number 19 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '45% 40%',
+    imagePositionWide: '50% 40%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {

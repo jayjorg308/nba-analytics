@@ -674,3 +674,33 @@ both are credited "photograph via the Utah Jazz".
   turned away, and he is not named. The counter agrees, following the
   11-27 frames `DSC04608` and `DSC04827` on the same body. No game clock
   is in frame, so no shot is matched.
+
+The 12-01 game published late, at a midday rerun of 2026-12-02: the
+game-night session had pulled its play-by-play before the feed filled in
+(ADR-0058 as amended 2026-12-02). The photo finder then listed one team
+frame for it, the same frame found that morning by reading the team news
+page directly, and it was picked the same day. Pulled 2026-12-02 by
+`game:photo` and retained in `data/game-sources/2026-12-01-gsw.jpg`; the
+record carries an empty credit and the file no embedded metadata, so it
+is credited "photograph via the Utah Jazz".
+
+- `public/img/games/2026-12-01-gsw.jpg`, Ace Bailey (19, white) holding
+  his follow-through, the ball in flight at the top of the frame, as
+  Brandin Podziemski (2, Golden State black, his nameplate in view)
+  reaches toward it from the left: the header of the Jazz's 12-01 recap,
+  posted 12-02 06:28 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC06804.jpg`
+  (6202x4221 on the record; the CDN serves 5000x3403). **The game is
+  verified by the defender and the jersey patch**: no Warriors mark is in
+  view, but of the Jazz's 22 box scores of 2026-27, Podziemski is in only
+  the 12-01 game's, for Golden State, and the Jazz played no Warriors
+  preseason game (Denver, San Antonio, Phoenix). The two were both on the
+  floor for two 2025-26 meetings, at Golden State (0022500291) and at the
+  Delta Center (0022500678), and the patch rules out both: Bailey's jersey
+  carries the HealthEquity patch of the 2026-27 frames, where the 2025-26
+  white jersey of the same mountain design carries LVT (the Cody Williams
+  banner, Jazz vs San Antonio, 2025-26, above). The box score has Bailey
+  on the floor for 34:22 and Podziemski for 36:24. The counter agrees,
+  following the 11-29 photograph's `DSC05884` on the same body. No game
+  clock is in frame (the blurred 12 over 11 beside the stairs at the left
+  is no clock), so no shot is matched.
