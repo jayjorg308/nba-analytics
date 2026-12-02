@@ -10,8 +10,14 @@
 // assert the movement itself.
 //
 // Authored at the flip from hero:report through 2026-11-22 (18 games, 213
-// attempts). Actuals and margins below are as of that frontier; the thin
-// ones are named, since they are the claims most likely to move first.
+// attempts). Rewritten 2026-12-02, the first halt-and-rewrite morning
+// (ADR-0059): through 2026-12-01 (22 games, 266 attempts) his overall
+// making read +0.002, inside the neutral band, and the flip's "converts a
+// bit below what that diet should yield" (past neutral, short of material)
+// went red. Actuals and margins below are as of that frontier, and every
+// claim also held on the 20-game payload deployed through 2026-11-27 (the
+// "deployed" actuals in parentheses where they differ); the thin ones are
+// named, since they are the claims most likely to move first.
 //
 // Current verdict (voice per docs/voice/VOICE.md, ADR-0070), claim by claim:
 //   "trades some rim looks for corner threes"                -> claim 1
@@ -19,18 +25,18 @@
 //    shot diet"                                              -> claim 2
 //   "The mid-range habit that defined last season is mostly
 //    gone"                                                   -> growth 1
-//   "He converts a bit below what that diet should yield"    -> claim 3
-//   "the gap comes from beyond the arc"                      -> claim 4
 //   "Inside ten feet he finishes well above average"         -> why 1 (creation)
+//   "The problem now is beyond the arc"                      -> claim 3
+//   "where he falls short of expectation"                    -> claim 4
 //   "His pull-ups convert above average"                     -> why 2 (creation)
 //   "the catch-and-shoot looks that carry most of his threes
 //    land far below"                                         -> why 3 (creation)
-//   "gets there at well under half the league rate"          -> line 1 (free throw)
-//   "the cheapest points available barely factor into his
-//    scoring"                                                -> line 2 + pricing
-//   ("The problem now is his shot making" is the judgment pivot over
-//    claims 2 + 3; "the creation numbers flip the usual script" frames why
-//    2 + 3; "the free throw line compounds the problem" frames line 1 + 2.)
+//   "gets there far less often than the league does"         -> line 1 (free throw)
+//   "the cheapest points available make up less than a tenth
+//    of his scoring"                                         -> line 2 + pricing
+//   ("The creation numbers flip the usual script" frames why 2 + 3; "the
+//    free throw line compounds the problem" frames line 1 + 2 against
+//    claim 3's problem.)
 
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -59,6 +65,7 @@ import {
 } from './verdictLexicon'
 import {
   FAR_DIET_LEAN_PP,
+  FAR_FTA_RATE,
   FAR_PPS,
   MATERIAL_PPS,
   NEUTRAL_BAND_PPS,
@@ -83,26 +90,39 @@ const priorPayloadPath = deployedPath(priorSeason)
 
 // Verdict semantics, priced from the house ladder (ADR-0068):
 // "essentially league-average shot diet": selection inside the neutral band
-// (actual −0.016; margin 0.004, the thinnest claim on the page — selection
-// sat at −0.020 to −0.038 for most of the season and crossed into the band
-// on 11-20).
-// "a bit below what that diet should yield": making past the neutral band
-// and short of material, two-sided (actual −0.034; margins 0.014 / 0.016 —
-// making swung from +0.029 on 11-15 to −0.034 by 11-22).
+// (actual −0.018, deployed −0.015; margin 0.002, the thinnest claim on the
+// page. Selection sat at −0.020 to −0.038 for most of November, crossed
+// into the band on 11-20, and has read −0.014 to −0.019 since).
 // "well above average" (inside ten feet): the ladder's strong bar (actual
-// +0.213; margin 0.113).
+// +0.235; margin 0.135).
+// "The problem now is beyond the arc": the threes' shortfall costs him
+// value at the verdict grain, past the neutral band (actual −0.092,
+// deployed −0.128; margin 0.072), and the problem lives there alone: no
+// two-point zone reads cold on the court's making scale (actual rim +5.5,
+// paint +17.7, mid-range +3.4 pp; the mid-range is the thin one, 32 FGA
+// and flagged, a 0-for-6 night from cold-1).
+// "falls short of expectation": the combined threes read cold past the
+// small-sample bar (actual −6.4 pp on 128 attempts, cold-1; margin 3.9 pp
+// to the neutral bin, deployed −8.9 pp).
 // "above average" (pull-ups): a bare comparative prices at material
-// (actual +0.204 on 51 attempts, past the sample bar since 11-20).
-// "far below" (catch-and-shoot): the far bar (actual −0.366; margin 0.216).
-// "well under half the league rate" / "barely factor into his scoring": at
-// most half the league value on BOTH technical cuts (ADR-0055), the 2025-26
-// pricing (actual FTA rate 0.37x; FT points share 0.43x, rising from 0.21x
-// in early November, the line claim to watch).
-const HALF_CEILING = 0.5
-// "most of his threes": a strict majority (actual 86 of 106, 81%).
+// (actual +0.151 on 68 attempts; margin 0.101).
+// "far below" (catch-and-shoot): the far bar (actual −0.279; margin 0.129,
+// down from 0.218 in two games, deployed −0.368).
+// "far less often than the league does": the ladder's FTA-rate far bar, on
+// BOTH technical cuts (ADR-0055; actual 0.117 vs 0.273, a 0.156 gap;
+// margin 0.056). The flip's "well under half the league rate" priced the
+// same rate at half the league's, and at 0.43x and rising it was both a
+// stretch in plain English and three busy nights from red.
+// "less than a tenth of his scoring": FT points share below one tenth on
+// both cuts, one-sided by construction (actual 0.079; margin 0.021). The
+// flip's "barely factor into his scoring" priced it at half the league
+// share (0.48x on 12-01, rising from 0.21x in early November), which one
+// three-make night at the line would have broken.
+const TENTH = 0.1
+// "most of his threes": a strict majority (actual 101 of 128, 79%).
 const MOST_SHARE = 0.5
 // "mostly gone": last season's mid-range lean has shrunk by more than half
-// (actual +12.1 to +1.6 share points, 87% of it gone; margin 4.4 points).
+// (actual +12.1 to +1.9 share points, 85% of it gone; margin 4.2 points).
 const MOSTLY_GONE = 0.5
 
 // The verdict's directional shot claims (ADR-0017): asserted against the
@@ -126,14 +146,14 @@ const shotClaims: ShotClaim[] = [
         .filter((z) => CORNERS.includes(z.zone))
         .reduce((sum, z) => sum + gap(z), 0)
       // "trades some rim looks": below the league share at the rim (actual
-      // −6.6 points)...
+      // −6.8 points)...
       expect(gap(ra)).toBeLessThan(0)
       // ..."for corner threes": above it in the two corners combined
-      // (actual +9.4 points; left 2.00x, right 1.53x)...
+      // (actual +9.0 points; left 2.00x, right 1.50x)...
       expect(cornerGap).toBeGreaterThan(0)
       // ...and those are the tradeoff that matters: no other zone leans
-      // further either way (next largest: Above the Break −2.7, Mid-Range
-      // +1.6).
+      // further either way (next largest: Above the Break −3.9, Mid-Range
+      // +1.9).
       for (const z of m.zones.filter((r) => r !== ra && !CORNERS.includes(r.zone))) {
         expect(gap(ra), z.zone).toBeLessThan(gap(z))
         expect(cornerGap, z.zone).toBeGreaterThan(gap(z))
@@ -148,26 +168,33 @@ const shotClaims: ShotClaim[] = [
     },
   },
   {
-    name: 'claim 3: making a bit below what the diet should yield (past neutral, short of material)',
+    name: 'claim 3: the problem now is beyond the arc (the threes cost value past neutral, no two-point zone cold)',
     assert: (m) => {
-      expect(m.making.makingPpsDelta).not.toBeNull()
-      expect(m.making.makingPpsDelta!).toBeLessThanOrEqual(-NEUTRAL_BAND_PPS)
-      expect(m.making.makingPpsDelta!).toBeGreaterThan(-MATERIAL_PPS)
-    },
-  },
-  {
-    name: 'claim 4: the gap comes from beyond the arc',
-    assert: (m) => {
-      // The combined threes read cold at a grain past the small-sample bar
-      // (actual −9.0 pp on 106 attempts, cold-1)...
-      expect(makingDeltaBin(m.threes.makingDelta)).toBeLessThan(0)
-      expect(m.threes.smallSampleMaking).toBe(false)
-      // ...and no two-point zone reads below league on the making scale the
-      // court shows the reader (actual: rim +3.0, paint +23.2, mid-range
-      // +3.8, all warm), the Cody Williams 2025-26 claim's semantics.
+      // "The problem": the threes' making shortfall, weighted by their
+      // share of the diet, costs him value past the neutral band, the price
+      // the flip's "The problem now is his shot making" carried (actual
+      // −0.092)...
+      expect(m.threes.attemptShare).not.toBeNull()
+      expect(m.threes.pps).not.toBeNull()
+      expect(m.threes.attemptShare! * (m.threes.pps! - m.threes.leaguePps)).toBeLessThanOrEqual(
+        -NEUTRAL_BAND_PPS,
+      )
+      // ..."is beyond the arc": and nowhere inside it. No two-point zone
+      // reads below league on the making scale the court shows the reader
+      // (actual: rim +5.5, paint +17.7, mid-range +3.4, all warm), the
+      // Cody Williams 2025-26 claim's semantics.
       for (const z of m.zones.filter((r) => ZONE_POINT_VALUE[r.zone] === 2)) {
         expect(makingDeltaBin(z.makingDelta), z.zone).toBeGreaterThanOrEqual(0)
       }
+    },
+  },
+  {
+    name: 'claim 4: beyond the arc he falls short of expectation (combined threes cold, sample-safe)',
+    assert: (m) => {
+      // The combined threes read cold at a grain past the small-sample bar
+      // (actual −6.4 pp on 128 attempts, cold-1).
+      expect(makingDeltaBin(m.threes.makingDelta)).toBeLessThan(0)
+      expect(m.threes.smallSampleMaking).toBe(false)
     },
   },
 ]
@@ -211,23 +238,23 @@ const creationClaims: CreationClaim[] = [
 // estimates, so the † discipline does not bind them.
 const freethrowClaims: FreethrowClaim[] = [
   {
-    name: 'line 1: FTA rate at most half the league rate, on both cuts',
+    name: 'line 1: gets there far less often than the league does, on both cuts',
     assert: (f) => {
       const rate = f.seasonLine.ftaRate
       expect(rate.value).not.toBeNull()
       expect(rate.withoutTechnicals).not.toBeNull()
-      expect(rate.value!).toBeLessThanOrEqual(rate.league * HALF_CEILING)
-      expect(rate.withoutTechnicals!).toBeLessThanOrEqual(rate.league * HALF_CEILING)
+      expect(rate.league - rate.value!).toBeGreaterThanOrEqual(FAR_FTA_RATE)
+      expect(rate.league - rate.withoutTechnicals!).toBeGreaterThanOrEqual(FAR_FTA_RATE)
     },
   },
   {
-    name: 'line 2: FT points share at most half the league share, on both cuts',
+    name: 'line 2: free throws make up less than a tenth of his scoring, on both cuts',
     assert: (f) => {
       const share = f.seasonLine.ftPointsShare
       expect(share.value).not.toBeNull()
       expect(share.withoutTechnicals).not.toBeNull()
-      expect(share.value!).toBeLessThanOrEqual(share.league * HALF_CEILING)
-      expect(share.withoutTechnicals!).toBeLessThanOrEqual(share.league * HALF_CEILING)
+      expect(share.value!).toBeLessThan(TENTH)
+      expect(share.withoutTechnicals!).toBeLessThan(TENTH)
     },
   },
 ]

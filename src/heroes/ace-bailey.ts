@@ -75,16 +75,19 @@ export const aceBailey: HeroConfig = {
       // sentence is the growth-sentence (ADR-0061), licensed by the guard's
       // growth claims; the why-sentences (ADR-0029) and the line sentence
       // (ADR-0056) carry their own claim kinds, as in 2025-26.
+      // The first halt-and-rewrite (2026-12-02): through 2026-12-01 his
+      // overall making walked from a bit below expectation to neutral, so
+      // the problem the verdict names moved from his shot making to the
+      // threes, and the line sentence was repriced with margin.
       verdict:
         'Yes, Ace Bailey trades some rim looks for corner threes, and that tradeoff nets out ' +
         'to an essentially league-average shot diet. The mid-range habit that defined last ' +
-        'season is mostly gone. The problem now is his shot making. He converts a bit below ' +
-        'what that diet should yield, and the gap comes from beyond the arc. Inside ten feet ' +
-        'he finishes well above average. The creation numbers flip the usual script. His ' +
-        'pull-ups convert above average, while the catch-and-shoot looks that carry most of ' +
-        'his threes land far below. And the free throw line compounds the problem. Bailey ' +
-        'gets there at well under half the league rate, so the cheapest points available ' +
-        'barely factor into his scoring.',
+        'season is mostly gone. Inside ten feet he finishes well above average. The problem ' +
+        'now is beyond the arc, where he falls short of expectation. The creation numbers ' +
+        'flip the usual script. His pull-ups convert above average, while the ' +
+        'catch-and-shoot looks that carry most of his threes land far below. And the free ' +
+        'throw line compounds the problem. Bailey gets there far less often than the league ' +
+        'does, so the cheapest points available make up less than a tenth of his scoring.',
     },
   ],
 }
