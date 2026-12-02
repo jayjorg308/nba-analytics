@@ -458,7 +458,7 @@ Defaults taken:
 - **Game photos** whenever you want them, from Stage 1 on, through
   `game:photo`. Since 2026-11-05 the 06:30 session lists each unphotographed
   game's candidates (`ingestion/find_game_photos.py`, ADR-0094 as amended).
-  _Every game published through 2026-11-29 has one (21)._
+  _Every game published through 2026-12-01 has one (22)._
 - **Darryn Peterson's banner photo** before his flip (his headshot comes
   from the Stage 2 script). _Chosen 2026-10-29 and committed at
   `public/img/darryn-peterson-hero.jpg`, the path `hero:scaffold` emits

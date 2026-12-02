@@ -431,8 +431,9 @@ Each of these is small, and all of them land before opening night.
   through, so the task runs `season-update.ps1 --team UTA`; it depends on
   the stay-awake setting above). On a night without a Jazz game the
   no-change early exit ends it after one discovery pull. If a source lags
-  (a late West Coast finish, pbp not yet posted), the game defers to the
-  06:30 run, which also runs the hero sessions and their tracking.
+  (a late West Coast finish, pbp not yet posted, or posted with no actions
+  yet, below), the game defers to the 06:30 run, which also runs the hero
+  sessions and their tracking.
   Registered 2026-09-25 as "nba-analytics game night" with the morning
   task's power settings except one: it does **not** run a missed start as
   soon as possible. If the laptop sleeps through 23:45, a catch-up would
@@ -464,6 +465,40 @@ Each of these is small, and all of them land before opening night.
   by hand, by PR: re-pull the game's pair (`pull_play_by_play.py
   --game-ids <id> --repull`), review the change, and re-export with
   `--allow-rewrite` (ADR-0091 as amended).
+- **An empty play-by-play.** _Added 2026-12-02._ The 23:45 session of
+  2026-12-01 pulled the Golden State game's play-by-play before the feed
+  filled in: an empty action list beside a final box score. On disk it
+  counted as a pair, so the team session halted at the assist oracle, every
+  hero session the next morning halted at its corpus load, and nothing
+  pulled the game again. A play-by-play with no actions now counts as
+  missing and is never written, so its game defers and is pulled again next
+  session (ADR-0058 as amended 2026-12-02). The stuck game was re-pulled by
+  hand that morning.
+- **Child output is UTF-8.** _Added 2026-12-02._ `run()` decoded what the
+  loop's subprocesses print in the locale's code page, cp1252 under Task
+  Scheduler, and a red `npm test` prints `❯` (U+276F), which cp1252 cannot
+  decode. The gate's failure crashed the whole run instead of halting its
+  session, and the sessions after it never ran. `run()` now reads UTF-8,
+  with `errors="replace"` for any stray byte.
+- **A publish that does not land leaves nothing behind.** _Added
+  2026-12-02._ That crash came after Ace Bailey's `hero:sync`, and his synced
+  payloads stayed in the clone, uncommitted (the branch guard ignores the
+  loop's own paths by design). The next session's no-change exit read them
+  as deployed and ended at once, with no halt and no toast, while main still
+  held the old payloads; they were cleared by hand (`git checkout --
+  public/data/ace-bailey/` in the clone, once they proved byte-identical to
+  the latest derived payloads) and the loop rerun. Two changes. Both
+  no-change exits read the deployed payload as HEAD commits it
+  (`committed_json`), which also covers a run the task's two-hour cap
+  kills, since a killed process cleans nothing up. And a live publish that
+  fails anywhere between its sync and its push, by a halt or a crash,
+  restores every file it wrote to HEAD (`restored_on_failure`: the
+  payloads, a team session's game files and new cards, never a hero card);
+  a `--no-commit` dry run keeps its files to read. One coupling remains by
+  design: the gate's parity tests hold each deployed payload to the latest
+  derived one, so while a live hero's publish halts, every later live
+  session's gate is red too, the team session's included, until that hero
+  publishes.
 - **Store headroom.** The store is 269 MB. Check the Neon plan's storage
   cap before phase 4 adds a season of league-wide shots.
 - **Config.** `liveSeasons` gains `keyonte-george` and `darryn-peterson`
@@ -967,7 +1002,7 @@ backup bucket, set the task's power settings (done 2026-09-24).
 One PR each, interrupting whatever phase is running, in whatever order the
 gates pass. Nobody can schedule these, so the phases above leave slack.
 _Ace Bailey's flipped 2026-11-23 (#107), five days after his gates first
-passed. Keyonte George and Darryn Peterson still run dark: at the 2026-11-27
+passed. Keyonte George and Darryn Peterson still run dark: at the 2026-12-01
 frontier each fails only the volume gate, on the two corner threes._
 
 ### Phase 5: consolidation (December 7 into January)

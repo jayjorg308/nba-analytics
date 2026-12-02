@@ -472,7 +472,13 @@ def jazz_world(tmp_path, monkeypatch):
     raw = tmp_path / "data" / "raw"
     for gid, (_, home, away) in NIGHTS.items():
         write_pair(raw, gid, home, away)
-    world = {"commands": [], "derived": [], "exported": [], "tmp": tmp_path}
+    # `head` pins a path's committed content (None: not in HEAD); any path it
+    # does not name commits as the working tree holds it. `red` names
+    # commands that fail, `crash` commands that raise, and `teams_status` is
+    # git's porcelain for the team's deployed directory.
+    world = {"commands": [], "derived": [], "exported": [], "tmp": tmp_path, "head": {},
+             "red": set(), "crash": set(),
+             "teams_status": "?? public/data/_teams/uta/2026-27/\n"}
 
     def derive(args, team, season, shot_path, roster_path, universe, out_path, report):
         world["derived"].append(set(universe))
@@ -488,14 +494,27 @@ def jazz_world(tmp_path, monkeypatch):
 
     def fake_run(cmd, **_kw):
         world["commands"].append(cmd)
-        out = ""
+        if cmd in world["crash"]:
+            raise TypeError(f"{cmd} crashed")
+        out, code = "", 1 if cmd in world["red"] else 0
         if "rev-parse" in cmd:
             out = "main\n"
+        elif cmd.startswith("git show HEAD:"):
+            rel = cmd.removeprefix("git show HEAD:")
+            if rel in world["head"]:
+                committed = world["head"][rel]
+            else:
+                path = tmp_path / rel
+                committed = path.read_text(encoding="utf-8") if path.is_file() else None
+            if committed is None:
+                code = 128
+            else:
+                out = committed
         elif cmd.startswith("git status") and "social-cards" in cmd:
             out = f"?? {CARD}\n?? public/social-cards/ace-bailey.png\n"
         elif cmd.startswith("git status") and "_teams" in cmd:
-            out = "?? public/data/_teams/uta/2026-27/\n"
-        return subprocess.CompletedProcess(cmd, 0, stdout=out, stderr="")
+            out = world["teams_status"]
+        return subprocess.CompletedProcess(cmd, code, stdout=out, stderr="")
 
     monkeypatch.setattr(su, "db_derive_team", derive)
     monkeypatch.setattr(su, "db_export_games", export)
@@ -505,7 +524,11 @@ def jazz_world(tmp_path, monkeypatch):
 
 def published_commands(world) -> list[str]:
     return [c for c in world["commands"]
-            if not c.startswith("git status") and "rev-parse" not in c]
+            if not c.startswith(("git status", "git show")) and "rev-parse" not in c]
+
+
+def restores(world) -> list[str]:
+    return [c for c in world["commands"] if c.startswith(("git restore", "git clean"))]
 
 
 def commit_message(world) -> str:
@@ -695,6 +718,122 @@ def test_the_no_change_exit_reads_a_reorder_as_no_change(jazz_world):
     assert not su.upstream_matches_deployed(meta, "2026-10-23", list(reversed(corrected)))
     # Nor a duplicate standing in for a row (same count, different multiset).
     assert not su.upstream_matches_deployed(meta, "2026-10-23", [rows[0], *rows[:-1]])
+
+
+# A publish that never lands (2026-12-02). Ace Bailey's session crashed at
+# its gate after hero:sync had copied his payloads into the loop's clone, and
+# nothing put them back. The next session's no-change exit read the leftover
+# copy as deployed and ended the session at once, with no halt and no toast,
+# while main still held the old payloads: his data would have waited for his
+# next game. The exit now reads the committed payload, and a publish that
+# fails restores what it wrote.
+
+KEYONTE = {"slug": "keyonte-george", "player": "Keyonte George", "playerId": 1641718,
+           "season": "2026-27", "mode": "live"}
+
+
+def test_the_no_change_exit_reads_the_committed_payload(jazz_world, monkeypatch):
+    season_dir = jazz_world["tmp"] / "data" / "raw" / "keyonte-george" / "2026-27"
+    source = write_json(season_dir / "2026-10-24T091545-discovery.json",
+                        shot_snapshot(night_rows()))
+    deployed = "public/data/keyonte-george/2026-27.json"
+    # The working tree holds the payload a halted session synced, built from
+    # the rows upstream still returns; HEAD holds the one before it.
+    write_json(jazz_world["tmp"] / deployed, {"_meta": {
+        "dataThrough": "2026-10-23", "totalShots": 4, "zoneConflictsDropped": 0,
+        "sourceSnapshot": source.relative_to(jazz_world["tmp"]).as_posix()}})
+    jazz_world["head"][deployed] = json.dumps({"_meta": {
+        "dataThrough": "2026-10-21", "totalShots": 2, "zoneConflictsDropped": 0,
+        "sourceSnapshot": "data/raw/keyonte-george/2026-27/2026-10-22T063000-discovery.json"}})
+
+    def pull_shot(player, player_id, season, out_dir, *, date_to, stamp, pull_date):
+        return write_json(out_dir / f"{pull_date}{stamp}.json",
+                          shot_snapshot(night_rows(date_to)))
+
+    def pull_tracking(*_args, **_kwargs):
+        raise PastTheExit
+
+    monkeypatch.setattr(su.live_pulls, "pull_shot_snapshot", pull_shot)
+    monkeypatch.setattr(su.live_pulls, "pull_tracking_snapshot", pull_tracking)
+    stamps = iter(["T063007", "T063008"])
+    monkeypatch.setattr(su.live_pulls, "stamp_now", lambda: next(stamps))
+    with pytest.raises(PastTheExit):
+        su.run_season(KEYONTE, {}, session_args())
+    # Once that payload is committed, the same rows end the session at the exit.
+    del jazz_world["head"][deployed]
+    assert su.run_season(KEYONTE, {}, session_args())["outcome"] == "no-change"
+
+
+def test_the_team_exit_reads_the_committed_index(jazz_world, monkeypatch):
+    team_root = jazz_world["tmp"] / "data" / "raw" / "_teams" / "uta" / "2026-27"
+    write_json(team_root / "2026-10-24T091545-discovery.json", shot_snapshot(night_rows()))
+    deploy_opening_week(jazz_world, "data/raw/_teams/uta/2026-27/2026-10-24T091545-discovery.json")
+    # A halted session left the season index at the candidate in the working
+    # tree; HEAD's still stands at the night before.
+    jazz_world["head"]["public/data/_teams/uta/2026-27/index.json"] = json.dumps(
+        {"_meta": {"dataThrough": "2026-10-21"}})
+    FakePulls(monkeypatch)
+    assert su.run_team(LIVE_UTA, session_args())["outcome"] == "published"
+
+
+def test_a_halted_publish_restores_what_it_wrote(jazz_world, monkeypatch):
+    FakePulls(monkeypatch)
+    jazz_world["red"].add("npm test")
+    jazz_world["teams_status"] = (" M public/data/_teams/uta/2026-27.json\n"
+                                  " M public/data/_teams/uta/2026-27/index.json\n"
+                                  "?? public/data/_teams/uta/2026-27/games/0022600025.json\n")
+    with pytest.raises(su.Halt, match="gate red"):
+        su.run_team(LIVE_UTA, session_args())
+    # The team's files and its new card, back as HEAD has them; never a
+    # hero's card, which no team session writes.
+    assert restores(jazz_world) == [
+        "git restore --source=HEAD --staged --worktree -- "
+        "public/data/_teams/uta/2026-27.json public/data/_teams/uta/2026-27/index.json",
+        "git clean -fdq -- public/data/_teams/uta/2026-27/games/0022600025.json "
+        f"{CARD}",
+    ]
+
+
+def test_a_publish_that_crashes_restores_what_it_wrote(jazz_world, monkeypatch):
+    # The 2026-12-02 shape: not a Halt, an exception from inside the gate.
+    FakePulls(monkeypatch)
+    jazz_world["crash"].add("npm test")
+    with pytest.raises(TypeError):
+        su.run_team(LIVE_UTA, session_args())
+    assert restores(jazz_world) == [
+        f"git clean -fdq -- public/data/_teams/uta/2026-27/ {CARD}"]
+
+
+def test_a_dry_run_that_halts_keeps_its_files(jazz_world, monkeypatch):
+    # --no-commit writes nothing to main, and its output is there to read.
+    FakePulls(monkeypatch)
+    jazz_world["red"].add("npm test")
+    with pytest.raises(su.Halt):
+        su.run_team(LIVE_UTA, session_args(no_commit=True))
+    assert restores(jazz_world) == []
+
+
+def test_a_hero_publish_that_fails_restores_its_payloads(monkeypatch):
+    calls = []
+
+    def fake_run(cmd, **_kw):
+        calls.append(cmd)
+        out = (" M public/data/ace-bailey/2026-27.json\n"
+               " M public/data/ace-bailey/2026-27.creation.json\n"
+               if cmd.startswith("git status") else "")
+        return subprocess.CompletedProcess(cmd, 0, stdout=out, stderr="")
+
+    monkeypatch.setattr(su, "run", fake_run)
+    with pytest.raises(su.Halt):
+        with su.restored_on_failure(["public/data/ace-bailey/"]):
+            raise su.Halt("gate red")
+    assert calls[-1] == ("git restore --source=HEAD --staged --worktree -- "
+                         "public/data/ace-bailey/2026-27.json "
+                         "public/data/ace-bailey/2026-27.creation.json")
+    calls.clear()
+    with su.restored_on_failure(["public/data/ace-bailey/"]):
+        pass  # a publish that lands leaves its commit alone
+    assert calls == []
 
 
 def test_a_live_team_session_on_the_files_engine_halts_first(jazz_world, monkeypatch):

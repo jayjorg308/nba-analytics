@@ -328,7 +328,7 @@ The v1 build increment: pull `shotchartdetail` for one player/one season, valida
 One verbatim blob of a `shotchartdetail` response (player shots + `LeagueAverages` frame), stored exactly as returned. Keyed per **(player, season, pull-date)**. Self-describing: records at minimum its pull-date and games-included (or date-range), so a blob's contents are knowable without re-deriving.
 
 **Raw play-by-play artifact**:
-One verbatim NBA Stats `PlayByPlayV3` response for a completed-season game, stored once by game ID and pull date and shared by every hero who appeared in that game. It is the sole v2.5 Case 3 source; a missing game is an explicit coverage failure, never permission to substitute a different play-by-play feed silently (ADR-0050).
+One verbatim NBA Stats `PlayByPlayV3` response for a completed game, stored once by game ID and pull date and shared by every hero and team that reads that game. It is the sole v2.5 Case 3 source; a missing game is an explicit coverage failure, never permission to substitute a different play-by-play feed silently (ADR-0050). A response with no actions, pulled before the feed filled in, is not one: the puller never writes it, and the loop counts its game as missing (ADR-0058 as amended 2026-12-02).
 
 **Raw game-validation artifact**:
 The verbatim NBA Stats `BoxScoreTraditionalV3` response paired with a raw play-by-play artifact. It is a reconciliation oracle for official game totals, not an alternate source of per-shot events.

@@ -156,7 +156,7 @@ v1 through v2.6 are shipped: the selection/making argument, verdict-first presen
 
 **The player's night** (2026-10-30 → 2026-10-31, ADR-0096): every Jazz appearance gained a page of its own, one player's game read from the same game file as its report card and priced against the same day's league, so its numbers are his dot on his season page. The layout was chosen from a two-variant prototype. The earlier game cards it replaced retired the next day with their game-log files, and the three Jazz heroes' card links now forward to their nights.
 
-**Game photographs** (2026-10-29 → 2026-11-05, ADR-0094): a game publishes on a typographic banner, with no person involved, and its photograph arrives by PR, only ever a frame from that game. A finder lists each unphotographed game's candidates from the team's news page, and a person chooses one, confirms its game, and writes its alt text. Every 2026-27 game published through 2026-11-29 has one.
+**Game photographs** (2026-10-29 → 2026-11-05, ADR-0094): a game publishes on a typographic banner, with no person involved, and its photograph arrives by PR, only ever a frame from that game. A finder lists each unphotographed game's candidates from the team's news page, and a person chooses one, confirms its game, and writes its alt text. Every 2026-27 game published through 2026-12-01 has one.
 
 **The first live flip** (2026-11-23): Ace Bailey's 2026-27 argument went live on 18 games, five days after his gates first passed. His 2025-26 argument stays frozen at its permalink, the SEASON OVER SEASON coda rendered for the first time, and the first growth-sentence graduated the growth vocabulary under its own claim kind. Keyonte George and Darryn Peterson run dark until their gates pass.
 
