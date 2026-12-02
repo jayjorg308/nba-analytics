@@ -68,6 +68,8 @@ import os
 import subprocess
 import sys
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date, datetime
 from pathlib import Path
 
@@ -337,6 +339,77 @@ def guard_publish() -> None:
                    + "\n".join(dirty))
 
 
+# A publish that never lands (2026-12-02). Ace Bailey's live session crashed
+# at its gate after hero:sync had copied his payloads into the loop's clone,
+# and nothing put them back. The next session's no-change exit read that copy
+# as deployed and ended at once, with no halt and no toast, while main still
+# held the old payloads. The exits now read what HEAD commits, and a publish
+# that fails restores what it wrote.
+
+def committed_json(rel_path: str) -> dict | None:
+    """A file as HEAD commits it, or None where HEAD has none: the deployed
+    payload the no-change exits compare upstream against is what main
+    carries, never a working-tree copy a failed publish left behind."""
+    result = run(f"git show HEAD:{rel_path}")
+    if result.returncode != 0:
+        return None
+    return json.loads(result.stdout)
+
+
+def publish_changes(paths: list[str]) -> list[tuple[str, str]]:
+    """(porcelain code, path) for every file under `paths` that differs from
+    HEAD, untracked files one by one. Under the share-card directory only a
+    team's cards count: hero cards sit at its top level, and no session
+    writes them."""
+    changes = []
+    for root in paths:
+        status = run(f"git status --porcelain --untracked-files=all -- {root}").stdout
+        for line in status.splitlines():
+            code = line[:2]
+            for path in line[3:].split(" -> "):
+                path = path.strip().strip('"').replace("\\", "/")
+                if not path or (path.startswith(CARDS_DIR)
+                                and "/" not in path[len(CARDS_DIR):]):
+                    continue
+                changes.append((code, path))
+    return changes
+
+
+def restore_to_head(changes: list[tuple[str, str]]) -> None:
+    """Put each changed file back as HEAD has it: tracked ones (staged or
+    not) restored, untracked ones removed."""
+    tracked = [path for code, path in changes if code != "??"]
+    untracked = [path for code, path in changes if code == "??"]
+    for cmd, paths in (("git restore --source=HEAD --staged --worktree --", tracked),
+                       ("git clean -fdq --", untracked)):
+        if paths:
+            result = run(f"{cmd} {' '.join(paths)}")
+            if result.returncode != 0:
+                log(f"  could not restore {', '.join(paths)}: {result.stderr.strip()}")
+
+
+@contextmanager
+def restored_on_failure(paths: list[str], *, enabled: bool = True) -> Iterator[None]:
+    """A live publish that does not land (a halt, a crash, anything between
+    its sync and its push) restores every file it wrote under `paths` to
+    HEAD, so the clone is left as the session found it and the next session
+    reads main. A publish that lands has committed what it wrote, and a push
+    that fails after its commit leaves nothing to restore. Off under
+    --no-commit, whose dry run keeps its output to read."""
+    try:
+        yield
+    except BaseException:
+        if enabled:
+            try:
+                changes = publish_changes(paths)
+                if changes:
+                    restore_to_head(changes)
+                    log(f"  publish did not land: {len(changes)} file(s) restored to HEAD")
+            except Exception as exc:  # noqa: BLE001 — never mask the failure itself
+                log(f"  publish did not land, and restoring its files failed: {exc}")
+        raise
+
+
 def accepted_frame_changes(load_report: dict, report: list[str],
                            key: str = "_leagueFrameChanges",
                            label: str = "league frame") -> dict | None:
@@ -541,11 +614,12 @@ def run_season(entry: dict, pins_all: dict, args: argparse.Namespace) -> dict:
     # resolves it. The exit reads the shot rows alone: a correction in a
     # sibling source (tracking, the league frames) waits for the next
     # session that runs past it, on a new game or with --force, which skips
-    # this exit entirely.
-    deployed_shot = REPO / "public" / "data" / slug / f"{season}.json"
-    if (mode == "live" and not args.force and deployed_shot.exists()
-            and upstream_matches_deployed(read_json(deployed_shot)["_meta"],
-                                          candidate, rows)):
+    # this exit entirely. The deployed payload is the one HEAD commits
+    # (committed_json), never a copy a failed publish left in the tree.
+    deployed_shot = (committed_json(f"public/data/{slug}/{season}.json")
+                     if mode == "live" and not args.force else None)
+    if (deployed_shot is not None
+            and upstream_matches_deployed(deployed_shot["_meta"], candidate, rows)):
         status.update(outcome="no-change", frontier=candidate,
                       note="upstream identical to the deployed payload's source; "
                            "deployed already at the candidate frontier")
@@ -698,44 +772,46 @@ def run_season(entry: dict, pins_all: dict, args: argparse.Namespace) -> dict:
             f"{' — GATES PASS, flip is ready' if gates_pass else ''}")
         return status
 
-    # 7. Publish (live mode): sync -> full gate -> data commit on green.
+    # 7. Publish (live mode): sync -> full gate -> data commit on green. A
+    #    publish that does not land restores what it synced (restored_on_failure).
     if not args.no_commit:
         guard_publish()
-    result = run(f"npm run hero:sync -- {slug} {season}")
-    if result.returncode != 0:
-        raise Halt(f"hero:sync failed:\n{result.stdout}\n{result.stderr}")
-    run_gate(" (nothing ships until a human acts; a broken verdict guard "
-             "means rewrite copy + mapping together)")
-    report.append("full gate green")
+    with restored_on_failure([f"public/data/{slug}/"], enabled=not args.no_commit):
+        result = run(f"npm run hero:sync -- {slug} {season}")
+        if result.returncode != 0:
+            raise Halt(f"hero:sync failed:\n{result.stdout}\n{result.stderr}")
+        run_gate(" (nothing ships until a human acts; a broken verdict guard "
+                 "means rewrite copy + mapping together)")
+        report.append("full gate green")
 
-    changed = run(f"git status --porcelain public/data/{slug}/").stdout.strip()
-    if not changed:
-        status.update(outcome="no-change")
-        report.append("deployed payloads unchanged — nothing to commit")
-        log("  no change — nothing to commit")
+        changed = run(f"git status --porcelain public/data/{slug}/").stdout.strip()
+        if not changed:
+            status.update(outcome="no-change")
+            report.append("deployed payloads unchanged — nothing to commit")
+            log("  no change — nothing to commit")
+            return status
+        if args.no_commit:
+            status.update(outcome="dry-run", wouldCommit=True)
+            log("  --no-commit: gate green, commit skipped")
+            return status
+        msg_file = STATUS_DIR / f"commit-msg-{slug}.txt"
+        msg_file.parent.mkdir(parents=True, exist_ok=True)
+        msg_file.write_text(
+            build_commit_message(slug, season, frontier, len(games), new_games,
+                                 report),
+            encoding="utf-8")
+        for cmd in (f"git add public/data/{slug}",
+                    f"git commit -F \"{msg_file}\""):
+            result = run(cmd)
+            if result.returncode != 0:
+                raise Halt(f"git step failed:\n[{cmd}]\n{result.stderr}")
+        if not args.no_push:
+            result = run("git push")
+            if result.returncode != 0:
+                raise Halt(f"git push failed (commit is local):\n{result.stderr}")
+        status.update(outcome="published", pushed=not args.no_push)
+        log(f"  published through {frontier}")
         return status
-    if args.no_commit:
-        status.update(outcome="dry-run", wouldCommit=True)
-        log("  --no-commit: gate green, commit skipped")
-        return status
-    msg_file = STATUS_DIR / f"commit-msg-{slug}.txt"
-    msg_file.parent.mkdir(parents=True, exist_ok=True)
-    msg_file.write_text(
-        build_commit_message(slug, season, frontier, len(games), new_games,
-                             report),
-        encoding="utf-8")
-    for cmd in (f"git add public/data/{slug}",
-                f"git commit -F \"{msg_file}\""):
-        result = run(cmd)
-        if result.returncode != 0:
-            raise Halt(f"git step failed:\n[{cmd}]\n{result.stderr}")
-    if not args.no_push:
-        result = run("git push")
-        if result.returncode != 0:
-            raise Halt(f"git push failed (commit is local):\n{result.stderr}")
-    status.update(outcome="published", pushed=not args.no_push)
-    log(f"  published through {frontier}")
-    return status
 
 
 def main() -> None:
@@ -1125,14 +1201,8 @@ def db_export_games(args: argparse.Namespace, team: str, season: str,
 def changed_team_cards() -> list[str]:
     """Team share cards new or changed in the tree: the files under a team's
     subdirectory of public/social-cards/ (hero cards sit at its top level and
-    never ride a data commit)."""
-    paths = []
-    status = run(f"git status --porcelain --untracked-files=all {CARDS_DIR}").stdout
-    for line in status.splitlines():
-        path = line[3:].strip().strip('"').replace("\\", "/")
-        if path.startswith(CARDS_DIR) and "/" in path[len(CARDS_DIR):]:
-            paths.append(path)
-    return paths
+    never ride a data commit; publish_changes leaves them out)."""
+    return [path for _, path in publish_changes([CARDS_DIR])]
 
 
 def db_derive_team(args: argparse.Namespace, team: str, season: str,
@@ -1246,14 +1316,16 @@ def run_team(entry: dict, args: argparse.Namespace) -> dict:
     # content-only correction a halted session already saw still fails that
     # identity, so the session runs and halts again. Only the shot rows are
     # compared: a roster change waits for the next session that runs past
-    # this exit, on a new game or with --force.
-    deployed = REPO / "public" / "data" / "_teams" / tricode / f"{season}.json"
-    deployed_index = published_dir / "index.json"
-    if (mode == "live" and not args.force and deployed.exists()
-            and deployed_index.exists()
-            and read_json(deployed_index)["_meta"]["dataThrough"] == candidate
-            and upstream_matches_deployed(read_json(deployed)["_meta"],
-                                          candidate, rows)):
+    # this exit, on a new game or with --force. Both files are read as HEAD
+    # commits them (committed_json), like the hero session's.
+    deployed_dir = f"public/data/_teams/{tricode}/"
+    live_exit = mode == "live" and not args.force
+    deployed = committed_json(f"{deployed_dir}{season}.json") if live_exit else None
+    deployed_index = (committed_json(f"{deployed_dir}{season}/index.json")
+                      if deployed is not None else None)
+    if (deployed is not None and deployed_index is not None
+            and deployed_index["_meta"]["dataThrough"] == candidate
+            and upstream_matches_deployed(deployed["_meta"], candidate, rows)):
         status.update(outcome="no-change", frontier=candidate,
                       note="upstream identical to the deployed payload's source; "
                            "deployed already at the candidate frontier")
@@ -1351,50 +1423,53 @@ def run_team(entry: dict, args: argparse.Namespace) -> dict:
         return status
 
     # 10. Publish (live mode): sync -> share cards -> full gate -> a data
-    #     commit on green (ADR-0057, as amended by ADR-0091).
+    #     commit on green (ADR-0057, as amended by ADR-0091). A publish that
+    #     does not land restores what it wrote (restored_on_failure).
     if not args.no_commit:
         guard_publish()
-    result = run(f"npm run team:sync -- {tricode} {season}")
-    if result.returncode != 0:
-        raise Halt(f"team:sync failed:\n{result.stdout}\n{result.stderr}")
-    # Every published game missing its card: the new games', plus any a
-    # halted session left undrawn. Drawn from committed files only.
-    result = run("npm run cards:games -- --missing")
-    if result.returncode != 0:
-        raise Halt(f"cards:games failed:\n{result.stdout}\n{result.stderr}")
-    run_gate()
-    report.append("full gate green")
+    with restored_on_failure([deployed_dir, CARDS_DIR], enabled=not args.no_commit):
+        result = run(f"npm run team:sync -- {tricode} {season}")
+        if result.returncode != 0:
+            raise Halt(f"team:sync failed:\n{result.stdout}\n{result.stderr}")
+        # Every published game missing its card: the new games', plus any a
+        # halted session left undrawn. Drawn from committed files only.
+        result = run("npm run cards:games -- --missing")
+        if result.returncode != 0:
+            raise Halt(f"cards:games failed:\n{result.stdout}\n{result.stderr}")
+        run_gate()
+        report.append("full gate green")
 
-    deployed_dir = f"public/data/_teams/{tricode}/"
-    cards = changed_team_cards()
-    if cards:
-        report.append(f"share cards: {', '.join(Path(c).stem for c in cards)}")
-    if not run(f"git status --porcelain {deployed_dir}").stdout.strip() and not cards:
-        status.update(outcome="no-change")
-        report.append("deployed team payloads unchanged — nothing to commit")
-        log("  no change — nothing to commit")
+        cards = changed_team_cards()
+        if cards:
+            report.append(f"share cards: {', '.join(Path(c).stem for c in cards)}")
+        if not run(f"git status --porcelain {deployed_dir}").stdout.strip() and not cards:
+            status.update(outcome="no-change")
+            report.append("deployed team payloads unchanged — nothing to commit")
+            log("  no change — nothing to commit")
+            return status
+        if args.no_commit:
+            status.update(outcome="dry-run", wouldCommit=True)
+            log("  --no-commit: gate green, commit skipped")
+            return status
+        msg_file = STATUS_DIR / f"commit-msg-{slug}.txt"
+        msg_file.parent.mkdir(parents=True, exist_ok=True)
+        msg_file.write_text(
+            build_commit_message(slug, season, frontier, len(universe), len(new_slugs),
+                                 report),
+            encoding="utf-8")
+        adds = ([f"git add {deployed_dir}"]
+                + ([f"git add -- {' '.join(cards)}"] if cards else []))
+        for cmd in (*adds, f"git commit -F \"{msg_file}\""):
+            result = run(cmd)
+            if result.returncode != 0:
+                raise Halt(f"git step failed:\n[{cmd}]\n{result.stderr}")
+        if not args.no_push:
+            result = run("git push")
+            if result.returncode != 0:
+                raise Halt(f"git push failed (commit is local):\n{result.stderr}")
+        status.update(outcome="published", pushed=not args.no_push)
+        log(f"  published through {frontier}")
         return status
-    if args.no_commit:
-        status.update(outcome="dry-run", wouldCommit=True)
-        log("  --no-commit: gate green, commit skipped")
-        return status
-    msg_file = STATUS_DIR / f"commit-msg-{slug}.txt"
-    msg_file.parent.mkdir(parents=True, exist_ok=True)
-    msg_file.write_text(
-        build_commit_message(slug, season, frontier, len(universe), len(new_slugs), report),
-        encoding="utf-8")
-    adds = [f"git add {deployed_dir}"] + ([f"git add -- {' '.join(cards)}"] if cards else [])
-    for cmd in (*adds, f"git commit -F \"{msg_file}\""):
-        result = run(cmd)
-        if result.returncode != 0:
-            raise Halt(f"git step failed:\n[{cmd}]\n{result.stderr}")
-    if not args.no_push:
-        result = run("git push")
-        if result.returncode != 0:
-            raise Halt(f"git push failed (commit is local):\n{result.stderr}")
-    status.update(outcome="published", pushed=not args.no_push)
-    log(f"  published through {frontier}")
-    return status
 
 
 if __name__ == "__main__":
