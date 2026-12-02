@@ -68,7 +68,26 @@ def write_new(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, indent=2), encoding="utf-8")
 
 
+def pbp_has_actions(response: dict) -> bool:
+    """Whether a PlayByPlayV3 response carries any actions. The feed can
+    answer a finished game's request before it fills in, with an empty list
+    beside a final box score (0022600326, pulled at 23:45 the night of
+    2026-12-01). A pair built from that is no pair: loaded, it halts every
+    session that reads the game (ADR-0058 as amended 2026-12-02)."""
+    game = response.get("game")
+    return isinstance(game, dict) and bool(game.get("actions"))
+
+
+def snapshot_has_actions(path: Path) -> bool:
+    """pbp_has_actions for a stored play-by-play snapshot."""
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    return pbp_has_actions(snap.get("response") or {})
+
+
 def paired_snapshot_exists(root: Path, game_id: str) -> bool:
+    """A game's pair is complete when its latest pull date has both halves
+    and that play-by-play has actions. An empty one counts as missing, so
+    the next pull replaces it without --repull."""
     pbp_dir = root / "play-by-play" / game_id
     box_dir = root / "box-score" / game_id
     pbp_dates = {path.name for path in pbp_dir.glob("*.json")} if pbp_dir.exists() else set()
@@ -76,7 +95,7 @@ def paired_snapshot_exists(root: Path, game_id: str) -> bool:
     orphaned = sorted(pbp_dates ^ box_dates)
     if orphaned:
         sys.exit(f"game {game_id} has orphaned raw snapshots: {', '.join(orphaned)}")
-    return bool(pbp_dates)
+    return bool(pbp_dates) and snapshot_has_actions(pbp_dir / max(pbp_dates))
 
 
 def main() -> None:
@@ -115,7 +134,7 @@ def main() -> None:
             f"({', '.join(args.player_slugs)})"
         )
 
-    pulled = skipped = 0
+    pulled = skipped = not_ready = 0
     for index, game_id in enumerate(ids, start=1):
         have_pair = paired_snapshot_exists(out_root, game_id)
         if not args.repull and have_pair:
@@ -149,7 +168,13 @@ def main() -> None:
                 time.sleep(delay)
 
         # Fetch both before writing either: a normal failure cannot leave a
-        # half-pair that looks complete to the next run.
+        # half-pair that looks complete to the next run. A play-by-play with
+        # no actions writes neither: the game stays unpaired, so the season
+        # loop defers it and pulls it again next session.
+        if not pbp_has_actions(pbp_raw):
+            not_ready += 1
+            print(f"  {game_id} play-by-play has no actions yet: nothing written, pull again later")
+            continue
         pbp_path = out_root / "play-by-play" / game_id / f"{pull_date}.json"
         box_path = out_root / "box-score" / game_id / f"{pull_date}.json"
         write_new(
@@ -162,7 +187,8 @@ def main() -> None:
         )
         pulled += 1
 
-    print(f"done: {pulled} game pairs pulled · {skipped} existing pairs skipped")
+    print(f"done: {pulled} game pairs pulled · {skipped} existing pairs skipped"
+          f" · {not_ready} with no play-by-play yet")
 
 
 if __name__ == "__main__":

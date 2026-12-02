@@ -1,7 +1,8 @@
 """Tests for the season loop's decision logic (ADR-0057/0058/0059/0091).
 
 The subprocess plumbing is exercised by the loop's own dry runs; what must
-never regress silently is the decision layer: frontier candidacy, the
+never regress silently is the decision layer: frontier candidacy (a
+play-by-play with no actions is no pair), the
 retreat-vs-halt coherence rule, pinned-shortfall arithmetic at mid-season
 frontiers, the Gate 2 mechanical reading, stuck detection, the branch
 guard's decisions (git itself is faked), and the team session's game
@@ -63,6 +64,40 @@ def test_same_night_doubleheader_needs_both():
 def test_previous_game_date_retreats_one_step():
     assert su.previous_game_date(GAMES, "2026-10-28") == "2026-10-26"
     assert su.previous_game_date(GAMES, "2026-10-22") is None
+
+
+def write_pbp_pair(raw_root: Path, game_id: str, pull_date: str, actions: list) -> None:
+    halves = (("play-by-play", {"game": {"gameId": game_id, "actions": actions}}),
+              ("box-score", {"boxScoreTraditional": {"gameId": game_id}}))
+    for kind, response in halves:
+        path = raw_root / kind / game_id / f"{pull_date}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"_meta": {"game_id": game_id}, "response": response}),
+                        encoding="utf-8")
+
+
+def test_pair_on_disk_counts(tmp_path):
+    write_pbp_pair(tmp_path, "0022600326", "2026-12-02", [{"actionNumber": 1}])
+    assert su.paired_game_exists(tmp_path, "0022600326")
+    assert not su.paired_game_exists(tmp_path, "0022600327")
+
+
+def test_empty_play_by_play_counts_as_missing(tmp_path):
+    # 0022600326, pulled at 23:45 the night of the game: the feed answered
+    # with no actions beside a final box score. Counted as a pair, it halted
+    # every session the next morning and was never pulled again. Missing,
+    # the fill step pulls it again and the game waits beyond the frontier.
+    write_pbp_pair(tmp_path, "0022600326", "2026-12-01", [])
+    assert not su.paired_game_exists(tmp_path, "0022600326")
+    write_pbp_pair(tmp_path, "0022600326", "2026-12-02", [{"actionNumber": 1}])
+    assert su.paired_game_exists(tmp_path, "0022600326")
+
+
+def test_latest_play_by_play_decides(tmp_path):
+    # The loaders read the latest pair, so the check reads the same one.
+    write_pbp_pair(tmp_path, "0022600326", "2026-12-01", [{"actionNumber": 1}])
+    write_pbp_pair(tmp_path, "0022600326", "2026-12-02", [])
+    assert not su.paired_game_exists(tmp_path, "0022600326")
 
 
 # --- Pinned shortfall at a frontier (per-game registry) ---------------------------
@@ -172,6 +207,19 @@ def fake_git(monkeypatch, *, branch: str = "main", porcelain: str = "") -> list[
     return calls
 
 
+def test_run_reads_child_output_as_utf8():
+    # Vitest marks a failing file with U+276F, whose UTF-8 bytes hold 0x9d,
+    # a byte cp1252 has no character for. Read in the locale's encoding (as
+    # under Task Scheduler), a red npm test crashed the reader thread, left
+    # stdout None, and the halt message's slice raised a TypeError that
+    # ended the whole run (2026-12-02, Ace Bailey's gate): every later
+    # session went unrun instead of only the red one halting.
+    script = "import sys; sys.stdout.buffer.write(bytes([0xe2, 0x9d, 0xaf, 0x0a]))"
+    result = su.run(f'python -c "{script}"')
+    assert result.returncode == 0
+    assert result.stdout == "❯\n"
+
+
 def test_production_store_requires_main(monkeypatch):
     fake_git(monkeypatch, branch="feature_JazzSite")
     with pytest.raises(su.Halt, match="production record store"):
@@ -270,7 +318,8 @@ def write_json(path, payload):
 def write_pair(raw, game_id, home, away):
     """A game's pbp/box pair on disk; each side's box FGA is SIDE_FGA."""
     players = [{"statistics": {"fieldGoalsAttempted": SIDE_FGA // 2}}] * 2
-    write_json(raw / "play-by-play" / game_id / "2026-10-24.json", {"_meta": {}})
+    write_json(raw / "play-by-play" / game_id / "2026-10-24.json", {"_meta": {}, "response": {
+        "game": {"gameId": game_id, "actions": [{"actionNumber": 1}]}}})
     write_json(raw / "box-score" / game_id / "2026-10-24.json", {"_meta": {}, "response": {
         "boxScoreTraditional": {"homeTeam": {**home, "players": players},
                                 "awayTeam": {**away, "players": players}}}})

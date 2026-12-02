@@ -48,10 +48,13 @@ def test_game_ids_of_empty_payload():
 # --- Missing-pair computation -----------------------------------------------------
 
 def _write_pair(root, game_id: str, date: str = "2026-07-27") -> None:
-    for kind in ("play-by-play", "box-score"):
+    # A complete pair's play-by-play has actions (an empty one counts as
+    # missing, pull_play_by_play.paired_snapshot_exists).
+    pbp = {"response": {"game": {"gameId": game_id, "actions": [{"actionNumber": 1}]}}}
+    for kind, value in (("play-by-play", pbp), ("box-score", {})):
         path = root / kind / game_id / f"{date}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({}), encoding="utf-8")
+        path.write_text(json.dumps(value), encoding="utf-8")
 
 
 def test_missing_game_ids_skips_complete_pairs(tmp_path):

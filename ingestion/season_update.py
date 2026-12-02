@@ -74,6 +74,7 @@ from pathlib import Path
 import find_game_photos
 import live_pulls
 import pull_opponent_games as pog
+from pull_play_by_play import snapshot_has_actions
 from pull_rulers import day_before
 
 STUCK_SESSIONS = 3
@@ -177,8 +178,12 @@ def run(cmd: str, *, cwd: Path = REPO, timeout: int = 1800,
         extra_env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
     log(f"  $ {cmd}")
     env = {**os.environ, **extra_env} if extra_env else None
+    # UTF-8, never the locale's cp1252: a red npm test prints U+276F, which
+    # cp1252 cannot decode, and the crash ended the whole run (2026-12-02).
+    # errors="replace" keeps any stray byte from doing the same.
     return subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True,
-                          text=True, timeout=timeout, env=env)
+                          text=True, encoding="utf-8", errors="replace",
+                          timeout=timeout, env=env)
 
 
 # The full repository gate a live publish must pass. NBA_REQUIRE_RECORD_STORE
@@ -254,10 +259,17 @@ def upstream_matches_deployed(deployed_meta: dict, candidate: str,
 
 
 def paired_game_exists(raw_root: Path, game_id: str) -> bool:
+    """A game is paired when its play-by-play and box score are on disk and
+    the latest play-by-play, the one the loaders read, has actions. An empty
+    one (pulled before the feed filled in) counts as missing: the fill step
+    pulls it again, and until a pull has actions the game waits beyond the
+    frontier like any unpaired game (ADR-0058 as amended 2026-12-02)."""
     pbp = raw_root / "play-by-play" / game_id
     box = raw_root / "box-score" / game_id
-    return (pbp.is_dir() and any(pbp.glob("*.json"))
-            and box.is_dir() and any(box.glob("*.json")))
+    if not (box.is_dir() and any(box.glob("*.json")) and pbp.is_dir()):
+        return False
+    snapshots = sorted(pbp.glob("*.json"))
+    return bool(snapshots) and snapshot_has_actions(snapshots[-1])
 
 
 class Halt(Exception):
