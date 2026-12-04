@@ -5,14 +5,14 @@
     "playerId": 1642846,
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "pullDate": "2026-12-02",
-    "dataThrough": "2026-12-01",
-    "gamesIncluded": 22,
-    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-02T124154-discovery.json",
-    "totalShots": 266,
+    "pullDate": "2026-12-04",
+    "dataThrough": "2026-12-03",
+    "gamesIncluded": 23,
+    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-04T063007-discovery.json",
+    "totalShots": 278,
     "zoneConflictsDropped": 0,
-    "usagePct": 0.201,
-    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-02T124154.json"
+    "usagePct": 0.199,
+    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-04T063007.json"
   },
   "shots": [
     {
@@ -4802,44 +4802,260 @@
       "distanceFt": 2,
       "locX": 13,
       "locY": 25
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 33,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 9,
+      "secondsRemaining": 28,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 0,
+      "locX": 2,
+      "locY": -4
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 94,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 5,
+      "secondsRemaining": 39,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": -211,
+      "locY": 142
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 202,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 10,
+      "secondsRemaining": 57,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 9,
+      "locX": 96,
+      "locY": 4
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 211,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 9,
+      "secondsRemaining": 58,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 1,
+      "locX": 14,
+      "locY": 0
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 237,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 8,
+      "secondsRemaining": 9,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 10,
+      "locX": 76,
+      "locY": 78
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 286,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 4,
+      "secondsRemaining": 24,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 23,
+      "locX": -233,
+      "locY": 3
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 345,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 0,
+      "secondsRemaining": 9,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side Center(RC)",
+      "zoneRange": "16-24 ft",
+      "distanceFt": 18,
+      "locX": 97,
+      "locY": 162
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 377,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 11,
+      "secondsRemaining": 24,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 0,
+      "locX": 2,
+      "locY": -6
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 383,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 10,
+      "secondsRemaining": 48,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 0,
+      "locX": 0,
+      "locY": 0
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 413,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 8,
+      "secondsRemaining": 17,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": -95,
+      "locY": 234
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 431,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 7,
+      "secondsRemaining": 0,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "16-24 ft",
+      "distanceFt": 16,
+      "locX": -107,
+      "locY": 129
+    },
+    {
+      "gameId": "0022600340",
+      "gameEventId": 739,
+      "gameDate": "2026-12-03",
+      "opponent": "POR",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 0,
+      "secondsRemaining": 17,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Center(C)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 26,
+      "locX": -78,
+      "locY": 256
     }
   ],
   "zoneBaseline": [
     {
       "grain": "basic",
       "zone": "Restricted Area",
-      "fga": 15211,
-      "fgm": 10024
+      "fga": 15921,
+      "fgm": 10461
     },
     {
       "grain": "basic",
       "zone": "In The Paint (Non-RA)",
-      "fga": 10310,
-      "fgm": 4568
+      "fga": 10771,
+      "fgm": 4779
     },
     {
       "grain": "basic",
       "zone": "Mid-Range",
-      "fga": 5538,
-      "fgm": 2232
+      "fga": 5773,
+      "fgm": 2331
     },
     {
       "grain": "basic",
       "zone": "Left Corner 3",
-      "fga": 3391,
-      "fgm": 1242
+      "fga": 3533,
+      "fgm": 1289
     },
     {
       "grain": "basic",
       "zone": "Right Corner 3",
-      "fga": 3004,
-      "fgm": 1089
+      "fga": 3149,
+      "fgm": 1138
     },
     {
       "grain": "basic",
       "zone": "Above the Break 3",
-      "fga": 17108,
-      "fgm": 5956
+      "fga": 17874,
+      "fgm": 6229
     },
     {
       "grain": "basic",
@@ -4850,14 +5066,14 @@
     {
       "grain": "midRangeBand",
       "band": "8-16 ft",
-      "fga": 3075,
-      "fgm": 1268
+      "fga": 3200,
+      "fgm": 1323
     },
     {
       "grain": "midRangeBand",
       "band": "16-24 ft",
-      "fga": 2463,
-      "fgm": 964
+      "fga": 2573,
+      "fgm": 1008
     }
   ]
 }
