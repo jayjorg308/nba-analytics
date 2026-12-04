@@ -186,6 +186,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '45% 40%',
     imagePositionWide: '50% 40%',
   },
+  '2026-12-03-por': {
+    imagePath: 'img/games/2026-12-03-por.jpg',
+    imageAlt: 'Darryn Peterson dribbles low as a crouched Portland defender gets a hand on him, in the black Jazz number 22 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '77% 40%',
+    imagePositionWide: '25% 40%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
