@@ -704,3 +704,32 @@ is credited "photograph via the Utah Jazz".
   following the 11-29 photograph's `DSC05884` on the same body. No game
   clock is in frame (the blurred 12 over 11 beside the stairs at the left
   is no clock), so no shot is matched.
+
+The 12-03 game published on the night, at the 23:45 game-night session of
+2026-12-03, and that session's photo finder already listed one team frame
+for it, the recap's header; the 06:30 session of 2026-12-04 listed the
+same frame, and it was picked that day. Pulled 2026-12-04 by `game:photo`
+and retained in `data/game-sources/2026-12-03-por.jpg`; the record
+carries an empty credit and the file no embedded metadata, so it is
+credited "photograph via the Utah Jazz".
+
+- `public/img/games/2026-12-03-por.jpg`, Peterson (22, black) dribbling
+  low beside his left foot as a Portland defender in white (5, crouched,
+  the Blazers wordmark in view) gets his right hand on Peterson's side,
+  on the Blazers' pinwheel at center court: the header of the Jazz's
+  12-03 recap, posted 12-04 05:58 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC07359.jpg`
+  (4475x3187). **The game is verified by the venue and the player**: the
+  pinwheel at center court is Portland's floor, and the Jazz have met
+  Portland twice in 2026-27, at the Delta Center on 10-31 (the Peterson
+  photograph, above, verified by its filename) and at Portland on 12-03,
+  and played no Portland preseason game (Denver home and away, San
+  Antonio at home, Phoenix away). Peterson is a rookie, on no 2025-26
+  Jazz roster, so no earlier season is in play; his jersey carries the
+  HealthEquity patch of the 2026-27 frames besides. He is named by the
+  roster's 22, his number on every 2026-27 roster snapshot, and the box
+  score has him on the floor for 37:09. The Portland defender is not
+  named: no Portland roster is on file and the box score carries no
+  jersey numbers. The counter agrees, following the 12-01 photograph's
+  `DSC06804` on the same body. No game clock is in frame, so no shot is
+  matched.
