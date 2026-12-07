@@ -28,6 +28,8 @@ try:
 except ImportError:
     sys.exit("nba_api not installed. Run: pip install -r ingestion/requirements.txt")
 
+import derive_shot_context as dsc
+
 DEFAULT_HEROES = ["cody-williams", "keyonte-george", "shai-gilgeous-alexander"]
 
 
@@ -76,6 +78,30 @@ def pbp_has_actions(response: dict) -> bool:
     session that reads the game (ADR-0058 as amended 2026-12-02)."""
     game = response.get("game")
     return isinstance(game, dict) and bool(game.get("actions"))
+
+
+def unready_reason(game_id: str, pull_date: str, pbp_raw: dict, box_raw: dict) -> str | None:
+    """Why a fetched pair is not ready to write, or None when it is.
+
+    The feed can answer a finished game's request before it fills in, two
+    ways. With no actions at all (0022600326, above). And half-filled: every
+    shot there, but one side's descriptions still bare, no assist credits.
+    Game 0022601206 (Milwaukee at Utah), pulled at 23:45 on 2026-12-06, read
+    "Step Back Jump shot" where the filled feed reads "Herro 26' 3PT Step
+    Back Jump Shot (3 PTS) (Ware 1 AST)": 0 Bucks assists parsed against
+    the box's 25. The test is the derive's own assist reconciliation
+    (ADR-0041/0046), the oracle both pairs failed, run here before the write
+    instead of at the load: written, a pair that fails it halts every
+    session that reads the game, and nothing pulls it again (ADR-0058 as
+    amended 2026-12-07)."""
+    if not pbp_has_actions(pbp_raw):
+        return "play-by-play has no actions yet"
+    try:
+        dsc.parse_game(snapshot(game_id, pull_date, dsc.PBP_SOURCE, pbp_raw),
+                       snapshot(game_id, pull_date, dsc.BOX_SOURCE, box_raw))
+    except SystemExit as exc:
+        return f"play-by-play does not reconcile with its box score yet ({exc})"
+    return None
 
 
 def snapshot_has_actions(path: Path) -> bool:
@@ -168,27 +194,29 @@ def main() -> None:
                 time.sleep(delay)
 
         # Fetch both before writing either: a normal failure cannot leave a
-        # half-pair that looks complete to the next run. A play-by-play with
-        # no actions writes neither: the game stays unpaired, so the season
-        # loop defers it and pulls it again next session.
-        if not pbp_has_actions(pbp_raw):
+        # half-pair that looks complete to the next run. A pair the feed has
+        # not filled in yet (unready_reason) writes neither: the game stays
+        # unpaired, so the season loop defers it and pulls it again next
+        # session, and under --repull the pair already on disk stays latest.
+        reason = unready_reason(game_id, pull_date, pbp_raw, box_raw)
+        if reason is not None:
             not_ready += 1
-            print(f"  {game_id} play-by-play has no actions yet: nothing written, pull again later")
+            print(f"  {game_id} {reason}: nothing written, pull again later")
             continue
         pbp_path = out_root / "play-by-play" / game_id / f"{pull_date}.json"
         box_path = out_root / "box-score" / game_id / f"{pull_date}.json"
         write_new(
             pbp_path,
-            snapshot(game_id, pull_date, "NBA Stats PlayByPlayV3", pbp_raw),
+            snapshot(game_id, pull_date, dsc.PBP_SOURCE, pbp_raw),
         )
         write_new(
             box_path,
-            snapshot(game_id, pull_date, "NBA Stats BoxScoreTraditionalV3", box_raw),
+            snapshot(game_id, pull_date, dsc.BOX_SOURCE, box_raw),
         )
         pulled += 1
 
     print(f"done: {pulled} game pairs pulled · {skipped} existing pairs skipped"
-          f" · {not_ready} with no play-by-play yet")
+          f" · {not_ready} not ready yet")
 
 
 if __name__ == "__main__":

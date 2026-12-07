@@ -274,6 +274,21 @@ def paired_game_exists(raw_root: Path, game_id: str) -> bool:
     return bool(snapshots) and snapshot_has_actions(snapshots[-1])
 
 
+def pull_missing_pairs(missing: list[str]) -> None:
+    """The fill step's pull. The puller writes no pair the feed has not
+    filled in (pull_play_by_play.unready_reason: no actions, or an assist
+    count short of the box) and says why on stdout, which run() captures;
+    those lines go into the run log, so a game waiting beyond the frontier
+    is named with its reason every session until a pull lands it (ADR-0058
+    as amended 2026-12-07)."""
+    log(f"  pulling {len(missing)} missing game pair(s)")
+    proc = run("python ingestion/pull_play_by_play.py --game-ids " + " ".join(missing),
+               timeout=3600)
+    for line in (proc.stdout or "").splitlines():
+        if "nothing written" in line:
+            log(f"  {line.strip()}")
+
+
 class Halt(Exception):
     """A condition a human must resolve — never published around."""
 
@@ -589,9 +604,7 @@ def run_season(entry: dict, pins_all: dict, args: argparse.Namespace) -> dict:
     # 2. Fill missing pbp/box pairs.
     missing = sorted(g for g in games if not paired_game_exists(raw_root, g))
     if missing:
-        log(f"  pulling {len(missing)} missing game pair(s)")
-        run(f"python ingestion/pull_play_by_play.py --game-ids {' '.join(missing)}",
-            timeout=3600)
+        pull_missing_pairs(missing)
     paired = {g for g in games if paired_game_exists(raw_root, g)}
     new_games = len(missing) - len([g for g in missing if g not in paired])
 
@@ -1295,9 +1308,7 @@ def run_team(entry: dict, args: argparse.Namespace) -> dict:
     # 3. Fill missing pbp/box pairs — the one hard opening-night requirement.
     missing = sorted(g for g in games if not paired_game_exists(raw_root, g))
     if missing:
-        log(f"  pulling {len(missing)} missing game pair(s)")
-        run("python ingestion/pull_play_by_play.py --game-ids " + " ".join(missing),
-            timeout=3600)
+        pull_missing_pairs(missing)
     paired = {g for g in games if paired_game_exists(raw_root, g)}
 
     # 4. Frontier candidate: pair availability (ADR-0058; no tracking to
