@@ -100,6 +100,35 @@ def test_latest_play_by_play_decides(tmp_path):
     assert not su.paired_game_exists(tmp_path, "0022600326")
 
 
+def test_a_pair_not_written_is_named_in_the_log(monkeypatch, capsys):
+    # The puller writes no pair the feed has not filled in (ADR-0058 as
+    # amended 2026-12-07) and says why on stdout, which run() captures. The
+    # fill step carries that line into the run log, so a game held beyond
+    # the frontier is named, with its reason, every session until it lands.
+    calls = []
+    said = ("1 explicit game(s): 0022601206\n"
+            "[  1/1] 0022601206 pull\n"
+            "  0022601206 play-by-play does not reconcile with its box score yet"
+            " (derive_shot_context: game 0022601206 team 1610612749 parsed assists 0"
+            " != official box-score assists 25): nothing written, pull again later\n"
+            "done: 0 game pairs pulled · 0 existing pairs skipped · 1 not ready yet\n")
+
+    def fake_run(cmd, **_kw):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout=said, stderr="")
+
+    monkeypatch.setattr(su, "run", fake_run)
+    su.pull_missing_pairs(["0022601206"])
+    assert calls == ["python ingestion/pull_play_by_play.py --game-ids 0022601206"]
+    logged = capsys.readouterr().out.splitlines()
+    assert logged == [
+        "  pulling 1 missing game pair(s)",
+        "  0022601206 play-by-play does not reconcile with its box score yet"
+        " (derive_shot_context: game 0022601206 team 1610612749 parsed assists 0"
+        " != official box-score assists 25): nothing written, pull again later",
+    ]
+
+
 # --- Pinned shortfall at a frontier (per-game registry) ---------------------------
 
 PINS = {"g2": 3, "g4": 5}  # the Ace shape: two outage games

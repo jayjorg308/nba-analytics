@@ -431,8 +431,8 @@ Each of these is small, and all of them land before opening night.
   through, so the task runs `season-update.ps1 --team UTA`; it depends on
   the stay-awake setting above). On a night without a Jazz game the
   no-change early exit ends it after one discovery pull. If a source lags
-  (a late West Coast finish, pbp not yet posted, or posted with no actions
-  yet, below), the game defers to the 06:30 run, which also runs the hero
+  (a late West Coast finish, pbp not yet posted, or posted before it filled
+  in, below), the game defers to the 06:30 run, which also runs the hero
   sessions and their tracking.
   Registered 2026-09-25 as "nba-analytics game night" with the morning
   task's power settings except one: it does **not** run a missed start as
@@ -474,6 +474,24 @@ Each of these is small, and all of them land before opening night.
   missing and is never written, so its game defers and is pulled again next
   session (ADR-0058 as amended 2026-12-02). The stuck game was re-pulled by
   hand that morning.
+- **A half-filled play-by-play.** _Added 2026-12-07._ The 23:45 session of
+  2026-12-06 pulled the Bucks game's play-by-play with every shot in it but
+  the Bucks' side not filled in: bare descriptions, no assist credits, 0
+  parsed against the box's 25. It had actions, so it counted as a pair; the
+  team session loaded it into the record store before its export halted at
+  the assist oracle, and every session the next morning halted on the same
+  oracle. The puller now runs that oracle (the derive's assist
+  reconciliation) before writing any pair and writes nothing for one that
+  fails, empty or half-filled, so the game defers and is pulled again next
+  session; the run log names it with the reason (`nothing written, pull
+  again later`). A game that never reconciles holds the frontier and raises
+  the staleness alarm after three sessions instead of halting (ADR-0058 as
+  amended 2026-12-07). If a stale pair from before this rule is ever already
+  in the store, recovery is by hand: re-pull the pair (`pull_play_by_play.py
+  --game-ids <id> --repull`), confirm the new one reconciles, and load it
+  with changes accepted (`load_game_corpus.load_game_pairs(...,
+  allow_changed=True)`, run from the repo root so the snapshot catalog keeps
+  repo-relative paths); the next session then publishes it.
 - **Child output is UTF-8.** _Added 2026-12-02._ `run()` decoded what the
   loop's subprocesses print in the locale's code page, cp1252 under Task
   Scheduler, and a red `npm test` prints `❯` (U+276F), which cp1252 cannot
