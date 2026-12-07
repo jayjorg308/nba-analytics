@@ -733,3 +733,36 @@ credited "photograph via the Utah Jazz".
   jersey numbers. The counter agrees, following the 12-01 photograph's
   `DSC06804` on the same body. No game clock is in frame, so no shot is
   matched.
+
+The 12-06 game published late, at a by-hand run of the game-night task
+at 14:23 on 2026-12-07: the 23:45 session of 2026-12-06 had pulled its
+play-by-play half-filled (ADR-0058 as amended 2026-12-07), and the
+record store took the re-pulled pair that afternoon. The frame was found
+earlier that day by reading the team news page directly, and the run's
+photo finder listed the same one, the recap's header, as the game's one
+team frame; it was picked the same day. Pulled 2026-12-07 by
+`game:photo` and retained in `data/game-sources/2026-12-06-mil.jpg`; the
+record carries an empty credit and the file no embedded metadata, so it
+is credited "photograph via the Utah Jazz".
+
+- `public/img/games/2026-12-06-mil.jpg`, Ace Bailey (19, black) holding
+  the ball wide at his right hip, his palm under it, as a Milwaukee
+  defender in cream (white headband, part of the Bucks wordmark in view)
+  gets a hand on his arm, a second Milwaukee player's arm crossing the
+  foreground at the right, blurred, the Bucks' deer on cream shorts at
+  the lower right, and an official cut off at the left edge: the header
+  of the Jazz's 12-06 recap, posted 12-07 01:02 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC08392.jpg`
+  (4729x3409). **The game is verified by the opponent and the jersey
+  patch**: the Jazz have met Milwaukee once in 2026-27, at the Delta
+  Center on 12-06, and played no Milwaukee preseason game (Denver home
+  and away, San Antonio at home, Phoenix away). Bailey was on the floor
+  for both 2025-26 meetings, at Milwaukee (0022500919, 29:26) and at the
+  Delta Center (0022501014, 34:09), and the patch rules out both: his
+  jersey carries the HealthEquity patch of the 2026-27 frames, where the
+  2025-26 frames on file carry LVT (the white jersey in the Cody Williams
+  banner, the purple in the Ace Bailey banner at Orlando, both above); no
+  2025-26 black jersey is on file. The box score has Bailey on the floor
+  for 31:42. The Milwaukee defender is not named: his number is out of
+  frame. The counter agrees, following the 12-03 photograph's
+  `DSC07359`. No game clock is in frame, so no shot is matched.

@@ -193,6 +193,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '77% 40%',
     imagePositionWide: '25% 40%',
   },
+  '2026-12-06-mil': {
+    imagePath: 'img/games/2026-12-06-mil.jpg',
+    imageAlt: 'Ace Bailey holds the ball wide as a Milwaukee defender gets a hand on his arm, in the black Jazz number 19 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '30% 40%',
+    imagePositionWide: '10% 40%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
