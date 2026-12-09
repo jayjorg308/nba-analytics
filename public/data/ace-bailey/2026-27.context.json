@@ -4,23 +4,23 @@
     "player": "Ace Bailey",
     "playerId": 1642846,
     "season": "2026-27",
-    "dataThrough": "2026-12-03",
-    "gamesIncluded": 23,
-    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-04T063007.json",
-    "totalShots": 278,
-    "gamesExpected": 23,
-    "gamesLoaded": 23,
+    "dataThrough": "2026-12-06",
+    "gamesIncluded": 24,
+    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-09T101125.json",
+    "totalShots": 295,
+    "gamesExpected": 24,
+    "gamesLoaded": 24,
     "eventMatchCounts": {
-      "matched": 278,
+      "matched": 295,
       "missingGame": 0,
       "missingEvent": 0,
       "duplicateEvent": 0,
       "contradiction": 0
     },
     "assistStatusCounts": {
-      "assisted": 99,
-      "unassisted": 28,
-      "notApplicable": 151,
+      "assisted": 106,
+      "unassisted": 31,
+      "notApplicable": 158,
       "unknown": 0
     },
     "sourceGames": [
@@ -138,6 +138,11 @@
         "gameId": "0022600340",
         "playByPlayPullDate": "2026-12-03",
         "boxScorePullDate": "2026-12-03"
+      },
+      {
+        "gameId": "0022601206",
+        "playByPlayPullDate": "2026-12-07",
+        "boxScorePullDate": "2026-12-07"
       }
     ]
   },
@@ -2361,6 +2366,142 @@
     {
       "gameId": "0022600340",
       "gameEventId": 739,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 11,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 26,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 31,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 187,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 237,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 247,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 253,
+      "eventMatch": "matched",
+      "assistStatus": "unassisted",
+      "assistEvidence": "validatedAbsence",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 323,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 358,
+      "eventMatch": "matched",
+      "assistStatus": "notApplicable",
+      "assistEvidence": "notApplicable",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 366,
+      "eventMatch": "matched",
+      "assistStatus": "unassisted",
+      "assistEvidence": "validatedAbsence",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 419,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 423,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 464,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 467,
+      "eventMatch": "matched",
+      "assistStatus": "unassisted",
+      "assistEvidence": "validatedAbsence",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 600,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 621,
+      "eventMatch": "matched",
+      "assistStatus": "assisted",
+      "assistEvidence": "descriptionCredit",
+      "failureReason": null
+    },
+    {
+      "gameId": "0022601206",
+      "gameEventId": 692,
       "eventMatch": "matched",
       "assistStatus": "notApplicable",
       "assistEvidence": "notApplicable",
