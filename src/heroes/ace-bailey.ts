@@ -71,7 +71,7 @@ export const aceBailey: HeroConfig = {
       // COPY on a LIVING season: the colocated guard
       // (./ace-bailey.2026-27.guard.test.ts) runs in every daily publish,
       // and a claim the data walks away from halts the publish until this
-      // copy and its claim mapping are rewritten together. The second
+      // copy and its claim mapping are rewritten together. The mid-range
       // sentence is the growth-sentence (ADR-0061), licensed by the guard's
       // growth claims; the why-sentences (ADR-0029) and the line sentence
       // (ADR-0056) carry their own claim kinds, as in 2025-26.
@@ -79,15 +79,20 @@ export const aceBailey: HeroConfig = {
       // overall making walked from a bit below expectation to neutral, so
       // the problem the verdict names moved from his shot making to the
       // threes, and the line sentence was repriced with margin.
+      // The second (2026-12-09): through 2026-12-06 his selection crossed
+      // back past the neutral edge (−0.021) after two weeks just inside it,
+      // so the diet clause became a ceiling that holds on either side of
+      // that edge, and the answer hedged to the house answer for a diet that
+      // costs a little (Reaves and Mitchell 2025-26).
       verdict:
-        'Yes, Ace Bailey trades some rim looks for corner threes, and that tradeoff nets out ' +
-        'to an essentially league-average shot diet. The mid-range habit that defined last ' +
-        'season is mostly gone. Inside ten feet he finishes well above average. The problem ' +
-        'now is beyond the arc, where he falls short of expectation. The creation numbers ' +
-        'flip the usual script. His pull-ups convert above average, while the ' +
-        'catch-and-shoot looks that carry most of his threes land far below. And the free ' +
-        'throw line compounds the problem. Bailey gets there far less often than the league ' +
-        'does, so the cheapest points available make up less than a tenth of his scoring.',
+        'Mostly, yes. Ace Bailey trades some rim looks for corner threes, and that tradeoff ' +
+        'costs him at most a little value. The mid-range habit that defined last season is ' +
+        'mostly gone. Inside ten feet he finishes well above average. The problem now is ' +
+        'beyond the arc, where he falls short of expectation. The creation numbers flip the ' +
+        'usual script. His pull-ups convert above average, while the catch-and-shoot looks ' +
+        'that carry most of his threes land far below. And the free throw line compounds the ' +
+        'problem. Bailey gets there far less often than the league does, so the cheapest ' +
+        'points available make up less than a tenth of his scoring.',
     },
   ],
 }
