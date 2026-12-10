@@ -321,7 +321,7 @@ function HeroReady({
           <p className="section-kicker">02 · THE HOW</p>
           <h2 id="creation-caption">SHOT CREATION</h2>
           <p className="section-caption-desc">
-            why his conversion lands where it does: <Term id="pps">points per shot</Term> by
+            why his conversion lands where it does, in <Term id="pps">points per shot</Term> by
             creation context, vs league average
           </p>
         </header>
@@ -345,7 +345,7 @@ function HeroReady({
           <p className="section-kicker">04 · THE LINE</p>
           <h2 id="freethrow-caption">FREE THROWS</h2>
           <p className="section-caption-desc">
-            the points his fouls created: what a <Term id="trip">trip</Term> to the line is
+            the points his fouls created, and what a <Term id="trip">trip</Term> to the line is
             worth, priced against the&nbsp;floor
           </p>
         </header>

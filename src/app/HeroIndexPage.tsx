@@ -35,7 +35,7 @@ export function HeroIndexPage({ unknownPath }: { unknownPath?: string }) {
         <h1 className="sr-only">Arguments</h1>
         {unknownPath !== undefined && (
           <p className="page-status index-miss">
-            No player lives at “/{unknownPath}”. The directory is below.
+            No player lives at "/{unknownPath}". The directory is below.
           </p>
         )}
         <a className="index-marquee" href={heroPageUrl(featured)}>
@@ -64,8 +64,8 @@ export function HeroIndexPage({ unknownPath }: { unknownPath?: string }) {
             marquee cue's grammar, so it never wraps mid-phrase. */}
         <div className="index-blurb">
           <p>
-            Good Shots asks one question of a player's season: “Is he taking good shots?”
-            Each page argues its answer, verdict first and evidence after.
+            Good Shots asks one question of a player's season. Is he taking good shots?
+            Each argument puts the verdict first and the evidence after.
           </p>
           <a href={methodologyUrl()}>How the argument works →</a>
         </div>

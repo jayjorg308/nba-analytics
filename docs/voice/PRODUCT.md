@@ -139,6 +139,13 @@ form, with a phrase that completes its headword ("Shot diet" then "Where a
 player's shots come from, counted as..."). Every sentence after the opener is
 whole. Adopted in the glossary pass, 2026-12-10.
 
+**33, whole sentences in section descriptions.** A section description is the
+gray caption under a caps title (CONTEXT.md, Section title recipe), and it
+may stay a lowercase phrase, as in "one row per game, newest first". Every
+sentence after the caption phrase is whole. Kickers, titles, column headers,
+and the footer tagline are labels, and rule 33 doesn't reach them. Adopted
+in the section descriptions pass, 2026-12-10.
+
 ## Workflow
 
 1. Find the string in source and read its comments first, for load-bearing

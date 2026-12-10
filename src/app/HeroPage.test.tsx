@@ -198,7 +198,7 @@ describe('HeroPage over the golden fixture', () => {
       el.textContent!.replace(/\s+/g, ' ').trim(),
     )
     expect(captionDescs).toContain(
-      'why his conversion lands where it does: points per shot by creation context, vs league average',
+      'why his conversion lands where it does, in points per shot by creation context, vs league average',
     )
 
     // the value chart: a row per charted context (rim + jumper parent, the

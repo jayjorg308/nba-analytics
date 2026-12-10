@@ -12,15 +12,15 @@ import type { TripClass } from '../domain/freethrowPayload'
 export const TEAM_COPY = {
   /** The one line of self-explanation, closing with the methodology cue. */
   toolNote:
-    'A tool, not an argument. Counts and flags, with no judgment on top. Every number here is the same arithmetic the player pages use, over the team’s shots.',
+    "This page is a tool, not an argument. It shows counts and flags and makes no judgment. Every number here uses the same arithmetic as the player pages, over the team's shots.",
   toolNoteCue: 'How to read it',
   profileCaption: 'ZONE BY ZONE',
-  profileDesc: 'the team’s shot diet and shot making, vs league average (making Δ in FG percentage points)',
+  profileDesc: "the team's shot diet and shot making, vs league average (making Δ in FG percentage points)",
   ledgerCaption: 'GAME LEDGER',
   ledgerDesc:
-    'one row per game, newest first. Box facts, plus the headline pair over that game’s shots.',
+    "one row per game, newest first. Each row has the box facts and the headline pair over that game's shots.",
   ledgerThinNote:
-    '† fewer than 50 attempts in the game. The pair still renders, with its count, and reads as noise, not as a result.',
+    '† fewer than 50 priced shots in the game. The pair still appears, with its count, but treat it as noise, not a result.',
   seasonsLabel: 'Seasons',
 } as const
 
@@ -55,10 +55,10 @@ export const HOME_COPY = {
     'the players this season is about, each with his priced shots to date against the league average',
   cardMeta: (number: string | null, games: number, priced: number) =>
     `${number === null ? '' : `Nº ${number} · `}${games} game${games === 1 ? '' : 's'} · ${priced} priced shots`,
-  cardDiet: 'shot diet vs the league’s',
+  cardDiet: "shot diet vs the league's",
   cardConversion: 'conversion vs expected',
   // Load-bearing: SMALL_SAMPLE_MAKING_ATTEMPTS (constants.ts) is the bar.
-  cardFlagNote: (bar: number) => `† conversion on fewer than ${bar} priced shots: treat as uncertain`,
+  cardFlagNote: (bar: number) => `† conversion on fewer than ${bar} priced shots, so treat it as uncertain`,
   noShotsYet: 'No shots yet',
   // The argument's one status line (an open detail of the plan, settled in
   // ADR-0087). Load-bearing: "yet". The card belongs to a living argument
@@ -75,7 +75,7 @@ export const HOME_COPY = {
   railDeparted: 'Not on the roster as last pulled',
   actGames: '03 · THE GAMES',
   quadrantDesc:
-    'every game so far, its shot diet against the league’s across and its conversion against expected up, each priced against the league as it stood that day',
+    "every game so far, its shot diet against the league's across and its conversion against expected up, each priced against the league as it stood that day",
   legendLatest: 'the latest game',
   actFloor: '04 · THE FLOOR',
   actLedger: '05 · THE LEDGER',
@@ -119,8 +119,8 @@ export const REPORT_COPY = {
   // (reportCard.ts filters later games out), so a shared card never moves.
   quadrantCaption: 'THE SEASON SO FAR',
   quadrantDesc:
-    'every game through this one, its shot diet against the league’s across and its conversion against expected up, each priced against the league as it stood that day',
-  xAxis: 'shot diet vs the league’s (PPS) →',
+    "every game through this one, its shot diet against the league's across and its conversion against expected up, each priced against the league as it stood that day",
+  xAxis: "shot diet vs the league's (PPS) →",
   yAxis: '↑ conversion vs expected (PPS)',
   legendTonight: 'this game',
   legendSeason: (season: string) => `${season} games so far`,
@@ -133,7 +133,7 @@ export const REPORT_COPY = {
   dotLabel: (date: string, matchup: string, result: string, diet: string, conversion: string) =>
     `${date} ${matchup}, ${result}. Diet ${diet}, conversion ${conversion}.`,
   dietAnchor: 'their diet at league rates',
-  leagueDietAnchor: 'the league’s diet',
+  leagueDietAnchor: "the league's diet",
   scoredAnchor: 'scored per shot',
   expectedAnchor: 'expected from their diet',
   pricedShots: (n: number) => `${n} priced shots`,
@@ -146,17 +146,17 @@ export const REPORT_COPY = {
     ]
       .filter(Boolean)
       .join(' and ') + ' not priced.',
-  courtCaption: 'BOTH TEAMS’ SHOTS',
+  courtCaption: "BOTH TEAMS' SHOTS",
   // Load-bearing: "zone-point conflicts aside". A conflict is dropped from
   // shots[] at export (ADR-0019), so it is on neither court nor in the
   // counts; the answers' unpriced note carries it. Heaves stay in the
   // Backcourt count though the court, like the page's, skips them.
   courtDesc:
-    'every attempt by both teams, made and missed, with counts by zone (zone-point conflicts aside). One game is too few shots to shade a zone.',
+    'every attempt by both teams, made and missed, with counts by zone, zone-point conflicts aside. One game is too few shots to shade a zone.',
   sidesCaption: 'BOTH SIDES',
   sidesDesc: 'each team on the same terms, priced against the same ruler',
   sidesNote:
-    'The mark shows the higher of the two on diet, scoring per shot, conversion, and free-throw points. Shares carry no mark. The table describes each side’s shots and credits neither defense.',
+    "The mark shows the higher of the two on diet, scoring per shot, conversion, and free-throw points. Shares carry no mark. The table describes each side's shots and credits neither defense.",
   rowDiet: 'Shot diet at league rates',
   rowScored: 'Scored per shot',
   rowConversion: 'Conversion vs expected',
@@ -172,7 +172,7 @@ export const REPORT_COPY = {
   // Load-bearing: expected is the diet-weighted expectation times priced
   // attempts, scored the points on those same attempts (reportCard.ts).
   playersNote:
-    'Expected and scored count priced field goals only, each attempt at the ruler’s league rate for its zone. Heaves, zone-point conflicts, and free throws are outside both.',
+    "Expected and scored count priced field goals only, each attempt at the ruler's league rate for its zone. Heaves, zone-point conflicts, and free throws are outside both.",
   // Load-bearing: "through" is inclusive (the ruler's DateTo), and the game
   // count comes from the league game log (ADR-0089). The dots sentence
   // follows wherever a chart is drawn; a player's night without one (no
@@ -181,7 +181,7 @@ export const REPORT_COPY = {
     `Priced against the league as it stood entering the day, ${games} games through ${through}.`,
   rulerPriorSeason: (season: string, games: string) =>
     `Priced against the full ${season} season, ${games} games, since no league game had been played before this one.`,
-  rulerDots: 'Each dot on the chart is priced against its own day’s league.',
+  rulerDots: "Each dot on the chart is priced against its own day's league.",
   draftTag: 'draft copy',
   // The emitted share page's meta (the ADR-0067 pattern at game grain).
   shareDescription: (team: string, date: string, matchup: string) =>
@@ -190,7 +190,7 @@ export const REPORT_COPY = {
   // in the court's place (ADR-0094). The photograph is named, not described:
   // its authored alt text covers the whole frame, and the card crops it.
   shareImageAlt: (team: string, score: string, date: string, matchup: string) =>
-    `${team} report card, ${score} ${matchup}, ${date}, with the game’s shot chart`,
+    `${team} report card, ${score} ${matchup}, ${date}, with the game's shot chart`,
   sharePhotoImageAlt: (team: string, score: string, date: string, matchup: string) =>
     `${team} report card, ${score} ${matchup}, ${date}, with a photograph from the game`,
   noSuchGame: (team: string, segment: string) => `No ${team} game on file for ${segment}.`,
@@ -219,18 +219,18 @@ export const PLAYER_COPY = {
   // throws or heaves has no diet to place.
   quadrantCaption: 'HIS GAMES',
   quadrantDesc:
-    'every game he took a priced shot in, his shot diet against the league’s across and his conversion against expected up, each priced against the league as it stood that day',
+    "every game he took a priced shot in, his shot diet against the league's across and his conversion against expected up, each priced against the league as it stood that day",
   legendLatest: 'his latest game',
   noPricedShot: 'No game with a priced shot yet, so nothing to place on the chart.',
   // Load-bearing: the season's own league average. The season view uses the
   // team payload's frontier ruler, as the team page does (ADR-0089).
   zoneCaption: 'ZONE BY ZONE',
   zoneDesc: (season: string) =>
-    `his season’s shot diet and shot making against the ${season} league average (making Δ in FG percentage points)`,
+    `his season's shot diet and shot making against the ${season} league average (making Δ in FG percentage points)`,
   logCaption: 'GAME LOG',
-  logDesc: 'every game he appeared in, newest first: his box line and his priced shots, against the league as it stood that day',
+  logDesc: 'every game he appeared in, newest first, with his box line and his priced shots against the league as it stood that day',
   logNote:
-    'Expected and scored count priced field goals only, each attempt at that game’s league rate for its zone. Heaves, zone-point conflicts, and free throws are outside both.',
+    "Expected and scored count priced field goals only, each attempt at that game's league rate for its zone. Heaves, zone-point conflicts, and free throws are outside both.",
   notOnFile: (team: string, slug: string, season: string) => `No ${team} player on file for ${slug} in ${season}.`,
   // The emitted share page's meta (ADR-0095 as amended 2026-10-29), over
   // the season card. Load-bearing: "priced" and "that day". Heaves and
@@ -249,7 +249,7 @@ export const PLAYER_COPY = {
 export const NIGHT_COPY = {
   cue: '↓ The night',
   seasonLink: (season: string) => `His ${season} season`,
-  cardLink: 'The game’s report card',
+  cardLink: "The game's report card",
   posterLabel: 'His night, priced',
   dietAnchor: 'his diet at league rates',
   expectedAnchor: 'expected from his diet',
@@ -265,7 +265,7 @@ export const NIGHT_COPY = {
   noMakes: 'no makes',
   drillOpen: (lines: number) => `The night in game order, ${lines} lines`,
   drillClose: 'Close the receipt',
-  receiptCaption: 'Every attempt and trip in game order, each field goal priced at the ruler’s league rate for its zone',
+  receiptCaption: "Every attempt and trip in game order, each field goal priced at the ruler's league rate for its zone",
   colTime: 'Time',
   colEvent: 'Event',
   colExpected: 'Exp',

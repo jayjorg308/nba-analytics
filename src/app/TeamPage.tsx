@@ -237,7 +237,7 @@ function HomeReady({
             title={TEAM_COPY.profileCaption}
             desc={
               <>
-                the team’s <Term id="shot-diet">shot diet</Term> and{' '}
+                the team's <Term id="shot-diet">shot diet</Term> and{' '}
                 <Term id="shot-making">shot making</Term>, vs league average (
                 <Term id="making-delta">making Δ</Term> in FG percentage&nbsp;points)
               </>
