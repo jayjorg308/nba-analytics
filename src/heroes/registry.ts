@@ -22,6 +22,7 @@ import { bubCarrington } from './bub-carrington'
 import { alexSarr } from './alex-sarr'
 import { austinReaves } from './austin-reaves'
 import { jalenBrunson } from './jalen-brunson'
+import { darrynPeterson } from './darryn-peterson'
 import type { HeroConfig } from './types'
 
 /** Ordered: the index page lists heroes in this order. */
@@ -37,6 +38,7 @@ export const HEROES: readonly HeroConfig[] = [
     shaiGilgeousAlexander,
     donovanMitchell,
   jalenBrunson,
+  darrynPeterson,
 ]
 
 export function heroBySlug(slug: string): HeroConfig | undefined {
