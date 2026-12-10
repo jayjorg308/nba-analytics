@@ -34,12 +34,14 @@ export function MethodologyPage() {
               the site's own answer-before-evidence rule (ADR-0018) to
               itself. It deliberately does NOT restate what the site is: the
               directory blurb that links here already said it, and this
-              page's reader most often arrives from that very sentence. */}
+              page's reader most often arrives from that very sentence.
+              "A shot", never "every attempt": backcourt heaves and
+              zone-conflict rows are never priced (THE HONESTY RULES). */}
           <p className="methodology-deck">
-            Not whether it went in. Good Shots judges every attempt by what a shot from
-            that spot is worth, then asks what the player's conversion added or cost. This
-            page explains the model behind the verdicts, the rules that keep them honest,
-            and where the numbers come from.
+            A shot's value makes it good, not whether it went in. Good Shots judges a shot
+            by what the league scores per shot from the same spot, then asks what the
+            player's conversion added or cost. This page explains the model behind the
+            verdicts, the rules that keep them honest, and where the numbers come from.
           </p>
         </header>
 
@@ -57,19 +59,25 @@ export function MethodologyPage() {
           <p>
             A made long two is still a bad shot, and a missed corner three is still a good
             one. Grading by outcome rewards the luck in a single make. Grading by value
-            reads the choice behind the shot.
+            judges the choice itself.
           </p>
           {/* The mechanism alone: the three-versus-two example lives in the
-              vocabulary section below, with the arithmetic. */}
+              vocabulary section below, with the arithmetic. A trip is not a
+              shot (THE LINE's point), so the sentence lists it beside the
+              shots rather than among them; it is priced in the same points
+              (CONTEXT.md, Trip value: "the product's one value unit"). */}
           <p>
-            The unit is points per shot: make rate times point value. One unit prices
-            every shot on the page, from a dunk to a corner three to a trip to the line.
+            The unit is points per shot, which is make rate times point value. One unit
+            prices a dunk, a corner three, and a trip to the line alike.
           </p>
+          {/* "Every page" was dropped from the comparison-class sentence: the
+              class is stated where a number is, not on every page (this one
+              and the directory state none). */}
           <p>
-            The benchmark is the league. A player's shot diet, where his attempts come
-            from, is weighed against the league's own diet, and his conversion against the
-            league's rates on the same shots. The comparison class is stated plainly on
-            every page: vs league average, never adjusted for position or role.
+            The benchmark is league average, never adjusted for position or role. A
+            player's shot diet, where his attempts come from, is weighed against the
+            league's own diet, and his conversion against the league's rates on the same
+            shots.
           </p>
           {/* The identity as an anchor plus two moves (ADR-0016), which is
               what the headline pair draws. Deliberately never "the two add
@@ -92,10 +100,10 @@ export function MethodologyPage() {
               would be invisible until the hero who breaks it. */}
           <p>
             Shot selection asks what his choices would be worth at league-average
-            shooting. Shot making asks what his conversion adds or costs on top. Both move
-            from one starting point: the value of the league's own diet. Together they
-            land exactly on the points per shot he scored from the field, over every
-            attempt the model counts.
+            shooting. Shot making asks what his conversion adds or costs on top. Both are
+            measured from the same starting point, the value of the league's own diet. That
+            value, plus selection, plus making, equals exactly the points per shot he
+            scored from the field, over every attempt the model counts.
           </p>
         </section>
 
@@ -103,18 +111,20 @@ export function MethodologyPage() {
           <header className="section-caption">
             <h2 id="methodology-honesty">THE HONESTY RULES</h2>
             <p className="section-caption-desc">
-              the flags and floors that keep small samples from talking big
+              complete counts, small-sample flags, and the attempts the evaluation leaves out
             </p>
           </header>
           {/* Completeness leads, and it is load-bearing rather than a boast:
               it is what turns the † flag from an apology into a fact about
               the player. The claim is checkable — the shot derive hard-fails
               unless the record's FGA equals the league's own season total
-              (the ADR-0069 oracle). */}
+              (the ADR-0069 oracle). "In an argument" is load-bearing: the
+              oracle is the hero derive's, and a team or player season page is
+              held to each game's box score instead (THE TEAM PAGE, below). */}
           <p>
-            The counts are the whole season, not a sample. Every field-goal attempt
-            through the stated date is in the numbers, checked against the league's own
-            season total before the page renders.
+            The counts are the whole season, not a sample. In an argument, every
+            field-goal attempt through the stated date is in the numbers, checked against
+            the league's own season total before anything is published.
           </p>
           {/* The 15-attempt bar is a DISPLAY concern, never an argument gate:
               aggregate.ts weights the diet over all six zones regardless of
@@ -123,13 +133,15 @@ export function MethodologyPage() {
               "enters the argument at 15 attempts", which contradicted the
               aggregation and was falsifiable on two live pages (SGA's
               corners at 13 and 5, Raynaud's at 14 and 11 — muted rows still
-              carrying real numbers). Do not restore that shorthand. */}
+              carrying real numbers). Do not restore that shorthand. Nor say
+              the bar gates the court's shading: ZoneOverlay shades all six
+              zones regardless of `included`. */}
           <p>
             So when a rate carries the † flag, it is because the player took fewer than 50
             shots from there, not because we looked at fewer. A zone under 15 attempts is
-            muted rather than dropped: its rate is too thin to lean on, but its attempts
-            still count in the diet, since removing them would misstate where he shoots
-            from. Attempt counts stay visible wherever a rate is stated.
+            muted rather than dropped. Its rate comes from too few attempts to rely on, but
+            those attempts still count in the diet, since removing them would misstate where
+            he shoots from. Attempt counts stay visible wherever a rate is stated.
           </p>
           {/* Two different mechanisms, deliberately not collapsed into one:
               a zone-conflict row is dropped at derive and never reaches the
@@ -140,15 +152,17 @@ export function MethodologyPage() {
               describe it. */}
           <p>
             Two kinds of attempt sit outside the evaluation, and both are counted and
-            reported rather than quietly removed. When the NBA's record contradicts
-            itself, a shot scored as a two but placed in a three-point zone, the row is
-            dropped instead of guessed into a zone. Backcourt heaves stay in the record
-            but are set aside, since a desperation launch says nothing about shot
-            selection.
+            reported, never hidden. When the NBA's record contradicts itself, as when a
+            shot is scored as a two but placed in a three-point zone, the row is dropped
+            instead of guessed into a zone. Backcourt heaves stay in the record but are
+            set aside, since a desperation heave isn't a shot-selection decision.
           </p>
+          {/* "Each argument's" is load-bearing: a player's night has a byline
+              too, and it carries the game's result and his box line, not a
+              date the data runs through or a count of games. */}
           <p>
-            Every page's byline states the exact record it argues from: the player, the
-            season, through a stated date, over a stated number of games.
+            Each argument's byline states the record it argues from: the player, the
+            season, the date the data runs through, and the number of games.
           </p>
         </section>
 
@@ -156,7 +170,7 @@ export function MethodologyPage() {
           <header className="section-caption">
             <h2 id="methodology-data">THE DATA</h2>
             <p className="section-caption-desc">
-              official sources, reconciled exactly, committed before they render
+              official sources, the exact checks between them, and every gap reported
             </p>
           </header>
           {/* "The checks are exact ones", never "the sources must agree
@@ -169,7 +183,9 @@ export function MethodologyPage() {
               exact is the identity battery that hard-fails at derive, so
               only those are named here. The league season totals earn
               their place in the list because THE HONESTY RULES above
-              cites that check. */}
+              cites that check. The section description says "the exact checks
+              between them" for the same reason: "reconciled exactly" claimed
+              it of every source. */}
           <p>
             Every number starts in the NBA's official record: the shot chart, the league's
             tracking dashboards, play-by-play, box scores, and the league's own season
@@ -183,15 +199,15 @@ export function MethodologyPage() {
               shortfall is its reported case (pinned per game in
               season.config.json, which only a human PR can move). */}
           <p>
-            Where a source genuinely falls short, the gap is measured rather than smoothed
-            over. The league's tracking cameras occasionally miss minutes, so a player's
-            tracked attempts can land below his official count. That gap is counted,
-            characterized game by game, and shown on the page instead of quietly closed. A
-            make whose evidence is ambiguous stays unknown rather than becoming a guess.
+            Where a source falls short, the gap is measured, not hidden. The league's
+            tracking cameras sometimes miss minutes, so a player's tracked attempts can
+            fall below his official count. That gap is counted, traced to the games it
+            happened in, and shown on the page instead of filled in. A make whose evidence
+            is ambiguous stays unknown rather than becoming a guess.
           </p>
           <p>
-            The site itself is static: the data behind each page is a committed file,
-            refreshed only after every check passes.
+            The site is static. The data behind each page is a file published with the
+            site, and a new version replaces it only after every check passes.
           </p>
         </section>
 
@@ -212,7 +228,7 @@ export function MethodologyPage() {
               provenance to accountability, which is the part the guards can
               actually prove. Do not restore the authorship boast. */}
           <p>
-            No formula writes these. A verdict is a judgment about a season, drafted with
+            No formula writes the verdicts. A verdict is a judgment about a season, drafted with
             the tools any writer now has, then edited and signed off by a person who
             stands behind it.
           </p>
@@ -222,21 +238,21 @@ export function MethodologyPage() {
               against the ladder's FAR_PPS = 0.15. So a grading word promises
               at least its rung, never exactly it. */}
           <p>
-            What keeps it honest is none of that. Every directional claim in a verdict is
-            asserted against the same data the page renders, and grading words are priced
-            on one shared scale, so a phrase like “well above” promises at least the same
-            magnitude on every page.
+            The drafting is not what keeps a verdict honest. A test checks every
+            directional claim in a verdict against the same data the page renders. Grading
+            words are priced on one shared scale, so a phrase like "well above"
+            promises at least the same magnitude on every page.
           </p>
           <p>
-            When the data moves, the words are rewritten or the site does not build. A
-            claim is never loosened to keep a sentence alive.
+            When the data changes, the words are rewritten or the site does not build. A
+            test is never loosened to save a sentence.
           </p>
         </section>
 
         <section className="methodology-section" aria-labelledby="methodology-team">
           <header className="section-caption">
             <h2 id="methodology-team">THE TEAM PAGE</h2>
-            <p className="section-caption-desc">the same arithmetic, over a team’s shots, with no verdict</p>
+            <p className="section-caption-desc">the same arithmetic, over a team's shots, with no verdict</p>
           </header>
           {/* Structural copy (ADR-0081), verified against the code, not a
               description of it: the team surface (the site root, /jazz, and
@@ -252,10 +268,10 @@ export function MethodologyPage() {
               ruler, so it stays true. The rulers are THE REPORT CARD
               section's, below. */}
           <p>
-            The team page is a tool, not an argument. It takes every shot a team’s players took,
+            The team page is a tool, not an argument. It takes every shot a team's players took,
             runs the same two-axis arithmetic the player pages run, and shows the result with no
-            verdict on top. The season view is that arithmetic over the whole season. Each game
-            row is the same arithmetic over that game’s shots alone, beside the box score.
+            verdict. The season view is that arithmetic over the whole season. Each game
+            row is the same arithmetic over that game's shots alone, beside the box score.
           </p>
           {/* Player season pages (ADR-0095). "With a shot for the team that
               season" is load-bearing: seasonShooters lists shot rows only,
@@ -263,9 +279,9 @@ export function MethodologyPage() {
               line on that game's report card" is guarded over every
               published season by playerSeason.real.test.ts. */}
           <p>
-            Every player with a shot for the team that season has a page of his own: the same
-            arithmetic over his shots, his season against the league and each of his games
-            priced exactly as his line on that game’s report card.
+            Every player with a shot for the team that season has a page of his own. It runs
+            the same arithmetic over his shots, with his season against the league and each of
+            his games priced exactly as his line on that game's report card.
           </p>
           {/* A player's night (ADR-0096). "Who appears in a game" is
               load-bearing: a night exists for every subject box line,
@@ -277,24 +293,28 @@ export function MethodologyPage() {
               load boundary. "Field-goal rates only" is the ruler's
               zoneBaseline, which carries no free-throw rate. */}
           <p>
-            Every one of the team’s players who appears in a game has a night of his own: his
-            shots in that game priced the way that game’s report card prices them, the same two
-            numbers as his dot on his season page, and every attempt and free throw itemized
-            down to his points in the box score. Free throws are counted, not priced, because the
+            Every one of the team's players who appears in a game has a night of his own. It
+            prices his shots in that game the way that game's report card prices them, shows the
+            same two numbers as his dot on his season page, and itemizes every attempt and free
+            throw down to his points in the box score. Free throws are counted, not priced, because the
             league rates a game is priced against cover field goals only.
           </p>
           {/* "Every game" is load-bearing: a game whose box score is missing
               cannot be in the payload at all (reconcile_box fails the
               derive and the export), so the frontier and the ledger agree by
               construction. "A mark" is the ledger's † under the making bar
-              (TeamLedgerTable). */}
+              (TeamLedgerTable). The zone sentence states no volume reason: an
+              earlier draft said no zone reaches fifteen attempts in one
+              night, false for a team (2025-26: Above the Break 3 topped 15
+              in 80 of 82 Jazz games), and the season court shades every zone
+              whatever its count. Counts-only is ADR-0084's choice. */}
           <p>
             The team record is held to the box score before it is published. In every game,
-            every shooter’s attempts in the shot record must equal his attempts in the box
+            every shooter's attempts in the shot record must equal his attempts in the box
             score, and a game without its box score is not published. Nothing on the page is
             hidden while a sample is small. A game with few attempts shows its count and a
-            mark, and zones in a single game show counts only, because no zone reaches the
-            fifteen attempts the shading needs in one night.
+            mark, and the zones of a single game show makes and attempts only, never shading,
+            because one game is too small a sample for a zone's rate.
           </p>
         </section>
 
@@ -314,9 +334,9 @@ export function MethodologyPage() {
               filters later games out). */}
           <p>
             Every published game has a report card. It answers two questions for the team,
-            “Good shots?” and “Did they fall?”, sets both teams side by side on the same terms,
-            lists the line of every player who took a shot or a free throw, and places the game
-            among the season’s games so far.
+            "Good shots?" and "Did they fall?" It also sets both teams side
+            by side on the same terms, lists the line of every player who took a shot or a free
+            throw, and places the game among the season's games so far.
           </p>
           {/* The pre-game ruler (ADR-0089): the LeagueAverages frame through
               the day before the game, inclusive, this season's games only;
@@ -328,10 +348,10 @@ export function MethodologyPage() {
               ruler line (REPORT_COPY.rulerPreGame / rulerPriorSeason) states
               the ruler and its game count, from the league game log. */}
           <p>
-            Each game is priced against the league as it stood entering the day, its rates by
-            zone over every game played this season before that day. Every game on a date shares
+            Each game is priced against the league as it stood entering the day, using its rates
+            by zone over every game played this season before that day. Every game on a date shares
             that ruler, pulled once and never changed, so a card reads the same long after it is
-            shared. A game on the league’s opening night has nothing before it to price against,
+            shared. A game on the league's opening night has nothing before it to price against,
             so it uses the whole prior season and says so. Every card names its ruler and how
             many league games it holds.
           </p>
@@ -345,10 +365,10 @@ export function MethodologyPage() {
               equal to the card by reportCard.real.test.ts and
               playersNight.real.test.ts. */}
           <p>
-            Season numbers use a different ruler. A team’s season and each player’s season are
-            measured against the league’s rates for the season so far, the way a player’s
-            argument is. Every single game, whether a dot on a chart or a row in a list, is
-            priced against its own day’s ruler, so it always matches its card.
+            Season numbers use a different ruler. A team's season and each player's season are
+            measured against the league's rates for the season so far, the way a player's
+            argument is. Every game, whether a dot on a chart or a row in a list, is
+            priced against its own day's ruler, so it always matches its card.
           </p>
           {/* Computed copy (ADR-0090, src/teams/computedCopy.ts): templates
               authored once and picked by band (bandOf on the displayed
@@ -363,11 +383,11 @@ export function MethodologyPage() {
           <p>
             The words on a report card work the other way from a verdict. A formula writes them.
             Each answer is chosen from a fixed set by where its number falls, so the same number
-            gets the same words on every card. The magnitude words are the verdicts’ own, from
-            “a bit” to “far”, and clear the same floors, with making held to bands twice as wide
-            because one game’s shooting swings much wider than a season’s. The words describe the
-            numbers and never grade the game or say why it went that way. From the season’s tenth
-            game on, a card also ranks the game among the season’s games so far.
+            gets the same words on every card. The magnitude words are the verdicts' own, from
+            "a bit" to "far", and clear the same floors, with making held to bands twice as wide
+            because one game's shooting varies more than a season's. The words describe the
+            numbers and never grade the game or say why it went that way. From the season's tenth
+            game on, a card also ranks the game among the season's games so far.
           </p>
           {/* Freshness (ADR-0091). "A run late each night and another each
               morning" is the operations schedule, not code: the two Task
@@ -385,8 +405,8 @@ export function MethodologyPage() {
           <p>
             The site does not update live. A scheduled run late each night and another each
             morning look for new games. A game is published by the first run that finds every
-            source it needs. Those are its box score and play-by-play, its ruler, both teams’
-            shots matching the box score, and the league’s own record of the game. A game missing
+            source it needs. Those are its box score and play-by-play, its ruler, both teams'
+            shots matching the box score, and the league's own record of the game. A game missing
             any of them waits for a later run, and nothing is published until every check passes.
             Once a game is published, later runs cannot change its numbers. A run that would
             change them stops instead, and only a reviewed correction can.
@@ -452,8 +472,8 @@ export function MethodologyPage() {
               without it the closing claim would exclude an image it bakes in. */}
           <p className="methodology-credits-note">
             Player headshots are the NBA's standard player photographs, from the league's
-            media CDN. Team marks are the franchises' primary marks from the same source,
-            normalized to one shared canvas. The Good Shots wordmark is the site's own
+            own media servers. Team marks are the franchises' primary marks from the same
+            source, fitted to one shared canvas. The Good Shots wordmark is the site's own
             branding, and the type is set in Public Sans, IBM Plex Mono, and Big Shoulders
             Display, all open-licensed and self-hosted. A game's own photograph, when it has
             one, is credited on that game's report card and on its share card. Share cards
