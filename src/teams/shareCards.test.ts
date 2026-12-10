@@ -55,7 +55,7 @@ describe('gamePageMeta', () => {
   })
 
   it('describes the card it points at: the game’s court, or its photograph (ADR-0094)', () => {
-    expect(meta.imageAlt).toBe('Utah Jazz report card, L 30–39 @ GSW, Jan 3, 2026, with the game’s shot chart')
+    expect(meta.imageAlt).toBe("Utah Jazz report card, L 30–39 @ GSW, Jan 3, 2026, with the game's shot chart")
     const slug = Object.keys(GAME_PHOTOS)[0]!
     const photographed = { ...row, slug }
     expect(gamePageMeta(utahJazz, '2026-27', photographed).imageAlt).toBe(

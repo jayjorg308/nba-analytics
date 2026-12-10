@@ -511,7 +511,7 @@ function Players({ side, hrefOf }: { side: SideCard; hrefOf: (name: string) => s
   return (
     <div className="table-panel">
       <div className="zone-scroll">
-        <table className="zone-table report-table" aria-label="Each player’s night">
+        <table className="zone-table report-table" aria-label="Each player's night">
           <thead>
             <tr>
               <th scope="col">Player</th>

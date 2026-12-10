@@ -63,7 +63,7 @@ describe('PlayersNightPage', () => {
     expect(screen.getByText('Utah Jazz · Jan 3, 2026 · @ GSW')).toBeTruthy()
     expect(screen.getByText(/^L 30–39 · 22 pts · /)).toBeTruthy()
     expect(screen.getByRole('link', { name: '← His 2025-26 season' }).getAttribute('href')).toBe('/jazz/keyonte-george')
-    expect(screen.getByRole('link', { name: 'The game’s report card →' }).getAttribute('href')).toBe('/jazz/2026-01-03-gsw')
+    expect(screen.getByRole('link', { name: "The game's report card →" }).getAttribute('href')).toBe('/jazz/2026-01-03-gsw')
     // The two answers at player grain, with the conflict outside both.
     expect(screen.getByRole('heading', { name: 'Good shots?' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Did they fall?' })).toBeTruthy()

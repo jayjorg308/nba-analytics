@@ -93,7 +93,7 @@ describe('ReportCardPage', () => {
     expect(within(sides).getByText(/1 technical/)).toBeTruthy()
     // Players: the shotless free-throw trip shows no expected value, and
     // every name opens that player's night (ADR-0096), his included.
-    const players = screen.getByRole('table', { name: 'Each player’s night' })
+    const players = screen.getByRole('table', { name: "Each player's night" })
     const hendricks = within(players).getByText('Taylor Hendricks').closest('tr')!
     expect(within(hendricks).getAllByText('—')).toHaveLength(3)
     expect(within(players).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([

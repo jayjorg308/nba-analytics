@@ -226,7 +226,7 @@ function GameLog({ team, ps }: { team: TeamConfig; ps: PlayerSeason }) {
   return (
     <div className="table-panel">
       <div className="zone-scroll">
-        <table className="zone-table report-table player-log" aria-label={`${ps.player.name}’s game log`}>
+        <table className="zone-table report-table player-log" aria-label={`${ps.player.name}'s game log`}>
           <thead>
             <tr>
               <th scope="col">Date</th>
