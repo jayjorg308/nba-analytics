@@ -1055,6 +1055,16 @@ def test_accepted_season_fact_changes_reach_the_report_and_the_status_record():
     assert report == []
 
 
+def test_accepted_season_totals_changes_reach_the_report_and_the_status_record():
+    # ADR-0080 as amended 2026-12-10: other players' league totals.
+    changes = ["league_season_totals {'player_id': 203924, ...}: fga 117 -> 116"]
+    report: list[str] = []
+    assert su.accepted_season_fact_changes(
+        {"_leagueSeasonTotalsChanges": changes}, report,
+        key="_leagueSeasonTotalsChanges", label="league season totals") == changes
+    assert report == ["league season totals: 1 change(s) accepted"]
+
+
 # --- Published game drift (ADR-0091 as amended 2026-11-16) ------------------------
 #
 # The real league game log of 2026-11-16 cut to two published Jazz games:

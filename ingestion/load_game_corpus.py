@@ -369,8 +369,17 @@ def load_game_corpus(
     allow_changed: bool = False,
     allow_missing_games: bool = False,
     universe_games: set[str] | None = None,
+    accept_frame_changes: bool = False,
 ) -> dict:
-    """universe_games (the season loop's mid-season mode): the caller states
+    """accept_frame_changes (the season loop's loads, never the CLI): a
+    correction to another player's league_season_totals row is applied
+    without halting and returned as `_leagueSeasonTotalsChanges` (ADR-0080 as
+    amended 2026-12-10). The totals artifact restages every player in the
+    league, and another player's FGA falling from 117 to 116 halted every
+    dark hero session on 2026-12-10, the rule the hero load's season facts
+    got on 2026-11-02. The hero's own row is the subject and still halts.
+
+    universe_games (the season loop's mid-season mode): the caller states
     the game universe explicitly — discovery games at or before the settled
     frontier — REPLACING the disk-wide box scan, which is frontier-blind (it
     would sweep in post-frontier corpus games and fail Gate 5). The scan
@@ -419,6 +428,14 @@ def load_game_corpus(
                 "league_season_totals", ("player_id", "season", "season_type"),
                 monotone_cols=("gp", "fgm", "fga", "ftm", "fta", "pts"),
             )
+            # Everyone else's totals, flushed as their own scope: the loop
+            # accepts their corrections, never the hero's (as amended
+            # 2026-12-10).
+            league_totals = lhs.TableUpsert(
+                "league_season_totals", ("player_id", "season", "season_type"),
+                monotone_cols=("gp", "fgm", "fga", "ftm", "fta", "pts"),
+                report_key="league_season_totals:league",
+            )
 
             for row in totals_rows:
                 pid = int(row[col["PLAYER_ID"]])
@@ -427,7 +444,7 @@ def load_game_corpus(
                         "player_id": pid, "name": str(row[col["PLAYER_NAME"]]),
                         "snapshot_id": totals_snap, "run_id": run_id})
                     stager.known_players.add(pid)
-                totals.stage({
+                (totals if pid == player_id else league_totals).stage({
                     "player_id": pid, "season": season, "season_type": season_type,
                     "gp": int(row[col["GP"]]), "fgm": int(row[col["FGM"]]),
                     "fga": int(row[col["FGA"]]), "ftm": int(row[col["FTM"]]),
@@ -494,10 +511,19 @@ def load_game_corpus(
             report: dict = {}
             changed_detail: list[str] = []
             stager.flush(report, changed_detail)
-            totals.flush(cur, report, changed_detail,
-                         scope=("season = %s AND season_type = %s",
-                                [season, season_type]))
+            season_scope_sql = "season = %s AND season_type = %s"
+            totals.flush(cur, report, changed_detail, scope=(
+                "player_id = %s AND " + season_scope_sql, [player_id, season, season_type]))
+            mark = len(changed_detail)
+            league_totals.flush(cur, report, changed_detail, scope=(
+                "player_id <> %s AND " + season_scope_sql, [player_id, season, season_type]))
+            totals_detail = changed_detail[mark:]
+            if accept_frame_changes:
+                del changed_detail[mark:]
             halting = sum(c["changed"] + c["deleted"] for c in report.values())
+            if accept_frame_changes:
+                accepted = report["league_season_totals:league"]
+                halting -= accepted["changed"] + accepted["deleted"]
             if halting and not allow_changed:
                 raise lhs.LoadHalt(
                     f"{halting} row(s) changed or deleted against current state. "
@@ -518,6 +544,8 @@ def load_game_corpus(
                 cur, player_id, season, season_type, run_id,
                 allow_missing_games=allow_missing_games,
             )
+            if accept_frame_changes and totals_detail:
+                report["_leagueSeasonTotalsChanges"] = totals_detail
             cur.execute("UPDATE load_run SET report = %s WHERE run_id = %s",
                         (lhs.Jsonb(report), run_id))
         conn.commit()
