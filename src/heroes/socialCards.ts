@@ -69,7 +69,7 @@ export function methodologyPageMeta(): HeroPageMeta {
   return {
     title: 'Methodology · Good Shots',
     description:
-      'How Good Shots judges a shot: expected value in points per shot, the league diet as the benchmark, and the tests that keep every verdict honest.',
+      'Good Shots judges a shot by its expected value in points per shot, with the league as the benchmark. Tests check each verdict against the data on its page.',
     imageUrl: `${SITE_ORIGIN}/social-card.png`,
     imageAlt: 'Good Shots wordmark beside a basketball',
     url: `${SITE_ORIGIN}/methodology`,
@@ -84,7 +84,7 @@ export function argumentsPageMeta(): HeroPageMeta {
     // Mirrors HeroIndexPage's runtime document.title.
     title: 'Arguments · Good Shots',
     description:
-      'One question, one player at a time: is he taking good shots? An NBA shot-selection argument, verdict first and evidence after.',
+      "Good Shots asks one question of an NBA player's season. Is he taking good shots? Each argument puts the verdict first and the evidence after.",
     imageUrl: `${SITE_ORIGIN}/social-card.png`,
     imageAlt: 'Good Shots wordmark beside a basketball',
     url: `${SITE_ORIGIN}/arguments`,
@@ -99,7 +99,7 @@ export function heroPageMeta(
 ): HeroPageMeta {
   return {
     title: `${hero.playerName} · ${season.season} · shot selection`,
-    description: `${hero.thesis} An NBA shot-selection argument, verdict first and evidence after.`,
+    description: `${hero.thesis} This NBA shot-selection argument puts the verdict first and the evidence after.`,
     imageUrl: `${SITE_ORIGIN}/${socialCardPath(hero)}`,
     imageAlt: `${hero.playerName} beside the Good Shots wordmark`,
     url: canonicalAlias

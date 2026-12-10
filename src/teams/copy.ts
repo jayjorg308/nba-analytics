@@ -88,11 +88,11 @@ export const HOME_COPY = {
     `every player argument on file, ${team} players first, each a complete page about one season`,
   allArguments: 'All arguments →',
   // The season card and the emitted share pages (ADR-0087). Load-bearing:
-  // "every shooter's season". A player with free throws but no shot has no
+  // "every shooter". A player with free throws but no shot has no
   // season page (ADR-0095).
   cardCue: 'The latest game →',
   shareDescription: (team: string, season: string) =>
-    `${team} ${season}, game by game. Every game’s report card and every shooter’s season, each game priced against the league as it stood that day.`,
+    `Every ${team} game in ${season} gets a report card, and every shooter gets a season page. Each game is priced against the league as it stood that day.`,
 } as const
 
 /** The team report card's STRUCTURAL copy (docs/plans/jazz-first-site.md):
@@ -185,7 +185,7 @@ export const REPORT_COPY = {
   draftTag: 'draft copy',
   // The emitted share page's meta (the ADR-0067 pattern at game grain).
   shareDescription: (team: string, date: string, matchup: string) =>
-    `${team} report card, ${date} ${matchup}. Shot diet and conversion against the league as it stood that day, both teams on the same terms.`,
+    `The ${team} report card for ${date} ${matchup} measures both teams' shot diets and conversion against the league as it stood that day.`,
   // Two forms because the card has two: the game's court, or its photograph
   // in the court's place (ADR-0094). The photograph is named, not described:
   // its authored alt text covers the whole frame, and the card crops it.
@@ -238,7 +238,7 @@ export const PLAYER_COPY = {
   // against its own pre-game ruler (playerSeason.ts); the zone view uses the
   // season's frontier ruler, so "that day" stays off it.
   shareDescription: (name: string, team: string, season: string) =>
-    `${name}, ${team} ${season}, game by game. Each game’s priced shots against the league as it stood that day, and his season zone by zone.`,
+    `${name}'s ${season} ${team} season page measures his priced shots in each game against the league as it stood that day, then shows the season zone by zone.`,
 } as const
 
 /** A player's night's STRUCTURAL copy (ADR-0096): the tool class, so no
@@ -294,7 +294,7 @@ export const NIGHT_COPY = {
   // "that day" (the game's pre-game ruler) and "his box score" (the receipt
   // closes on his box points).
   shareDescription: (name: string, team: string, date: string, matchup: string) =>
-    `${name}, ${team} ${date} ${matchup}. His shots priced against the league as it stood that day, every attempt and trip down to his box score.`,
+    `${name}'s shots for the ${team} on ${date} ${matchup} are priced against the league as it stood that day. Every attempt and trip is listed, down to his box score.`,
 } as const
 
 /** The receipt's trip labels, one per trip class (ADR-0053). */
