@@ -341,7 +341,7 @@ describe('HeroPage over the golden fixture', () => {
     const trigger = screen.getByRole('button', { name: 'shot diet' })
     fireEvent.click(trigger)
     const dialog = screen.getByRole('dialog', { name: 'Shot diet definition' })
-    expect(dialog.textContent).toContain('The raw material of shot selection')
+    expect(dialog.textContent).toContain('Shot selection judges a diet by what its shots are worth')
     fireEvent.keyDown(dialog, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).toBeNull()
 
