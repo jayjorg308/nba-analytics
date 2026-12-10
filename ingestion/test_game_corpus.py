@@ -83,9 +83,53 @@ def test_corpus_reload_is_a_no_op(store):
     for table, counts in second.items():
         assert counts["inserted"] == 0, table
         assert counts["changed"] == 0, table
-    # ...the totals re-assert as unchanged, and trips rebuild identically.
-    assert second["league_season_totals"]["unchanged"] > 0
+    # ...the totals re-assert as unchanged (the hero's row and everyone
+    # else's, two scopes), and trips rebuild identically.
+    assert second["league_season_totals"]["unchanged"] == 1
+    assert second["league_season_totals:league"]["unchanged"] > 0
     assert trips["rebuilt"] == 3
+
+
+# --- Other players' league totals (ADR-0080 as amended 2026-12-10) ---------------
+
+HERO_ID = json.loads(
+    (FIXTURES / "snapshot.truncated.json").read_text(encoding="utf-8"))["_meta"]["player_id"]
+
+
+def _raise_one_totals_row(conn, where: str, col: str) -> None:
+    """Raise one stored row so the incoming artifact reads as a decrease."""
+    with conn.cursor() as cur:
+        cur.execute(f"UPDATE league_season_totals SET {col} = {col} + 1 WHERE ctid ="
+                    f" (SELECT ctid FROM league_season_totals WHERE {where} LIMIT 1)")
+    conn.commit()
+
+
+def test_another_players_totals_correction_still_halts_outside_the_loop(store):
+    load_fixture_corpus(store)
+    _raise_one_totals_row(store, f"player_id <> {HERO_ID}", "fga")
+    with pytest.raises(lhs.LoadHalt, match="league_season_totals"):
+        load_fixture_corpus(store)
+
+
+def test_the_loop_accepts_another_players_totals_correction_and_records_it(store):
+    load_fixture_corpus(store)
+    _raise_one_totals_row(store, f"player_id <> {HERO_ID}", "fga")
+    report = load_fixture_corpus(store, accept_frame_changes=True)
+    assert report["league_season_totals:league"]["changed"] == 1
+    assert report["league_season_totals"]["unchanged"] == 1  # the hero's own row
+    (change,) = report["_leagueSeasonTotalsChanges"]
+    assert change.startswith("league_season_totals ") and " fga " in change
+    # The incoming artifact stands: the league sums are the golden's again.
+    payload = export_fixture_payload(store)
+    assert efp.payload_text(payload) == FT_GOLDEN.read_text(encoding="utf-8")
+
+
+def test_the_loop_flag_never_accepts_the_heros_totals_correction(store):
+    load_fixture_corpus(store)
+    _raise_one_totals_row(store, f"player_id = {HERO_ID}", "fga")
+    with pytest.raises(lhs.LoadHalt,
+                       match=f"league_season_totals {{'player_id': {HERO_ID}"):
+        load_fixture_corpus(store, accept_frame_changes=True)
 
 
 def test_shot_context_golden_roundtrip_through_the_store(store):

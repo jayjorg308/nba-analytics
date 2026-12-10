@@ -457,14 +457,18 @@ def accepted_player_renames(load_report: dict, report: list[str]) -> list[str] |
     return renames
 
 
-def accepted_season_fact_changes(load_report: dict, report: list[str]) -> list[str] | None:
+def accepted_season_fact_changes(load_report: dict, report: list[str],
+                                 key: str = "_leagueSeasonFactChanges",
+                                 label: str = "league season facts") -> list[str] | None:
     """Other players' season-fact corrections a loop hero load accepted
     (ADR-0080 as amended 2026-11-02), reported in the session's lines with
     each diff; the caller records them in the session's status file as
-    leagueSeasonFactChanges."""
-    changes = load_report.get("_leagueSeasonFactChanges")
+    leagueSeasonFactChanges. The corpus load's league totals (key
+    _leagueSeasonTotalsChanges, label "league season totals", as amended
+    2026-12-10) are recorded the same way as leagueSeasonTotalsChanges."""
+    changes = load_report.get(key)
     if changes:
-        line = f"league season facts: {len(changes)} change(s) accepted"
+        line = f"{label}: {len(changes)} change(s) accepted"
         log(f"  {line}")
         for change in changes:
             log(f"    {change}")
@@ -504,8 +508,9 @@ def db_derive(args: argparse.Namespace, player: str, season: str,
     """The DB-engine derive phase (ADR-0080): load the session's snapshots
     into the record store (every reconciliation live; change detection halts
     on corrections, growth flows, and a league frame or tracking baseline
-    change, a player rename, or another player's season-fact correction is
-    accepted and returned for the status file, keyed by its status field),
+    change, a player rename, or another player's season-fact or season-totals
+    correction is accepted and returned for the status file, keyed by its
+    status field),
     then export the four payloads to the same derived paths the
     file derives use. A LoadHalt or any loader/export hard-fail is a session
     Halt."""
@@ -538,9 +543,13 @@ def db_derive(args: argparse.Namespace, player: str, season: str,
             records["leagueTrackingChanges"] = accepted_frame_changes(
                 tracking_report, report,
                 key="_leagueTrackingChanges", label="league tracking")
-            lgc.load_game_corpus(conn, player, season,
-                                 totals_path=totals_path,
-                                 universe_games=universe)
+            corpus_report = lgc.load_game_corpus(conn, player, season,
+                                                 totals_path=totals_path,
+                                                 universe_games=universe,
+                                                 accept_frame_changes=True)
+            records["leagueSeasonTotalsChanges"] = accepted_season_fact_changes(
+                corpus_report, report,
+                key="_leagueSeasonTotalsChanges", label="league season totals")
         except lhs.LoadHalt as halt:
             raise Halt(f"record-store load halted: {halt}") from halt
         except SystemExit as exc:
