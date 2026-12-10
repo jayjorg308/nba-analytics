@@ -91,7 +91,7 @@ describe('nightPageMeta (ADR-0096)', () => {
     expect(meta.url).toBe(`${SITE_ORIGIN}/jazz/2026-01-03-gsw/keyonte-george`)
     expect(meta.title).toBe('Keyonte George · Jan 3, 2026 · Utah Jazz')
     expect(meta.description).toBe(
-      'Keyonte George, Utah Jazz Jan 3, 2026 @ GSW. His shots priced against the league as it stood that day, every attempt and trip down to his box score.',
+      "Keyonte George's shots for the Utah Jazz on Jan 3, 2026 @ GSW are priced against the league as it stood that day. Every attempt and trip is listed, down to his box score.",
     )
     const game = gamePageMeta(utahJazz, '2025-26', row)
     expect([meta.imageUrl, meta.imageAlt]).toEqual([game.imageUrl, game.imageAlt])
@@ -164,7 +164,7 @@ describe('playerPageMeta (ADR-0095)', () => {
     expect(canonical.url).toBe(`${SITE_ORIGIN}/jazz/keyonte-george`)
     expect(canonical.title).toBe('Keyonte George · 2026-27 · Utah Jazz')
     expect(canonical.description).toBe(
-      'Keyonte George, Utah Jazz 2026-27, game by game. Each game’s priced shots against the league as it stood that day, and his season zone by zone.',
+      "Keyonte George's 2026-27 Utah Jazz season page measures his priced shots in each game against the league as it stood that day, then shows the season zone by zone.",
     )
     expect(playerPageMeta(jazz, '2025-26', keyonte).url).toBe(`${SITE_ORIGIN}/jazz/2025-26/keyonte-george`)
   })
