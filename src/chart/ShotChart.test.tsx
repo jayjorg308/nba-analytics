@@ -22,7 +22,7 @@ describe('ShotChart', () => {
     )
     // golden: 15 shots, 1 synthetic backcourt at locY 550 (off-frame)
     expect(container.querySelectorAll('.shot-dot')).toHaveLength(14)
-    getByText(/1 shot beyond half-court not shown/)
+    getByText(/1 shot from beyond half-court is left off the chart/)
   })
 
   it('encodes made and missed distinctly, missed under made', () => {

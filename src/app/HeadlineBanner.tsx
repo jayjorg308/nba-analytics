@@ -81,8 +81,8 @@ export function HeadlineBanner({
                 </div>
                 <p className="headline-note">
                     Expected PPS prices every shot at league-average shooting.
-                    {' '}{subject.Possessive} shot selection moves this number, not whether they go
-                    in.
+                    {' '}{subject.Possessive} shot selection changes this number, and whether the
+                    shots go in does not.
                 </p>
             </section>
             <section
@@ -125,8 +125,8 @@ export function HeadlineBanner({
                     </div>
                 </div>
                 <p className="headline-note">
-                    Comparing {subject.possessive} actual PPS vs what league-average shooting
-                    yields from the same shots.
+                    {subject.Possessive} conversion is {subject.possessive} actual PPS minus what
+                    league-average shooting scores on the same shots.
                 </p>
             </section>
         </div>

@@ -1,6 +1,12 @@
 import { Fragment } from 'react'
 import type { BandMetricsRow, ShotMetrics, ZoneMetricsRow } from '../domain/aggregate'
-import { LONG_TWO_BAND, ZONE_POINT_VALUE, type EvalZone } from '../domain/constants'
+import {
+  LONG_TWO_BAND,
+  SMALL_SAMPLE_MAKING_ATTEMPTS,
+  ZONE_INCLUSION_MIN_ATTEMPTS,
+  ZONE_POINT_VALUE,
+  type EvalZone,
+} from '../domain/constants'
 import { formatPercent1, formatPps2, formatSignedPp1, withSmallSampleMark } from '../format'
 import { Term } from './Term'
 
@@ -156,35 +162,38 @@ export function ZoneTable({
             so parent/child rows sum and league comparisons are like-for-like. */}
         {cornerSplit.visible && (
           <p>
-            Corner 3s: Left {cornerSplit.left.attempts} FGA / Right {cornerSplit.right.attempts}{' '}
-            FGA; both clear the volume bar
+            Corner threes split {cornerSplit.left.attempts} attempts on the left and{' '}
+            {cornerSplit.right.attempts} on the right, each clearing the {ZONE_INCLUSION_MIN_ATTEMPTS}-attempt bar
             {(cornerSplit.left.smallSampleMaking || cornerSplit.right.smallSampleMaking) &&
-              ', though per-corner making is small-sample†'}
+              ", though at least one corner's making Δ is a small sample†"}
             .
           </p>
         )}
         {backcourt.attempts > 0 && (
           <p>
-            Backcourt heaves: {backcourt.attempts} attempt{backcourt.attempts === 1 ? '' : 's'} (
-            {backcourt.makes} made), excluded from evaluation and reported here.
+            {backcourt.attempts} backcourt heave{backcourt.attempts === 1 ? '' : 's'},{' '}
+            {backcourt.makes} made, {backcourt.attempts === 1 ? 'stays' : 'stay'} out of the
+            evaluation and {backcourt.attempts === 1 ? 'is' : 'are'} reported here.
           </p>
         )}
         {zoneConflictsDropped > 0 && (
           <p>
-            {zoneConflictsDropped} shot{zoneConflictsDropped === 1 ? '' : 's'} dropped at derive:
-            the NBA&apos;s own scoring (2PT/3PT) and zone assignment disagree; dropped and
-            counted, never guessed.
+            {zoneConflictsDropped} shot{zoneConflictsDropped === 1 ? '' : 's'}{' '}
+            {zoneConflictsDropped === 1 ? 'is' : 'are'} left out of the evaluation because the NBA
+            lists a point value and a zone that disagree. {zoneConflictsDropped === 1 ? 'It is' : 'They are'}{' '}
+            counted here, never guessed into a zone.
           </p>
         )}
         {anyExcluded && (
           <p>
-            Zones under 15 attempts are shown muted; their attempts still count toward the diet.
+            Zones under {ZONE_INCLUSION_MIN_ATTEMPTS} attempts appear muted, but their attempts still
+            count toward the diet.
           </p>
         )}
         {anyFlagged && (
           <p>
-            † Making delta on fewer than 50 attempts: treat as uncertain (flagged, never
-            suppressed).
+            † making Δ on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} attempts. It stays in the
+            table, but treat it as uncertain.
           </p>
         )}
       </div>

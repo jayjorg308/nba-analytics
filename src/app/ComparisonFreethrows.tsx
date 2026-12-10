@@ -272,18 +272,20 @@ export function ComparisonFreethrows({ metrics }: { metrics: FreethrowComparison
         </div>
         <div className="table-notes">
           <p>
-            Draw edge: the side drawing more free throws per field-goal attempt. Conversion
-            edge: the side making its free throws at the higher rate. Reliance lean: the side
-            with the larger share of its points from the line, a scoring mix, not a result.
+            Draw edge names the side drawing more free throws per field-goal attempt. Conversion
+            edge names the side making its free throws at the higher rate. Reliance lean names
+            the side with the larger share of its points from the line, a scoring mix, not a
+            result.
           </p>
           <p>
             Each margin is the gap of the two displayed percentages, in points, and margins
-            under 1.0 read as even.
+            under 1.0 count as even.
             {anyFlagged && ' A call carries † whenever either of its sides does.'}
           </p>
           <p>
-            Both sides&apos; numbers and the league&apos;s include technical free throws:
-            league totals cannot exclude them, so parity keeps the comparison honest.
+            Both sides&apos; numbers and the league&apos;s include technical free throws,
+            because the league totals can&apos;t leave them out and each side must count the
+            same way.
           </p>
           {(anyOmitted || anyOneSided) && (
             <p>
@@ -295,8 +297,8 @@ export function ComparisonFreethrows({ metrics }: { metrics: FreethrowComparison
           )}
           {technicals.length > 0 && (
             <p>
-              Technical free throws sit in the season line and nowhere else, never earned
-              by a trip:{' '}
+              Technical free throws appear only in the season line, since a trip never earns
+              them:{' '}
               {technicals
                 .map(
                   (s) => `${s.name} ${s.line.technicalFta} (${s.line.technicalFtm} made)`,
@@ -307,8 +309,8 @@ export function ComparisonFreethrows({ metrics }: { metrics: FreethrowComparison
           )}
           {anyFlagged && (
             <p>
-              † conversion on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} free throws: treat
-              as uncertain (flagged, never suppressed).
+              † conversion on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} free throws. The number
+              still shows, but treat it as uncertain.
             </p>
           )}
         </div>

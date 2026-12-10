@@ -196,49 +196,51 @@ export function CreationTable({ metrics }: { metrics: CreationMetrics }) {
       </div>
       <div className="table-notes">
         <p>
-          Inside 10 ft the NBA&apos;s tracking doesn&apos;t classify creation; the
-          catch-vs-dribble split covers jumpers from 10 ft and out.
+          The NBA&apos;s tracking doesn&apos;t classify creation inside 10 feet, so the
+          catch-and-shoot and pull-up rows cover jumpers from 10 feet and out.
         </p>
         <p>
-          The tiny Other residual (jumpers fitting neither catch-and-shoot nor
-          pull-up) appears only here; the jumper parent includes its attempts.
+          The Other row holds jumpers that are neither catch-and-shoot nor pull-up. It
+          appears only in this table, and the Jumpers row includes its attempts.
         </p>
         <p>
-          Shot clock and defender rows roll the NBA&apos;s finer ranges up to three bands
-          each: makes and attempts summed, never rates averaged.
+          The shot clock and defender rows combine the NBA&apos;s finer ranges into three
+          bands each. Makes and attempts are summed, never rates averaged.
         </p>
         {metrics.trackingShortfall > 0 && (
           <p>
             {metrics.trackingShortfall} of his {metrics.seasonFga} attempts fall in
-            documented NBA tracking outages and appear in no row here; shares are
-            stated over all {metrics.seasonFga}, so each group sums short by that
-            margin.
+            documented NBA tracking outages and appear in no row here. Shares are
+            stated over all {metrics.seasonFga}, so each group falls{' '}
+            {metrics.trackingShortfall} attempt{metrics.trackingShortfall === 1 ? '' : 's'} short.
           </p>
         )}
         {metrics.shotClockUnattributed > 0 && (
           <p>
             {metrics.shotClockUnattributed} attempt
-            {metrics.shotClockUnattributed === 1 ? '' : 's'} without shot-clock tracking,
-            counted here, never guessed into a band.
+            {metrics.shotClockUnattributed === 1 ? '' : 's'} without shot-clock tracking{' '}
+            {metrics.shotClockUnattributed === 1 ? 'is' : 'are'} counted here, never guessed
+            into a band.
           </p>
         )}
         {metrics.defenderUnattributed > 0 && (
           <p>
             {metrics.defenderUnattributed} attempt
-            {metrics.defenderUnattributed === 1 ? '' : 's'} without defender tracking,
-            counted here, never guessed into a band.
+            {metrics.defenderUnattributed === 1 ? '' : 's'} without defender tracking{' '}
+            {metrics.defenderUnattributed === 1 ? 'is' : 'are'} counted here, never guessed
+            into a band.
           </p>
         )}
         {anyUnplaced && (
           <p>
-            Contexts under {ZONE_INCLUSION_MIN_ATTEMPTS} attempts draw no PPS dot in the
-            chart: too thin to place a value on; their numbers stay here.
+            The chart places no dot for a context under {ZONE_INCLUSION_MIN_ATTEMPTS} attempts,
+            too few to value. Its numbers stay in this table.
           </p>
         )}
         {anyFlagged && (
           <p>
-            † PPS on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} attempts: treat as uncertain
-            (flagged, never suppressed).
+            † PPS on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} attempts. It stays in the table,
+            but treat it as uncertain.
           </p>
         )}
       </div>

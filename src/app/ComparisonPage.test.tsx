@@ -188,7 +188,7 @@ describe('ComparisonPage over the golden fixture', () => {
     expect(cardChip('FT share of points')).toBe('even')
     screen.getByRole('table', { name: 'Free-throw trips by class, both sides' })
     // The calls' meanings are defined where they appear.
-    screen.getByText(/Draw edge: the side drawing more free throws/)
+    screen.getByText(/Draw edge names the side drawing more free throws/)
   })
 
   it('split mode: loads one payload, partitions it, and shows one headshot', async () => {
@@ -366,10 +366,10 @@ describe('ComparisonPage over the golden fixture', () => {
 
     // The Δ column's meaning, the calls' meanings, the even threshold, and
     // the flags' meanings are defined where they appear.
-    screen.getByText(/FG% minus the Lg row's FG% in the same zone/)
-    screen.getByText(/Diet lean: the window taking the larger/)
-    screen.getByText(/Making edge: the window with the higher/)
-    screen.getByText(/margins under 1\.0 read as even/)
+    screen.getByText(/field-goal percentage minus the Lg row's in the same zone/)
+    screen.getByText(/Diet lean names the window taking the larger/)
+    screen.getByText(/Making edge names the window with the higher/)
+    screen.getByText(/margins under 1\.0 count as even/)
     screen.getByText(/A call carries † whenever either of its windows does/)
     screen.getByText(/fewer than 15 attempts in that window/)
     screen.getByText(/fewer than 50 attempts in that window/)

@@ -77,32 +77,32 @@ export function FreethrowTable({ metrics }: { metrics: FreethrowMetrics }) {
       </div>
       <div className="table-notes">
         <p>
-          His numbers and the league&apos;s include technical free throws on both sides:
-          league totals cannot exclude them, so parity keeps the comparison honest.
+          His numbers and the league&apos;s both include technical free throws, because the
+          league totals can&apos;t leave them out and his must count the same way.
         </p>
         {s.technicalFta > 0 && (
           <p>
-            {s.technicalFta} technical free throw{s.technicalFta === 1 ? '' : 's'} (
-            {s.technicalFtm} made) {s.technicalFta === 1 ? 'sits' : 'sit'} in his season
-            line and nowhere else: awarded to a designated shooter, never earned by a trip.
+            {s.technicalFta} technical free throw{s.technicalFta === 1 ? '' : 's'},{' '}
+            {s.technicalFtm} made, {s.technicalFta === 1 ? 'appears' : 'appear'} only in his
+            season line. A technical goes to a designated shooter and is never earned by a trip.
           </p>
         )}
         {chartedZeroClasses.map((row) => (
           <p key={row.tripClass}>
             He drew no {row.tripClass === 'shootingFoul3' ? 'three' : 'two'}-shot shooting
-            fouls this season; the chart keeps the league&apos;s price for scale.
+            fouls this season. The chart still shows the league&apos;s price for scale.
           </p>
         ))}
         {anyUnplaced && (
           <p>
-            Classes under {ZONE_INCLUSION_MIN_ATTEMPTS} free throws draw no dot of his in
-            the chart: too thin to place a value on; their numbers stay here.
+            The chart places no dot of his for a class under {ZONE_INCLUSION_MIN_ATTEMPTS} free
+            throws, too few to value. Its numbers stay in this table.
           </p>
         )}
         {anyFlagged && (
           <p>
-            † conversion on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} free throws: treat as
-            uncertain (flagged, never suppressed).
+            † conversion on fewer than {SMALL_SAMPLE_MAKING_ATTEMPTS} free throws. It stays in
+            the table, but treat it as uncertain.
           </p>
         )}
       </div>

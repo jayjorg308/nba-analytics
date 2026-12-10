@@ -125,7 +125,7 @@ describe('HeroPage over the golden fixture', () => {
 
     // all six golden zones are < 15 attempts -> every row muted, none deleted
     expect(document.querySelectorAll('.zone-row-excluded')).toHaveLength(6)
-    screen.getByText(/Zones under 15 attempts are shown muted/)
+    screen.getByText(/Zones under 15 attempts appear muted/)
 
     // the Restricted Area annotation mirrors the long-two note (both are
     // league value-hierarchy facts; the RA one is guard-asserted)
@@ -169,14 +169,14 @@ describe('HeroPage over the golden fixture', () => {
     expect(zoneTable.querySelectorAll('.zone-row-child')).toHaveLength(3)
 
     // backcourt reported, never hidden (1 synthetic attempt in the golden)
-    screen.getByText(/Backcourt heaves: 1 attempt \(0 made\)/)
+    screen.getByText(/1 backcourt heave, 0 made, stays out of the evaluation/)
 
     // no zone-point conflicts in the golden -> the ADR-0019 note stays silent
-    expect(screen.queryByText(/dropped at derive/)).toBeNull()
+    expect(screen.queryByText(/a point value and a zone that disagree/)).toBeNull()
 
     // both hero refinements below their volume gates -> hidden
     expect(screen.queryByText(/8-16 ft/)).toBeNull()
-    expect(screen.queryByText(/Corner 3s:/)).toBeNull()
+    expect(screen.queryByText(/Corner threes split/)).toBeNull()
 
     // the court defaults to the Zones view — the argument leads; the raw
     // scatter is the secondary tab
@@ -186,7 +186,7 @@ describe('HeroPage over the golden fixture', () => {
     // Shots view: 14 dots (the backcourt heave is off-frame and skipped, with caption)
     fireEvent.click(screen.getByLabelText('Shots'))
     expect(document.querySelectorAll('.shot-dot')).toHaveLength(14)
-    screen.getByText(/1 shot beyond half-court not shown/)
+    screen.getByText(/1 shot from beyond half-court is left off the chart/)
 
     // the second act (ADR-0031): creation renders AFTER the court + table,
     // in the section-title recipe, framed as the WHY behind the conversion
@@ -210,8 +210,8 @@ describe('HeroPage over the golden fixture', () => {
     // dumbbell classes for its own dots (ADR-0056).
     expect(document.querySelectorAll('.creation-section .creation-dot-league')).toHaveLength(10)
     expect(document.querySelectorAll('.creation-section .creation-dot-player')).toHaveLength(0)
-    screen.getByText(/draw no PPS dot in the chart/)
-    screen.getByText(/the jumper parent includes its attempts/)
+    screen.getByText(/The chart places no dot for a context under 15 attempts/)
+    screen.getByText(/the Jumpers row includes its attempts/)
 
     // the defender family (v2.1): third group in chart and table
     expect(screen.getAllByText('Wide open (6+ ft)')).toHaveLength(2)
@@ -258,7 +258,7 @@ describe('HeroPage over the golden fixture', () => {
     screen.getByRole('heading', { name: 'ASSISTED MAKES' })
     screen.getByRole('img', { name: /Assisted-share bounds/i })
     screen.getByRole('table', { name: /Assisted makes by shooting area/i })
-    screen.getByText(/not necessarily self-created/i)
+    screen.getByText(/doesn't always mean he created the shot himself/i)
   })
 
   it('signs off with the shared footer: the way back leading the outward links', async () => {
@@ -381,7 +381,7 @@ describe('zone-point conflicts (ADR-0019)', () => {
     stubFetch({ ok: true, json: withConflict })
     render(<HeroPage hero={hero} seasonConfig={seasonConfig} />)
     await screen.findByText(hero.thesis)
-    screen.getByText(/1 shot dropped at derive/)
+    screen.getByText(/1 shot is left out of the evaluation/)
   })
 })
 
@@ -587,6 +587,6 @@ describe('THE LINE act (ADR-0056)', () => {
     // …and the charted class he never drew is disclosed, not hidden.
     screen.getByText(/He drew no three-shot shooting fouls this season/)
     // Technicals: counted and reported, never a trip.
-    screen.getByText(/1 technical free throw \(0 made\)/)
+    screen.getByText(/1 technical free throw, 0 made, appears only in his season line/)
   })
 })
