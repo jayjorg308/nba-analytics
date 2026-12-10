@@ -210,7 +210,7 @@ function CardReady({
                 <figcaption>{side.tricode}</figcaption>
                 <ShotChart
                   shots={game.sides[i].shots}
-                  ariaLabel={`Half-court shot chart: ${side.team} shots, ${date} ${matchup}`}
+                  ariaLabel={`Half-court shot chart of ${side.team} shots, ${date} ${matchup}`}
                 />
               </figure>
             ))}

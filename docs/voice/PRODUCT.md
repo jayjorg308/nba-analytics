@@ -53,13 +53,16 @@ These hold before any rule below.
   (its list of argument words a tool must not use), `MethodologyPage.test.tsx`,
   and `shareCards.test.ts` (two descriptions pinned exactly) change with the
   copy they assert. Never weaken one to admit an edit.
-- **Rules 7 and 26 are enforced.** `src/app/productVoice.test.ts` fails the
-  suite on any rule 7 word, in any inflection, or rule 26 noun in rendered
-  structural copy: `index.html`'s meta, the share descriptions, and every
-  string the `src/app` and `src/chart` modules render. It reads both lists
-  from the rules table below, so a list changes there and nowhere else, and
-  each row keeps its "None of these ...: a, b, c." form. Comments are never
-  read. Hero copy, computed copy, and the README are outside the scan.
+- **Rules 7, 13, 19, and 26 are enforced.** `src/app/productVoice.test.ts`
+  fails the suite on any rule 7 word, in any inflection, any rule 26 noun, any
+  curly quote, or any em dash in rendered structural copy: `index.html`'s
+  meta, the share descriptions, and every string the `src/app` and `src/chart`
+  modules render. The one em dash it allows is the bare "—" no-data glyph,
+  alone in its string. It reads both word lists from the rules table below, so
+  a list changes there and nowhere else, and each row keeps its "None of these
+  ...: a, b, c." form. Comments are never read. Hero copy, computed copy, and
+  the README are outside the scan. The other rules have no mechanical test, so
+  new copy still needs the workflow below.
 
 ## The rules
 
@@ -116,10 +119,9 @@ the numbered act kickers are set in caps on purpose (CONTEXT.md, Section
 title recipe). Rule 17 governs mixed-case headings, such as the methodology
 page's "What makes a good shot?".
 
-**19, quotes.** Straight quotes and apostrophes, adopted 2026-12-10. Some
-structural copy still has curly ones (`src/teams/copy.ts`, the methodology
-page, the directory blurb, a few table labels), and each surface's pass
-converts them. Alt text and computed copy are VOICE.md's to decide.
+**19, quotes.** Straight quotes and apostrophes, adopted 2026-12-10. The
+passes converted every curly one in structural copy, and the guard keeps them
+out. Alt text and computed copy are VOICE.md's to decide.
 
 **24, hedges.** In structural copy the one hedge is "may". The verdict
 ladder's words ("a bit", "well", "far") and the approximation bands

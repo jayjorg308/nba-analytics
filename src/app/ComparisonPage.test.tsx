@@ -375,7 +375,7 @@ describe('ComparisonPage over the golden fixture', () => {
     screen.getByText(/fewer than 50 attempts in that window/)
     // The split header states the completeness invariant (ADR-0077): page 2
     // alone proves no game fell between the windows.
-    screen.getByText(/Complete windows: every game through/)
+    screen.getByText(/The windows are complete\. Every game through/)
     // The golden's one backcourt heave stays reported, never hidden.
     screen.getByText(/Backcourt heaves, excluded from evaluation/)
   })

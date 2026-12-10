@@ -46,7 +46,7 @@ export function GrowthTable({ metrics }: { metrics: GrowthMetrics }) {
       <div className="zone-scroll">
         <table
           className="zone-table"
-          aria-label={`Season over season by zone: shot diet and shot making, ${metrics.priorSeason} and ${metrics.currentSeason}, each vs its own league`}
+          aria-label={`Season over season by zone, shot diet and shot making, ${metrics.priorSeason} and ${metrics.currentSeason}, each vs its own league`}
         >
           <thead>
             <tr>

@@ -202,7 +202,7 @@ function SeasonPage({ team, ps, payload }: { team: TeamConfig; ps: PlayerSeason;
               shots={shots}
               zones={ps.metrics.zones}
               assistStatusByShotKey={noAssists}
-              ariaLabel={`Half-court shot chart: ${ps.metrics.totalAttempts} shots by ${player.name}, ${season}`}
+              ariaLabel={`Half-court shot chart of ${ps.metrics.totalAttempts} shots by ${player.name}, ${season}`}
             />
             <ZoneTable metrics={ps.metrics} zoneConflictsDropped={ps.zoneConflicts} />
           </div>

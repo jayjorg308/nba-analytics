@@ -90,7 +90,7 @@ export function GrowthDietChart({ metrics }: { metrics: GrowthMetrics }) {
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Season over season shot diet: attempt-share gap vs league share by zone, ${metrics.priorSeason} vs ${metrics.currentSeason}, in share points; full numbers in the season over season table`}
+        aria-label={`Season over season shot diet, the attempt-share gap vs league share by zone, ${metrics.priorSeason} vs ${metrics.currentSeason}, in share points. The season over season table has the full numbers.`}
       >
         {ticks.map((t) => (
           <g key={t}>

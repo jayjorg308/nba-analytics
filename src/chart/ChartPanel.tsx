@@ -263,7 +263,7 @@ export function ChartPanel({
         ) : (
           <ZoneOverlay
             zones={zones}
-            ariaLabel="Zone-shaded half court: shot making vs league average by zone"
+            ariaLabel="Zone-shaded half court showing shot making vs league average by zone"
             onZoneSelect={(row, trigger) => setSelected({ zone: row.zone, trigger })}
           />
         )}

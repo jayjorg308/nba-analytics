@@ -37,8 +37,8 @@ export function ComparisonHeader({ metrics }: { metrics: ComparisonMetrics }) {
               dropped. States the invariant the aggregation asserts. */}
           {m.mode === 'split' && (
             <p className="comparison-baseline">
-              Complete windows: every game through {formatGameDate(m.right.endDate)} falls on
-              one side of the split.
+              The windows are complete. Every game through {formatGameDate(m.right.endDate)}{' '}
+              falls on one side of the split.
             </p>
           )}
         </div>

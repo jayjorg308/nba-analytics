@@ -119,7 +119,7 @@ describe('HeroIndexPage (the directory of arguments, ADR-0022/0065/0087)', () =>
 
   it('states a registry miss plainly and still shows the directory', () => {
     render(<HeroIndexPage unknownPath="keyonte-george" />)
-    screen.getByText(/No player lives at/)
+    screen.getByText(/There is no page at/)
     expect(screen.getAllByRole('link')).toHaveLength(HEROES.length + CHROME_LINKS)
   })
 

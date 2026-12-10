@@ -193,7 +193,7 @@ function NightPage({ team, night }: { team: TeamConfig; night: PlayersNight }) {
                   <figure className="night-court">
                     <ShotChart
                       shots={night.shots}
-                      ariaLabel={`Half-court shot chart: ${night.shots.length} shots by ${player.name}, ${date} ${matchup}`}
+                      ariaLabel={`Half-court shot chart of ${night.shots.length} shots by ${player.name}, ${date} ${matchup}`}
                     />
                   </figure>
                 )}

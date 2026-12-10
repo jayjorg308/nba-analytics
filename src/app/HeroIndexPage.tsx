@@ -35,7 +35,7 @@ export function HeroIndexPage({ unknownPath }: { unknownPath?: string }) {
         <h1 className="sr-only">Arguments</h1>
         {unknownPath !== undefined && (
           <p className="page-status index-miss">
-            No player lives at "/{unknownPath}". The directory is below.
+            There is no page at "/{unknownPath}". The directory is below.
           </p>
         )}
         <a className="index-marquee" href={heroPageUrl(featured)}>
