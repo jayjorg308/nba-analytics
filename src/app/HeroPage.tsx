@@ -305,7 +305,7 @@ function HeroReady({
             shots={payload.shots}
             zones={metrics.zones}
             assistStatusByShotKey={contextMetrics.assistStatusByShotKey}
-            ariaLabel={`Half-court shot chart: ${metrics.totalAttempts} shots by ${payload._meta.player}, ${payload._meta.season}`}
+            ariaLabel={`Half-court shot chart of ${metrics.totalAttempts} shots by ${payload._meta.player}, ${payload._meta.season}`}
           />
           <ZoneTable metrics={metrics} zoneConflictsDropped={payload._meta.zoneConflictsDropped} />
         </div>

@@ -233,9 +233,9 @@ export function ComparisonZoneChart({ metrics }: { metrics: ComparisonMetrics })
   const dietSpec: PanelSpec = {
     title: 'DIET GAP vs LG SHARE (PP)',
     ariaLabel:
-      `Shot diet comparison: attempt-share gap vs league share by zone, ` +
-      `${left.label} (solid circle) vs ${right.label} (outlined diamond), in share points; ` +
-      `full numbers in the zone comparison table`,
+      `Shot diet comparison, the attempt-share gap vs league share by zone, ` +
+      `${left.label} as a solid circle and ${right.label} as an outlined diamond, in share ` +
+      `points. Each zone's card below has the full numbers.`,
     value: (row, side) => {
       const r = row[side]
       return r.attemptShare === null ? null : r.attemptShare - r.leagueAttemptShare
@@ -260,9 +260,9 @@ export function ComparisonZoneChart({ metrics }: { metrics: ComparisonMetrics })
   const makingSpec: PanelSpec = {
     title: 'MAKING Δ vs LG (FG% PP)',
     ariaLabel:
-      `Shot making comparison: FG% delta vs league by zone, ` +
-      `${left.label} (solid circle) vs ${right.label} (outlined diamond), in percentage points, ` +
-      `on the fixed making scale; full numbers in the zone comparison table`,
+      `Shot making comparison, the FG% delta vs league by zone, ` +
+      `${left.label} as a solid circle and ${right.label} as an outlined diamond, in percentage ` +
+      `points on the fixed making scale. Each zone's card below has the full numbers.`,
     value: (row, side) => row[side].makingDelta,
     // The same rounded-raw string as the table's Making Δ column (whose
     // FG% anchors round independently by design; the delta is the column).

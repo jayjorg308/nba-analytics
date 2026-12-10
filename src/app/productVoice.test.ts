@@ -1,8 +1,9 @@
-// The product-voice tripwire (docs/voice/PRODUCT.md, rules 7 and 26): no
-// word from rule 7's list and no abstract noun from rule 26's list in the
-// structural copy the site renders. Both lists are read from PRODUCT.md's
-// rules table, so the doc and the guard cannot drift; edit the table, never
-// a list here.
+// The product-voice tripwire (docs/voice/PRODUCT.md, rules 7, 13, 19, and
+// 26): no word from rule 7's list and no abstract noun from rule 26's list
+// in the structural copy the site renders, no curly quote (rule 19), and no
+// em dash (rule 13) except the bare "—" no-data glyph PRODUCT.md's rule 13
+// reading keeps. Both word lists are read from PRODUCT.md's rules table, so
+// the doc and the guard cannot drift; edit the table, never a list here.
 //
 // Scope is rendered structural copy only: index.html's meta, the share
 // descriptions, and every string the app and chart modules render. Comments
@@ -136,7 +137,7 @@ const SCANNED = [
 
 const allCopy = () => [...htmlMetaCopy(), ...SCANNED.flatMap(copyStrings)]
 
-describe('product voice tripwire (PRODUCT.md rules 7 and 26)', () => {
+describe('product voice tripwire (PRODUCT.md rules 7, 13, 19, and 26)', () => {
   it("reads both lists from PRODUCT.md's rules table", () => {
     const { words, nouns } = bannedLists()
     expect(words).toHaveLength(11)
@@ -183,6 +184,24 @@ describe('product voice tripwire (PRODUCT.md rules 7 and 26)', () => {
     const violations = allCopy().flatMap(({ where, text }) =>
       (text.match(matcher) ?? []).map((hit) => `${where} "${hit}" in "${text}"`),
     )
+    expect(violations).toEqual([])
+  })
+
+  it('finds no curly quote (rule 19) in rendered structural copy', () => {
+    const violations = allCopy()
+      .filter(({ text }) => /[‘’“”]/.test(text))
+      .map(({ where, text }) => `${where} "${text}"`)
+    expect(violations).toEqual([])
+  })
+
+  it('finds no em dash (rule 13) in rendered structural copy but the no-data glyph', () => {
+    // The data cells' "—" placeholder stands alone in its string (EM_DASH in
+    // src/format.ts and its inline uses); a dash inside prose is punctuation.
+    const glyphs = allCopy().filter(({ text }) => text === '—')
+    expect(glyphs.length).toBeGreaterThan(0)
+    const violations = allCopy()
+      .filter(({ text }) => text.includes('—') && text !== '—')
+      .map(({ where, text }) => `${where} "${text}"`)
     expect(violations).toEqual([])
   })
 })

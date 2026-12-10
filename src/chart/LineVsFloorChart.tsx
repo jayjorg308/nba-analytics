@@ -118,9 +118,9 @@ export function LineVsFloorChart({
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={
-          'The line vs the floor: points per trip for his fouled shots, his conversion vs ' +
-          'a league shooter, with league zone values marked on the same axis; full numbers ' +
-          'in the free throws table'
+          'The line vs the floor, points per trip for his fouled shots, his conversion vs ' +
+          "a league shooter's, with league zone values marked on the same axis. The free-throw " +
+          'trips table has the full numbers.'
         }
       >
         {ticks.map((t) => (

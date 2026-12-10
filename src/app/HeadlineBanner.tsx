@@ -43,7 +43,7 @@ export function HeadlineBanner({
                         {/* The two load-bearing terms are dictionary entries
                             (ADR-0052) — this subtitle is where a reader first
                             meets them. */}
-                        <Term id="expected-pps">expected points per shot</Term>:{' '}
+                        <Term id="expected-pps">expected points per shot</Term> from{' '}
                         {subject.possessive} <Term id="shot-diet">shot diet</Term> vs the
                         league&apos;s
                     </span>

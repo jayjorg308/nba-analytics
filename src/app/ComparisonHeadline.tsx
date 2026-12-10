@@ -39,7 +39,7 @@ export function ComparisonHeadline({ metrics }: { metrics: ComparisonMetrics }) 
           <span className="comparison-class">
             {/* First reading-order mention of both terms on a results page
                 (the setup intro renders only in the setup state). */}
-            <Term id="expected-pps">expected points per shot</Term>: each window&apos;s{' '}
+            <Term id="expected-pps">expected points per shot</Term> from each window&apos;s{' '}
             <Term id="shot-diet">shot diet</Term> vs the league&apos;s
           </span>
         </h2>

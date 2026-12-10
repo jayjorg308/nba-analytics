@@ -458,8 +458,9 @@ export function ComparisonPage({ navigate }: { navigate?: (url: string) => void 
             <p className="section-kicker">COMPARE</p>
             <h1 className="comparison-title">Two shot profiles, side by side</h1>
             <p className="comparison-deck">
-              Two players in one season, or one player before and since a date. Shot selection
-              and shot making over exact windows, vs one league average.
+              Pick two players in one season, or one player before and since a date. Shot
+              selection and shot making are measured over exact windows, against one league
+              average.
             </p>
           </header>
           <ComparisonSetup

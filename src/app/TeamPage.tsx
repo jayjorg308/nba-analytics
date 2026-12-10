@@ -257,7 +257,7 @@ function HomeReady({
               zones={metrics.profile.zones}
               assistStatusByShotKey={noAssists}
               shotTooltips={false}
-              ariaLabel={`Half-court shot chart: ${metrics.profile.totalAttempts} shots by the ${team.name}, ${season}`}
+              ariaLabel={`Half-court shot chart of ${metrics.profile.totalAttempts} shots by the ${team.name}, ${season}`}
             />
             <ZoneTable metrics={metrics.profile} zoneConflictsDropped={metrics.zoneConflictsDropped} />
           </div>
