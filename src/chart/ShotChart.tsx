@@ -76,8 +76,8 @@ export function ShotChart({ shots, ariaLabel, onShotEnter, onShotLeave }: ShotCh
       </svg>
       {skipped > 0 && (
         <p className="chart-skip-note">
-          {skipped} shot{skipped === 1 ? '' : 's'} beyond half-court not shown (reported in the
-          table).
+          {skipped} shot{skipped === 1 ? '' : 's'} from beyond half-court{' '}
+          {skipped === 1 ? 'is' : 'are'} left off the chart.
         </p>
       )}
     </>

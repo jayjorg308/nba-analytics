@@ -154,7 +154,7 @@ export function ZoneDetailCard({ row, onClose, onOutsidePress, trigger }: ZoneDe
         </div>
       </dl>
       {row.smallSampleMaking && (
-        <p className="zone-detail-note">† Under 50 attempts: treat as uncertain.</p>
+        <p className="zone-detail-note">† Under 50 attempts, so treat the making Δ as uncertain.</p>
       )}
       <MakingScaleMini bin={makingDeltaBin(row.makingDelta)} />
     </div>

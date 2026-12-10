@@ -68,9 +68,9 @@ export function TeamLedgerTable({ team, rows }: { team: TeamConfig; rows: readon
         </table>
       </div>
       <p className="table-note">
-        Selection Δ is expected points per shot from the game’s shot diet minus the league diet’s;
-        Conversion Δ is actual points per shot minus that expectation. Both in points per shot,
-        each game priced against the league as it stood entering its day, as on its card.
+        Selection Δ is expected points per shot from the game's shot diet minus the league diet's.
+        Conversion Δ is actual points per shot minus that expectation. Both are in points per shot,
+        and each game is priced against the league as it stood entering its day, as on its card.
         {anyThin ? ` ${TEAM_COPY.ledgerThinNote}` : ''}
       </p>
     </div>

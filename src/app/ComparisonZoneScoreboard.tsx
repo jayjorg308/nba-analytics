@@ -163,29 +163,29 @@ export function ComparisonZoneScoreboard({ metrics }: { metrics: ComparisonMetri
       </div>
       <div className="table-notes">
         <p>
-          <Term id="making-delta">Making Δ</Term>: a window&apos;s FG% minus the Lg row&apos;s
-          FG% in the same zone, in FG percentage points.
+          <Term id="making-delta">Making Δ</Term> is a window&apos;s field-goal percentage minus
+          the Lg row&apos;s in the same zone, in percentage points.
         </p>
         <p>
-          Diet lean: the window taking the larger <Term id="attempt-share">share</Term> of its
-          attempts in the zone, margin in share points. Making edge: the window with the higher
-          making Δ, margin in FG percentage points.
+          Diet lean names the window taking the larger <Term id="attempt-share">share</Term> of
+          its attempts in the zone, with the margin in share points. Making edge names the window
+          with the higher making Δ, with the margin in percentage points.
         </p>
         <p>
-          Each margin is the gap of the two displayed numbers, and margins under 1.0 read as
+          Each margin is the gap of the two displayed numbers, and margins under 1.0 count as
           even.
           {(anyThin || anyFlagged) && ' A call carries † whenever either of its windows does.'}
         </p>
         {anyThin && (
           <p>
-            † on a share or a Diet lean call: fewer than 15 attempts in that window, too thin
-            for a stable selection reading (shown, never dropped).
+            † on a share or a Diet lean call means fewer than 15 attempts in that window, too few
+            for a stable selection reading. The number still shows.
           </p>
         )}
         {anyFlagged && (
           <p>
-            † on a making Δ or a Making edge call: fewer than 50 attempts in that window, treat
-            as uncertain (flagged, never suppressed).
+            † on a making Δ or a Making edge call means fewer than 50 attempts in that window. The
+            number still shows, but treat it as uncertain.
           </p>
         )}
         {backcourt && (

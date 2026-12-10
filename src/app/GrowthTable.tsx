@@ -93,13 +93,13 @@ export function GrowthTable({ metrics }: { metrics: GrowthMetrics }) {
       </div>
       <div className="table-notes">
         <p>
-          Each season&apos;s shares and deltas compare against that season&apos;s own league
-          baseline, so league movement nets out of the picture.
+          Each season&apos;s shares and deltas are measured against that season&apos;s own
+          league, so a number here moves only when he moves relative to the league.
         </p>
         {anyFlagged && (
           <p>
-            † Making delta on fewer than 50 attempts: treat as uncertain (flagged, never
-            suppressed).
+            † making Δ on fewer than 50 attempts. It stays in the table, but treat it as
+            uncertain.
           </p>
         )}
       </div>

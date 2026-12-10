@@ -178,10 +178,13 @@ export function AssistedMakes({
             {hasCoverageGaps && (
               <p>
                 Assist share uses classified makes only. Unknown makes stay in the denominator for
-                the minimum–maximum bounds; they are never guessed into either class.
+                the minimum and maximum bounds, and they are never guessed into either class.
               </p>
             )}
-            <p>Unassisted means no scorer assist was credited, not necessarily self-created.</p>
+            <p>
+              Unassisted means the scorer credited no assist. It doesn&apos;t always mean he
+              created the shot himself.
+            </p>
           </div>
         </div>
       </div>
