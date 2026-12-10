@@ -16,9 +16,13 @@ Scope: this guide covers **authored hero copy** (verdicts, their sentence
 families, and banner alt text) and the report card's **computed copy** (its
 own section below). It does not govern **structural copy** — the
 methodology page, glossary definitions, section descriptions, the directory
-blurb — which is product voice rather than the author's, and whose discipline
-is claim verification rather than cadence (CLAUDE.md's Structural copy entry,
-ADR-0071).
+blurb — which is product voice rather than the author's. Its disciplines are
+claim verification first (CLAUDE.md's Structural copy entry, ADR-0071) and
+the unslop rules second, written down with their house readings in
+`docs/voice/PRODUCT.md`. Those rules never apply to the copy this guide
+covers, because four of them contradict it (one name per thing against the
+rotated comparison class; the hedge and adverb cuts against the ladder's
+words; the metaphor ban against the ledger family).
 
 ## The rails (voice never touches these)
 
