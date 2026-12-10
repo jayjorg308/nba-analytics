@@ -53,6 +53,13 @@ These hold before any rule below.
   (its list of argument words a tool must not use), `MethodologyPage.test.tsx`,
   and `shareCards.test.ts` (two descriptions pinned exactly) change with the
   copy they assert. Never weaken one to admit an edit.
+- **Rules 7 and 26 are enforced.** `src/app/productVoice.test.ts` fails the
+  suite on any rule 7 word, in any inflection, or rule 26 noun in rendered
+  structural copy: `index.html`'s meta, the share descriptions, and every
+  string the `src/app` and `src/chart` modules render. It reads both lists
+  from the rules table below, so a list changes there and nowhere else, and
+  each row keeps its "None of these ...: a, b, c." form. Comments are never
+  read. Hero copy, computed copy, and the README are outside the scan.
 
 ## The rules
 
@@ -120,8 +127,10 @@ ladder's words ("a bit", "well", "far") and the approximation bands
 page quotes them as words, the rule doesn't apply.
 
 **26, abstract nouns.** "Surface" is working vocabulary in CONTEXT.md, the
-ADRs, and code comments ("the team surface"). It never reaches rendered copy.
-Name the page instead, as the methodology page's "THE TEAM PAGE" does.
+ADRs, and code comments ("the team surface"). It never reaches rendered copy,
+and the rule 7 and 26 guard holds it there. Name the page instead, as the
+methodology page's "THE TEAM PAGE" does. The verb "surfaced" is not the noun,
+and the guard lets it pass.
 
 **32, metaphor.** The product's own terms count as literal. That covers
 CONTEXT.md's terms ("shot diet", "pre-game ruler") and the ledger family
