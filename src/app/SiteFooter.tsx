@@ -109,7 +109,16 @@ export function SiteFooter({
           />
         )}
       </div>
-      <p>One question per player · verdict first, evidence after</p>
+      {/* The footer renders on every page type (team page, report cards,
+          nights, player season pages, arguments, the directory,
+          comparisons, methodology), so the tagline must hold on each.
+          Every one with numbers measures against a league average (the
+          season's, or the pre-game ruler). It names no team, since
+          non-Jazz arguments carry it too, and no "every shot", since
+          backcourt heaves and zone conflicts sit outside the evaluation.
+          No verdict claim, since season pages and the team page lead
+          with none (the unslop footer pass, 2026-12-10). */}
+      <p>Shot selection and shot making, measured against the league</p>
       <SocialLinks />
     </footer>
   )
