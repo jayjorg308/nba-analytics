@@ -25,7 +25,7 @@
 //   "a diet that costs him real value"                       -> claim 4
 //   "His shot making doesn't win any of that value back"     -> claim 5
 //   "takes far more pull-up jumpers than is typical"         -> why 1 (creation)
-//   "those hold their own against average"                   -> why 2 (creation)
+//   "those pull-ups hold their own against average"          -> why 2 (creation)
 //   "his catch-and-shoot looks land far below"               -> why 3 (creation)
 //   "draws fouls a bit more often than average"              -> line 1 (free throw)
 //   "about a fifth of his scoring arrives as free throws"    -> line 2 (free throw)

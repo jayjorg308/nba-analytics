@@ -66,9 +66,9 @@ export const darrynPeterson: HeroConfig = {
         'less than half as often as the league does and takes close to double the usual share ' +
         'of floaters in the paint, a diet that costs him real value. His shot making ' +
         "doesn't win any of that value back. Peterson takes far more pull-up jumpers than is " +
-        'typical, and those hold their own against average. But his catch-and-shoot looks ' +
-        'land far below. The free throw line gets a little back. He draws fouls a bit more ' +
-        'often than average, and about a fifth of his scoring arrives as free throws.',
+        'typical, and those pull-ups hold their own against average. But his catch-and-shoot ' +
+        'looks land far below. The free throw line gets a little back. He draws fouls a bit ' +
+        'more often than average, and about a fifth of his scoring arrives as free throws.',
     },
   ],
 }
