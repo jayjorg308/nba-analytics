@@ -24,22 +24,23 @@
 // Current verdict (voice per docs/voice/VOICE.md, ADR-0070), claim by claim:
 //   "No, Keyonte George's diet costs him real value"          -> claim 1
 //   "but his shot making earns most of the shortfall back"    -> claim 2
-//   "takes shots at the rim at less than half the league's
-//    rate"                                                    -> claim 3
-//   "close to double the typical share of his attempts are
-//    mid-range jumpers"                                       -> claim 4
-//   "George's floaters in the paint lead that payback,
+//   "gets to the rim at less than half the league's rate"     -> claim 3
+//   "takes close to double the typical share of mid-range
+//    jumpers"                                                 -> claim 4
+//   "George's floaters in the paint lead the payback,
 //    landing above average"                                   -> claim 5
 //   "leans on pull-up jumpers far more than is typical"       -> why 1 (creation)
-//   "those hold up against the league value"                  -> why 2 (creation)
+//   "those pull-ups hold up against the league value"         -> why 2 (creation)
 //   "His rarer catch-and-shoot looks"                         -> why 3 (creation)
-//   "land far above average"                                  -> why 4 (creation)
+//   "land far above expectation"                              -> why 4 (creation)
 //   "When the shot clock runs down, he produces far above the
 //    league's late-clock value"                               -> why 5 (creation)
 //   "earns trips far more often than average"                 -> line 1 (free throw)
-//   "about a quarter of his scoring comes at the line"        -> line 2 (free throw)
-//   ("The free throw line is where he pulls ahead" frames line 1 + line 2:
-//    above the league at the line, where the shots fell short of it.)
+//   "free throws make up about a quarter of his scoring"      -> line 2 (free throw)
+//   ("The free throw line softens the verdict" is the judgment pivot to the
+//    line, his 2025-26 red-pen's own. Never let it claim the line pulls him
+//    ahead overall: no claim kind prices free throw points against the
+//    shots' shortfall, so that sentence would be an unguarded comparison.)
 
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -164,14 +165,14 @@ const shotClaims: ShotClaim[] = [
     },
   },
   {
-    name: "claim 3: takes shots at the rim at less than half the league's rate",
+    name: "claim 3: gets to the rim at less than half the league's rate",
     assert: (m) => {
       const ra = zoneOf(m, 'Restricted Area')
       expect(ra.attemptShare!).toBeLessThan(ra.leagueAttemptShare * HALF_CEILING)
     },
   },
   {
-    name: 'claim 4: close to double the typical share of his attempts are mid-range jumpers',
+    name: 'claim 4: takes close to double the typical share of mid-range jumpers',
     assert: (m) => {
       const mid = zoneOf(m, 'Mid-Range')
       const ratio = mid.attemptShare! / mid.leagueAttemptShare
@@ -180,7 +181,7 @@ const shotClaims: ShotClaim[] = [
     },
   },
   {
-    name: 'claim 5: his floaters in the paint lead that payback, landing above average, sample-safe',
+    name: 'claim 5: his floaters in the paint lead the payback, landing above average, sample-safe',
     assert: (m) => {
       // "floaters in the paint" is the paint outside the restricted area,
       // the natural phrasing his 2025-26 guard maps the same way.
@@ -241,7 +242,7 @@ const creationClaims: CreationClaim[] = [
     },
   },
   {
-    name: 'why 4: his catch-and-shoot looks land far above league value, sample-safe',
+    name: 'why 4: his catch-and-shoot looks land far above expectation, sample-safe',
     assert: (c) => {
       const cs = c.general.jumperContexts.find((r) => r.context === 'Catch and Shoot')!
       expect(cs.pps).not.toBeNull()
@@ -285,7 +286,7 @@ const freethrowClaims: FreethrowClaim[] = [
     },
   },
   {
-    name: 'line 2: about a quarter of his scoring comes at the line, on both cuts',
+    name: 'line 2: free throws make up about a quarter of his scoring, on both cuts',
     assert: (f) => {
       const share = f.seasonLine.ftPointsShare
       expect(share.value).not.toBeNull()

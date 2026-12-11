@@ -74,14 +74,14 @@ export const keyonteGeorge: HeroConfig = {
       // re-read it against the flip morning's report before it ships.
       verdict:
         "No, Keyonte George's diet costs him real value, but his shot making earns most of " +
-        "the shortfall back. He takes shots at the rim at less than half the league's rate, " +
-        'and close to double the typical share of his attempts are mid-range jumpers. ' +
-        "George's floaters in the paint lead that payback, landing above average. He leans on " +
-        'pull-up jumpers far more than is typical, and those hold up against the league value. ' +
-        'His rarer catch-and-shoot looks land far above average. When the shot clock runs ' +
-        "down, he produces far above the league's late-clock value. The free throw line is " +
-        'where he pulls ahead. He earns trips far more often than average, and about a ' +
-        'quarter of his scoring comes at the line.',
+        "the shortfall back. He gets to the rim at less than half the league's rate and " +
+        'takes close to double the typical share of mid-range jumpers. ' +
+        "George's floaters in the paint lead the payback, landing above average. He leans on " +
+        'pull-up jumpers far more than is typical, and those pull-ups hold up against the ' +
+        'league value. His rarer catch-and-shoot looks land far above expectation. When the ' +
+        "shot clock runs down, he produces far above the league's late-clock value. The free " +
+        'throw line softens the verdict. He earns trips far more often than average, and free ' +
+        'throws make up about a quarter of his scoring.',
     },
   ],
 }
