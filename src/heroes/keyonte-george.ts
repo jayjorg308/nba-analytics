@@ -57,5 +57,16 @@ export const keyonteGeorge: HeroConfig = {
         'The free throw line softens the verdict. He draws fouls far more often than average ' +
         'and converts well above the league rate once he gets there.',
     },
+    {
+      season: '2026-27',
+      // Season-owned copy (ADR-0060): the kicker embeds the season string.
+      kicker: 'Keyonte George · TODO(scaffold): team · Nº TODO(scaffold): jersey · 2026-27',
+      teamPage: 'jazz',
+      // The verdict (ADR-0017): the answer before the evidence. AUTHORED
+      // COPY — author it from hero:report, then hold every directional
+      // claim in the colocated guard; when the data moves, rewrite both
+      // together, never loosen an assertion.
+      verdict: 'TODO(scaffold): author the verdict from hero:report',
+    },
   ],
 }
