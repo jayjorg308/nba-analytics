@@ -1,0 +1,678 @@
+{
+  "_meta": {
+    "schemaVersion": 3,
+    "player": "Darryn Peterson",
+    "playerId": 1643408,
+    "season": "2026-27",
+    "dataThrough": "2026-12-06",
+    "gamesIncluded": 24,
+    "sourceShotPayload": "data/derived/darryn-peterson/2026-27/2026-12-09T095008.json",
+    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-09T095008.json",
+    "leagueTotalsPullDate": "2026-12-09",
+    "seasonFga": 333,
+    "seasonPoints": 404,
+    "seasonFtm": 81,
+    "seasonFta": 102,
+    "technicalFtm": 0,
+    "technicalFta": 1,
+    "splitFtm": 0,
+    "splitFta": 0,
+    "totalTrips": 57,
+    "tripClassCounts": {
+      "shootingFoul2": 30,
+      "shootingFoul3": 1,
+      "bonus": 12,
+      "andOne": 12,
+      "flagrant": 0,
+      "awayFromPlay": 2,
+      "transitionTake": 0,
+      "clearPath": 0,
+      "fouledDuringMake": 0
+    },
+    "gamesExpected": 24,
+    "gamesLoaded": 24,
+    "sourceGames": [
+      {
+        "gameId": "0022600028",
+        "playByPlayPullDate": "2026-11-06",
+        "boxScorePullDate": "2026-11-06"
+      },
+      {
+        "gameId": "0022600039",
+        "playByPlayPullDate": "2026-11-13",
+        "boxScorePullDate": "2026-11-13"
+      },
+      {
+        "gameId": "0022600049",
+        "playByPlayPullDate": "2026-11-23",
+        "boxScorePullDate": "2026-11-23"
+      },
+      {
+        "gameId": "0022600072",
+        "playByPlayPullDate": "2026-11-27",
+        "boxScorePullDate": "2026-11-27"
+      },
+      {
+        "gameId": "0022600089",
+        "playByPlayPullDate": "2026-10-21",
+        "boxScorePullDate": "2026-10-21"
+      },
+      {
+        "gameId": "0022600100",
+        "playByPlayPullDate": "2026-10-23",
+        "boxScorePullDate": "2026-10-23"
+      },
+      {
+        "gameId": "0022600112",
+        "playByPlayPullDate": "2026-10-25",
+        "boxScorePullDate": "2026-10-25"
+      },
+      {
+        "gameId": "0022600126",
+        "playByPlayPullDate": "2026-10-26",
+        "boxScorePullDate": "2026-10-26"
+      },
+      {
+        "gameId": "0022600141",
+        "playByPlayPullDate": "2026-10-28",
+        "boxScorePullDate": "2026-10-28"
+      },
+      {
+        "gameId": "0022600147",
+        "playByPlayPullDate": "2026-10-31",
+        "boxScorePullDate": "2026-10-31"
+      },
+      {
+        "gameId": "0022600168",
+        "playByPlayPullDate": "2026-11-11",
+        "boxScorePullDate": "2026-11-11"
+      },
+      {
+        "gameId": "0022600179",
+        "playByPlayPullDate": "2026-11-04",
+        "boxScorePullDate": "2026-11-04"
+      },
+      {
+        "gameId": "0022600198",
+        "playByPlayPullDate": "2026-11-09",
+        "boxScorePullDate": "2026-11-09"
+      },
+      {
+        "gameId": "0022600214",
+        "playByPlayPullDate": "2026-11-10",
+        "boxScorePullDate": "2026-11-10"
+      },
+      {
+        "gameId": "0022600224",
+        "playByPlayPullDate": "2026-11-16",
+        "boxScorePullDate": "2026-11-16"
+      },
+      {
+        "gameId": "0022600239",
+        "playByPlayPullDate": "2026-11-16",
+        "boxScorePullDate": "2026-11-16"
+      },
+      {
+        "gameId": "0022600257",
+        "playByPlayPullDate": "2026-11-18",
+        "boxScorePullDate": "2026-11-18"
+      },
+      {
+        "gameId": "0022600268",
+        "playByPlayPullDate": "2026-11-18",
+        "boxScorePullDate": "2026-11-18"
+      },
+      {
+        "gameId": "0022600284",
+        "playByPlayPullDate": "2026-11-23",
+        "boxScorePullDate": "2026-11-23"
+      },
+      {
+        "gameId": "0022600295",
+        "playByPlayPullDate": "2026-11-23",
+        "boxScorePullDate": "2026-11-23"
+      },
+      {
+        "gameId": "0022600304",
+        "playByPlayPullDate": "2026-11-29",
+        "boxScorePullDate": "2026-11-29"
+      },
+      {
+        "gameId": "0022600326",
+        "playByPlayPullDate": "2026-12-02",
+        "boxScorePullDate": "2026-12-02"
+      },
+      {
+        "gameId": "0022600340",
+        "playByPlayPullDate": "2026-12-03",
+        "boxScorePullDate": "2026-12-03"
+      },
+      {
+        "gameId": "0022601206",
+        "playByPlayPullDate": "2026-12-07",
+        "boxScorePullDate": "2026-12-07"
+      }
+    ]
+  },
+  "trips": [
+    {
+      "gameId": "0022600028",
+      "period": 4,
+      "clock": "PT09M00.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600028",
+      "period": 4,
+      "clock": "PT08M20.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600028",
+      "period": 4,
+      "clock": "PT07M42.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600039",
+      "period": 1,
+      "clock": "PT08M21.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600039",
+      "period": 2,
+      "clock": "PT02M57.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 303
+    },
+    {
+      "gameId": "0022600039",
+      "period": 3,
+      "clock": "PT10M26.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600039",
+      "period": 4,
+      "clock": "PT04M19.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600049",
+      "period": 1,
+      "clock": "PT07M50.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600049",
+      "period": 2,
+      "clock": "PT04M21.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600049",
+      "period": 3,
+      "clock": "PT07M53.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600049",
+      "period": 3,
+      "clock": "PT02M39.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600072",
+      "period": 1,
+      "clock": "PT04M51.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 88
+    },
+    {
+      "gameId": "0022600072",
+      "period": 2,
+      "clock": "PT00M11.40S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 312
+    },
+    {
+      "gameId": "0022600072",
+      "period": 3,
+      "clock": "PT10M04.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 362
+    },
+    {
+      "gameId": "0022600072",
+      "period": 3,
+      "clock": "PT06M34.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600072",
+      "period": 3,
+      "clock": "PT03M08.00S",
+      "tripClass": "awayFromPlay",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600089",
+      "period": 1,
+      "clock": "PT09M07.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 33
+    },
+    {
+      "gameId": "0022600089",
+      "period": 2,
+      "clock": "PT09M10.00S",
+      "tripClass": "andOne",
+      "ftm": 0,
+      "fta": 1,
+      "shotId": 227
+    },
+    {
+      "gameId": "0022600089",
+      "period": 4,
+      "clock": "PT08M33.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600100",
+      "period": 4,
+      "clock": "PT00M50.50S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600126",
+      "period": 2,
+      "clock": "PT10M04.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 228
+    },
+    {
+      "gameId": "0022600141",
+      "period": 1,
+      "clock": "PT10M06.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600141",
+      "period": 3,
+      "clock": "PT09M45.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600141",
+      "period": 4,
+      "clock": "PT10M02.00S",
+      "tripClass": "shootingFoul3",
+      "ftm": 3,
+      "fta": 3,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600147",
+      "period": 1,
+      "clock": "PT00M24.30S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600168",
+      "period": 4,
+      "clock": "PT02M24.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600179",
+      "period": 1,
+      "clock": "PT00M35.40S",
+      "tripClass": "bonus",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600179",
+      "period": 3,
+      "clock": "PT10M05.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600214",
+      "period": 3,
+      "clock": "PT10M08.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600224",
+      "period": 2,
+      "clock": "PT04M19.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600224",
+      "period": 2,
+      "clock": "PT01M22.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 337
+    },
+    {
+      "gameId": "0022600224",
+      "period": 3,
+      "clock": "PT07M46.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600224",
+      "period": 4,
+      "clock": "PT00M30.50S",
+      "tripClass": "awayFromPlay",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600257",
+      "period": 1,
+      "clock": "PT10M41.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 17
+    },
+    {
+      "gameId": "0022600257",
+      "period": 1,
+      "clock": "PT06M59.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600257",
+      "period": 2,
+      "clock": "PT02M45.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600257",
+      "period": 4,
+      "clock": "PT07M40.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600268",
+      "period": 1,
+      "clock": "PT01M11.00S",
+      "tripClass": "bonus",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600268",
+      "period": 4,
+      "clock": "PT11M31.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600268",
+      "period": 4,
+      "clock": "PT09M02.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600295",
+      "period": 1,
+      "clock": "PT02M59.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600304",
+      "period": 1,
+      "clock": "PT05M04.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600304",
+      "period": 2,
+      "clock": "PT00M14.30S",
+      "tripClass": "bonus",
+      "ftm": 0,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600304",
+      "period": 3,
+      "clock": "PT01M38.00S",
+      "tripClass": "bonus",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600304",
+      "period": 3,
+      "clock": "PT00M45.80S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600304",
+      "period": 4,
+      "clock": "PT06M28.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 587
+    },
+    {
+      "gameId": "0022600326",
+      "period": 2,
+      "clock": "PT05M57.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600326",
+      "period": 2,
+      "clock": "PT05M07.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600326",
+      "period": 3,
+      "clock": "PT05M58.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600326",
+      "period": 4,
+      "clock": "PT08M43.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 622
+    },
+    {
+      "gameId": "0022600326",
+      "period": 4,
+      "clock": "PT00M17.80S",
+      "tripClass": "bonus",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600340",
+      "period": 3,
+      "clock": "PT05M27.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600340",
+      "period": 3,
+      "clock": "PT02M42.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600340",
+      "period": 4,
+      "clock": "PT02M21.00S",
+      "tripClass": "bonus",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600340",
+      "period": 4,
+      "clock": "PT01M19.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022601206",
+      "period": 3,
+      "clock": "PT03M40.00S",
+      "tripClass": "andOne",
+      "ftm": 1,
+      "fta": 1,
+      "shotId": 487
+    },
+    {
+      "gameId": "0022601206",
+      "period": 4,
+      "clock": "PT02M42.00S",
+      "tripClass": "bonus",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    }
+  ],
+  "leagueBaseline": {
+    "ftm": 12498,
+    "fta": 16082,
+    "fga": 58934,
+    "points": 75690
+  }
+}
