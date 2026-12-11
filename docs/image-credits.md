@@ -766,3 +766,44 @@ is credited "photograph via the Utah Jazz".
   for 31:42. The Milwaukee defender is not named: his number is out of
   frame. The counter agrees, following the 12-03 photograph's
   `DSC07359`. No game clock is in frame, so no shot is matched.
+
+The photo finder listed one team frame for 12-10 after the 06:30 session
+of 2026-12-11 (the game itself published at the 23:45 session of
+2026-12-10); the finder's only other frame, `2303406860.jpg`, names Getty
+on its record and is not a candidate. Picked the same day. Pulled
+2026-12-11 by `game:photo` and retained in
+`data/game-sources/2026-12-10-lal.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-10-lal.jpg`, Keyonte George (3, white)
+  shouting with his chin up and his arms at his sides, a white T-shirt
+  under his jersey, the arena's lights above him and its purple and gold
+  ribbon boards behind, two out-of-focus figures in red at the lower left
+  corner: the header of the Jazz's 12-10 recap, posted 12-11 06:20 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/ELD00448.jpg`
+  (5334x3677 on the record; the CDN serves 5000x3447). **The game is
+  narrowed to two nights, and nothing in the frame separates them**: the
+  ribbon boards put it at the Lakers, and George's HealthEquity patch puts
+  it in 2026-27 (the 2025-26 frames on file carry LVT). The Jazz have
+  played at the Lakers three times in 2026-27, on 11-18, 11-23, and
+  12-10, and played no Lakers preseason game (Denver home and away, San
+  Antonio at home, Phoenix away). They wore purple on 11-18 (the George
+  photograph, above), which rules it out, and this white on 11-23 (the
+  Filipowski photograph, above), which nothing in the frame rules out: no
+  Lakers player and no readable clock is in it. A ribbon board at the
+  left edge is out of focus and shows what may be 0.0 beside a
+  three-digit number ending in 20; it is too soft to count, though it
+  would fit 12-10's final, where George's three at 0:01 of the fourth
+  (event 772) put the Jazz at 120 and the Lakers took no shot after, and
+  would not fit 11-23, where neither side reached 120 (94-109). What
+  points to 12-10 is outside the frame: it heads the 12-10 recap and sits
+  in the December upload folder, where the 11-23 frame on file sits in
+  November's, and Imagn's wire frames dated Dec 10, 2026 at Crypto.com
+  Arena (on SI's 12-10 game page) show the Jazz in this white, the Lakers
+  in purple, and George in the same white T-shirt under his jersey. The
+  counter does not separate the nights: `ELD00448` follows the 11-13
+  photograph's `ELD08235` past a reset or wrap of the counter, and the
+  11-23 frame on file came from the `DSC` body. The box score has George
+  on the floor for 35:33. No readable clock is in frame, so no shot is
+  matched.

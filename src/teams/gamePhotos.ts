@@ -200,6 +200,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '30% 40%',
     imagePositionWide: '10% 40%',
   },
+  '2026-12-10-lal': {
+    imagePath: 'img/games/2026-12-10-lal.jpg',
+    imageAlt: 'Keyonte George shouts with his chin up and his arms at his sides, in the white Jazz number 3 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '52% 40%',
+    imagePositionWide: '50% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
