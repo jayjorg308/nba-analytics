@@ -1,0 +1,291 @@
+{
+  "_meta": {
+    "schemaVersion": 4,
+    "player": "Keyonte George",
+    "playerId": 1641718,
+    "season": "2026-27",
+    "seasonType": "Regular Season",
+    "pullDate": "2026-12-09",
+    "dataThrough": "2026-12-06",
+    "gamesIncluded": 23,
+    "sourceSnapshot": "data/raw/keyonte-george/2026-27/tracking/2026-12-09T094917-c0.json",
+    "leagueSourceSnapshot": "data/raw/_league/2026-27/tracking/2026-12-09T094917.json",
+    "seasonFga": 345,
+    "trackingShortfall": 0,
+    "shotClockUnattributed": 0,
+    "defenderUnattributed": 20,
+    "leagueFga": 58895,
+    "leagueShotClockUnattributed": 158,
+    "leagueDefenderUnattributed": 1863
+  },
+  "general": {
+    "player": [
+      {
+        "context": "Catch and Shoot",
+        "fga": 60,
+        "fgm": 26,
+        "fg2a": 3,
+        "fg2m": 3,
+        "fg3a": 57,
+        "fg3m": 23
+      },
+      {
+        "context": "Pull Ups",
+        "fga": 158,
+        "fgm": 58,
+        "fg2a": 65,
+        "fg2m": 27,
+        "fg3a": 93,
+        "fg3m": 31
+      },
+      {
+        "context": "Less than 10 ft",
+        "fga": 122,
+        "fgm": 67,
+        "fg2a": 122,
+        "fg2m": 67,
+        "fg3a": 0,
+        "fg3m": 0
+      },
+      {
+        "context": "Other",
+        "fga": 5,
+        "fgm": 2,
+        "fg2a": 2,
+        "fg2m": 2,
+        "fg3a": 3,
+        "fg3m": 0
+      }
+    ],
+    "league": [
+      {
+        "context": "Catch and Shoot",
+        "fga": 18958,
+        "fgm": 6958,
+        "fg2a": 1211,
+        "fg2m": 525,
+        "fg3a": 17747,
+        "fg3m": 6433
+      },
+      {
+        "context": "Pull Ups",
+        "fga": 14576,
+        "fgm": 5480,
+        "fg2a": 7477,
+        "fg2m": 3155,
+        "fg3a": 7099,
+        "fg3m": 2325
+      },
+      {
+        "context": "Less than 10 ft",
+        "fga": 24643,
+        "fgm": 14420,
+        "fg2a": 24630,
+        "fg2m": 14418,
+        "fg3a": 13,
+        "fg3m": 2
+      },
+      {
+        "context": "Other",
+        "fga": 718,
+        "fgm": 273,
+        "fg2a": 288,
+        "fg2m": 115,
+        "fg3a": 430,
+        "fg3m": 158
+      }
+    ]
+  },
+  "shotClock": {
+    "player": [
+      {
+        "context": "24-22",
+        "fga": 1,
+        "fgm": 0,
+        "fg2a": 1,
+        "fg2m": 0,
+        "fg3a": 0,
+        "fg3m": 0
+      },
+      {
+        "context": "22-18 Very Early",
+        "fga": 27,
+        "fgm": 13,
+        "fg2a": 13,
+        "fg2m": 7,
+        "fg3a": 14,
+        "fg3m": 6
+      },
+      {
+        "context": "18-15 Early",
+        "fga": 53,
+        "fgm": 23,
+        "fg2a": 27,
+        "fg2m": 13,
+        "fg3a": 26,
+        "fg3m": 10
+      },
+      {
+        "context": "15-7 Average",
+        "fga": 192,
+        "fgm": 84,
+        "fg2a": 115,
+        "fg2m": 59,
+        "fg3a": 77,
+        "fg3m": 25
+      },
+      {
+        "context": "7-4 Late",
+        "fga": 34,
+        "fgm": 13,
+        "fg2a": 19,
+        "fg2m": 8,
+        "fg3a": 15,
+        "fg3m": 5
+      },
+      {
+        "context": "4-0 Very Late",
+        "fga": 38,
+        "fgm": 20,
+        "fg2a": 17,
+        "fg2m": 12,
+        "fg3a": 21,
+        "fg3m": 8
+      }
+    ],
+    "league": [
+      {
+        "context": "24-22",
+        "fga": 1934,
+        "fgm": 1104,
+        "fg2a": 1805,
+        "fg2m": 1065,
+        "fg3a": 129,
+        "fg3m": 39
+      },
+      {
+        "context": "22-18 Very Early",
+        "fga": 7815,
+        "fgm": 4160,
+        "fg2a": 4746,
+        "fg2m": 3058,
+        "fg3a": 3069,
+        "fg3m": 1102
+      },
+      {
+        "context": "18-15 Early",
+        "fga": 9549,
+        "fgm": 4402,
+        "fg2a": 4910,
+        "fg2m": 2709,
+        "fg3a": 4639,
+        "fg3m": 1693
+      },
+      {
+        "context": "15-7 Average",
+        "fga": 28491,
+        "fgm": 13112,
+        "fg2a": 15910,
+        "fg2m": 8509,
+        "fg3a": 12581,
+        "fg3m": 4603
+      },
+      {
+        "context": "7-4 Late",
+        "fga": 5560,
+        "fgm": 2314,
+        "fg2a": 3192,
+        "fg2m": 1519,
+        "fg3a": 2368,
+        "fg3m": 795
+      },
+      {
+        "context": "4-0 Very Late",
+        "fga": 5388,
+        "fgm": 1977,
+        "fg2a": 2953,
+        "fg2m": 1308,
+        "fg3a": 2435,
+        "fg3m": 669
+      }
+    ]
+  },
+  "closestDefender": {
+    "player": [
+      {
+        "context": "0-2 Feet - Very Tight",
+        "fga": 26,
+        "fgm": 15,
+        "fg2a": 24,
+        "fg2m": 15,
+        "fg3a": 2,
+        "fg3m": 0
+      },
+      {
+        "context": "2-4 Feet - Tight",
+        "fga": 150,
+        "fgm": 66,
+        "fg2a": 103,
+        "fg2m": 55,
+        "fg3a": 47,
+        "fg3m": 11
+      },
+      {
+        "context": "4-6 Feet - Open",
+        "fga": 114,
+        "fgm": 49,
+        "fg2a": 44,
+        "fg2m": 19,
+        "fg3a": 70,
+        "fg3m": 30
+      },
+      {
+        "context": "6+ Feet - Wide Open",
+        "fga": 35,
+        "fgm": 16,
+        "fg2a": 9,
+        "fg2m": 5,
+        "fg3a": 26,
+        "fg3m": 11
+      }
+    ],
+    "league": [
+      {
+        "context": "0-2 Feet - Very Tight",
+        "fga": 6996,
+        "fgm": 3378,
+        "fg2a": 6681,
+        "fg2m": 3270,
+        "fg3a": 315,
+        "fg3m": 108
+      },
+      {
+        "context": "2-4 Feet - Tight",
+        "fga": 19535,
+        "fgm": 9887,
+        "fg2a": 16360,
+        "fg2m": 8928,
+        "fg3a": 3175,
+        "fg3m": 959
+      },
+      {
+        "context": "4-6 Feet - Open",
+        "fga": 16137,
+        "fgm": 6997,
+        "fg2a": 6716,
+        "fg2m": 3793,
+        "fg3a": 9421,
+        "fg3m": 3204
+      },
+      {
+        "context": "6+ Feet - Wide Open",
+        "fga": 14364,
+        "fgm": 6080,
+        "fg2a": 2646,
+        "fg2m": 1656,
+        "fg3a": 11718,
+        "fg3m": 4424
+      }
+    ]
+  }
+}

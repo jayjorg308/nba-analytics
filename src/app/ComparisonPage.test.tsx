@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { HEROES } from '../heroes/registry'
 import { ComparisonPage, ComparisonSetup } from './ComparisonPage'
 
 // under jsdom, import.meta.url is not a file URL — resolve from the vitest
@@ -486,9 +487,22 @@ describe('ComparisonSetup', () => {
     const navigate = vi.fn()
     render(<ComparisonSetup initial={{ mode: 'players' }} urlMessage={null} navigate={navigate} />)
 
-    // The shared season defaults to the latest season two heroes carry.
-    expect((screen.getByLabelText('Season') as HTMLSelectElement).value).toBe('2025-26')
+    // The shared season defaults to the latest season two heroes carry,
+    // read from the registry: a second hero joining a new season moves it
+    // (Darryn Peterson beside Ace Bailey moved it to 2026-27).
+    const carriers = new Map<string, number>()
+    for (const hero of HEROES) {
+      for (const s of hero.seasons) carriers.set(s.season, (carriers.get(s.season) ?? 0) + 1)
+    }
+    const latestShared = [...carriers]
+      .filter(([, n]) => n >= 2)
+      .map(([season]) => season)
+      .sort()
+      .at(-1)
+    expect((screen.getByLabelText('Season') as HTMLSelectElement).value).toBe(latestShared)
     expect(document.querySelector('.comparison-fields-players')).not.toBeNull()
+    // The two players below share 2025-26, so the submit pins that season.
+    fireEvent.change(screen.getByLabelText('Season'), { target: { value: '2025-26' } })
     fireEvent.change(screen.getByLabelText('Left player'), {
       target: { value: 'donovan-mitchell' },
     })
@@ -503,7 +517,13 @@ describe('ComparisonSetup', () => {
 
   it('an invalid submit stays put and states the problem', () => {
     const navigate = vi.fn()
-    render(<ComparisonSetup initial={{ mode: 'players' }} urlMessage={null} navigate={navigate} />)
+    render(
+      <ComparisonSetup
+        initial={{ mode: 'players', season: '2025-26' }}
+        urlMessage={null}
+        navigate={navigate}
+      />,
+)
 
     fireEvent.change(screen.getByLabelText('Left player'), {
       target: { value: 'donovan-mitchell' },
@@ -517,7 +537,13 @@ describe('ComparisonSetup', () => {
   })
 
   it('swap reverses the two sides', () => {
-    render(<ComparisonSetup initial={{ mode: 'players' }} urlMessage={null} navigate={vi.fn()} />)
+    render(
+      <ComparisonSetup
+        initial={{ mode: 'players', season: '2025-26' }}
+        urlMessage={null}
+        navigate={vi.fn()}
+      />,
+)
 
     fireEvent.change(screen.getByLabelText('Left player'), {
       target: { value: 'donovan-mitchell' },

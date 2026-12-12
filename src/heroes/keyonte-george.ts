@@ -57,5 +57,31 @@ export const keyonteGeorge: HeroConfig = {
         'The free throw line softens the verdict. He draws fouls far more often than average ' +
         'and converts well above the league rate once he gets there.',
     },
+    {
+      season: '2026-27',
+      // Season-owned copy (ADR-0060): the kicker embeds the season string.
+      kicker: 'Keyonte George · TODO(scaffold): team · Nº TODO(scaffold): jersey · 2026-27',
+      teamPage: 'jazz',
+      // The verdict (ADR-0017): the answer before the evidence. AUTHORED
+      // COPY on a LIVING season: once he flips, the colocated guard
+      // (./keyonte-george.2026-27.guard.test.ts) runs in every daily
+      // publish, and a claim the data walks away from halts the publish
+      // until this copy and its claim mapping are rewritten together. The
+      // why-sentences (ADR-0029) and the line sentences (ADR-0056) carry
+      // their own claim kinds. No growth-sentence: both axes moved inside
+      // the neutral band since 2025-26. DRAFT from hero:report through
+      // 2026-12-06 (23 games, 345 attempts), weeks ahead of his gates:
+      // re-read it against the flip morning's report before it ships.
+      verdict:
+        "No, Keyonte George's diet costs him real value, but his shot making earns most of " +
+        "the shortfall back. He gets to the rim at less than half the league's rate and " +
+        'takes close to double the typical share of mid-range jumpers. ' +
+        "George's floaters in the paint lead the payback, landing above average. He leans on " +
+        'pull-up jumpers far more than is typical, and those pull-ups hold up against the ' +
+        'league value. His rarer catch-and-shoot looks land far above expectation. When the ' +
+        "shot clock runs down, he produces far above the league's late-clock value. The free " +
+        'throw line softens the verdict. He earns trips far more often than average, and free ' +
+        'throws make up about a quarter of his scoring.',
+    },
   ],
 }
