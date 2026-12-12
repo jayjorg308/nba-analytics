@@ -5,14 +5,14 @@
     "playerId": 1642846,
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "pullDate": "2026-12-09",
-    "dataThrough": "2026-12-06",
-    "gamesIncluded": 24,
-    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-09T101125-discovery.json",
-    "totalShots": 295,
+    "pullDate": "2026-12-12",
+    "dataThrough": "2026-12-10",
+    "gamesIncluded": 25,
+    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-12T063008-discovery.json",
+    "totalShots": 306,
     "zoneConflictsDropped": 0,
-    "usagePct": 0.201,
-    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-09T101125.json"
+    "usagePct": 0.198,
+    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-12T063008.json"
   },
   "shots": [
     {
@@ -5324,44 +5324,242 @@
       "distanceFt": 1,
       "locX": -2,
       "locY": 15
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 10,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 11,
+      "secondsRemaining": 41,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "16-24 ft",
+      "distanceFt": 16,
+      "locX": 169,
+      "locY": 8
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 130,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 5,
+      "secondsRemaining": 9,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 9,
+      "locX": 89,
+      "locY": 44
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 277,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 7,
+      "secondsRemaining": 51,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 4,
+      "locX": -26,
+      "locY": 42
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 322,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 4,
+      "secondsRemaining": 36,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 27,
+      "locX": -195,
+      "locY": 187
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 467,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 7,
+      "secondsRemaining": 27,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Center(C)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 15,
+      "locX": -47,
+      "locY": 151
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 617,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 10,
+      "secondsRemaining": 5,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 26,
+      "locX": -217,
+      "locY": 150
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 638,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 7,
+      "secondsRemaining": 56,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Right Side Center(RC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": 95,
+      "locY": 242
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 647,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 7,
+      "secondsRemaining": 12,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 0,
+      "locX": 0,
+      "locY": 0
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 703,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 3,
+      "secondsRemaining": 30,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Center(C)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 14,
+      "locX": -64,
+      "locY": 129
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 712,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 2,
+      "secondsRemaining": 23,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 26,
+      "locX": -220,
+      "locY": 149
+    },
+    {
+      "gameId": "0022601224",
+      "gameEventId": 736,
+      "gameDate": "2026-12-10",
+      "opponent": "LAL",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 0,
+      "secondsRemaining": 28,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Center(C)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 12,
+      "locX": 52,
+      "locY": 119
     }
   ],
   "zoneBaseline": [
     {
       "grain": "basic",
       "zone": "Restricted Area",
-      "fga": 16741,
-      "fgm": 10987
+      "fga": 17381,
+      "fgm": 11404
     },
     {
       "grain": "basic",
       "zone": "In The Paint (Non-RA)",
-      "fga": 11382,
-      "fgm": 5046
+      "fga": 11831,
+      "fgm": 5249
     },
     {
       "grain": "basic",
       "zone": "Mid-Range",
-      "fga": 6103,
-      "fgm": 2467
+      "fga": 6326,
+      "fgm": 2556
     },
     {
       "grain": "basic",
       "zone": "Left Corner 3",
-      "fga": 3711,
-      "fgm": 1367
+      "fga": 3839,
+      "fgm": 1414
     },
     {
       "grain": "basic",
       "zone": "Right Corner 3",
-      "fga": 3300,
-      "fgm": 1193
+      "fga": 3425,
+      "fgm": 1237
     },
     {
       "grain": "basic",
       "zone": "Above the Break 3",
-      "fga": 18728,
-      "fgm": 6522
+      "fga": 19439,
+      "fgm": 6778
     },
     {
       "grain": "basic",
@@ -5372,14 +5570,14 @@
     {
       "grain": "midRangeBand",
       "band": "8-16 ft",
-      "fga": 3374,
-      "fgm": 1397
+      "fga": 3516,
+      "fgm": 1460
     },
     {
       "grain": "midRangeBand",
       "band": "16-24 ft",
-      "fga": 2729,
-      "fgm": 1070
+      "fga": 2810,
+      "fgm": 1096
     }
   ]
 }
