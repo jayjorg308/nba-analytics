@@ -1,0 +1,233 @@
+// Generate a game's Instagram feed slides (1080x1350, 4:5): slide one is the
+// game's photograph with the team's night (the share card's score and two
+// answers), slide two one player's shots on the game card's court with his
+// night's two answers (ADR-0096), optionally with one shot ringed and
+// labeled. Every number comes from the committed payloads, decided the way
+// the pages decide it: slide one from gameCardSpec (src/teams/shareCards.ts),
+// slide two from buildPlayersNight the way PlayersNightPage renders a night.
+// scripts/generate_feed_cards.py (PIL) draws them, as JSON on stdin.
+//
+// Usage:
+//   npm run cards:feed -- <game-slug>
+//   npm run cards:feed -- <game-slug> --player <player-slug>
+//   npm run cards:feed -- <game-slug> --player <player-slug> --highlight "Q4 0:01" --label "the game-winner"
+//
+// --highlight names one of his shots as his night's receipt shows it (the
+// period and the clock, "Q4 0:01") or by its NBA event id; an unmatched
+// one lists his shots.
+//
+// Output: social-exports/games/<game-slug>.feed.png and, with --player,
+// <game-slug>.<family-name>-chart.feed.png — GITIGNORED. Export artifacts a
+// person posts by hand, like cards:vertical and cards:panels: nothing on the
+// site references them and no build step requires them.
+
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { parseGamePayload } from '../src/domain/gamePayload'
+import type { GamePayload, GameShot } from '../src/domain/gamePayload'
+import { playerSlug } from '../src/domain/playerSeason'
+import { buildPlayersNight } from '../src/domain/playersNight'
+import type { PlayersNight } from '../src/domain/playersNight'
+import { parseTeamSeasonIndex } from '../src/domain/teamSeasonIndex'
+import { parseTeamShotPayload } from '../src/domain/teamShotPayload'
+import { displayGapUnits, formatClock, formatPeriod, formatSignedGap } from '../src/format'
+import { SCAFFOLD_SENTINEL } from '../src/heroes/authoring'
+import { makingAnswer, QUESTIONS, selectionAnswer } from '../src/teams/computedCopy'
+import { gamePhotoOf } from '../src/teams/gamePhotos'
+import { publishedSeasons, TEAMS_ROOT } from '../src/teams/published'
+import { TEAMS } from '../src/teams/registry'
+import type { TeamConfig } from '../src/teams/registry'
+import { gameCardSpec } from '../src/teams/shareCards'
+
+const OUT_DIR = 'social-exports/games'
+
+// THE SLIDES' MAKING QUESTION. The slides ask "Did they go in?" where the
+// site asks QUESTIONS.making, "Did they fall?": the new wording was chosen
+// for the feed slides only (2026-12-12), and whether the site adopts it is
+// undecided. The override keys on the site's current wording, so it drops
+// out on its own the day the site changes its question; then delete this.
+const SITE_MAKING_QUESTION = 'Did they fall?'
+const FEED_MAKING_QUESTION = 'Did they go in?'
+const FEED_QUESTIONS = {
+  selection: QUESTIONS.selection,
+  making: QUESTIONS.making === SITE_MAKING_QUESTION ? FEED_MAKING_QUESTION : QUESTIONS.making,
+}
+
+const usage =
+  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>]]'
+
+function fail(message: string): never {
+  console.error(message)
+  process.exit(1)
+}
+
+const argv = process.argv.slice(2)
+const flags = new Map<string, string>()
+const positional: string[] = []
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i]
+  if (a.startsWith('--')) {
+    const name = a.slice(2)
+    if (!['player', 'highlight', 'label'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
+    const value = argv[++i]
+    if (value === undefined || value.startsWith('--')) fail(`${a} needs a value\n${usage}`)
+    flags.set(name, value)
+  } else {
+    positional.push(a)
+  }
+}
+const [gameSlugArg] = positional
+if (gameSlugArg === undefined || positional.length > 1) fail(usage)
+const playerArg = flags.get('player')
+const highlightArg = flags.get('highlight')
+const labelArg = flags.get('label')
+if ((highlightArg === undefined) !== (labelArg === undefined)) fail(`--highlight and --label go together\n${usage}`)
+if (highlightArg !== undefined && playerArg === undefined) fail(`--highlight needs --player\n${usage}`)
+
+const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf-8')) as unknown
+
+function priorSeasonOf(season: string): string {
+  const start = Number(season.slice(0, 4)) - 1
+  return `${start}-${String(start + 1).slice(-2)}`
+}
+
+// The game, found in whichever published team season lists its slug.
+interface Found {
+  team: TeamConfig
+  season: string
+  root: string
+  game: GamePayload
+}
+function findGame(slug: string): Found {
+  for (const team of TEAMS) {
+    const root = path.join(TEAMS_ROOT, team.tricode.toLowerCase())
+    for (const season of publishedSeasons(team)) {
+      const index = parseTeamSeasonIndex(readJson(path.join(root, season, 'index.json')))
+      const row = index.games.find((g) => g.slug === slug)
+      if (row === undefined) continue
+      const game = parseGamePayload(readJson(path.join(root, season, 'games', `${row.gameId}.json`)))
+      return { team, season, root, game }
+    }
+  }
+  return fail(`no published game matches ${slug}`)
+}
+
+const { team, season, root, game } = findGame(gameSlugArg)
+const card = gameCardSpec(team, game, gameSlugArg)
+const answersOf = (answers: { number: string; words: string }[]) =>
+  [FEED_QUESTIONS.selection, FEED_QUESTIONS.making].map((question, i) => ({
+    question,
+    number: answers[i].number,
+    words: answers[i].words,
+  }))
+
+const specs: object[] = []
+
+// Slide one needs the game's photograph, authored (ADR-0094). Without one
+// the slide is skipped, and a chart slide can still be drawn.
+const photo = gamePhotoOf(gameSlugArg)
+if (photo === undefined) {
+  console.log(`${gameSlugArg}: no photograph on file (npm run game:photo adds one), slide one skipped`)
+} else if (Object.values(photo).some((v) => v.includes(SCAFFOLD_SENTINEL))) {
+  fail(`author the photograph entry for ${gameSlugArg} in src/teams/gamePhotos.ts first`)
+} else {
+  specs.push({
+    kind: 'game',
+    slug: gameSlugArg,
+    out: `${OUT_DIR}/${gameSlugArg}.feed.png`,
+    kicker: card.kicker,
+    score: card.score,
+    answers: answersOf(card.answers),
+    // The share card's photograph: the wide focal point and the credit.
+    photo: card.photo,
+  })
+}
+
+if (playerArg !== undefined) {
+  // His night as the page builds it: the season's index and payload, and
+  // the prior season's when the registry lists it (PlayersNightPage).
+  const index = parseTeamSeasonIndex(readJson(path.join(root, season, 'index.json')))
+  const payload = parseTeamShotPayload(readJson(path.join(root, `${season}.json`)))
+  const priorSeason = priorSeasonOf(season)
+  const prior =
+    team.seasons.includes(season) && team.seasons.includes(priorSeason)
+      ? {
+          index: parseTeamSeasonIndex(readJson(path.join(root, priorSeason, 'index.json'))),
+          payload: parseTeamShotPayload(readJson(path.join(root, `${priorSeason}.json`))),
+        }
+      : undefined
+  const night = buildPlayersNight(playerArg, game, index, payload, prior)
+  if (night === null) {
+    const names = game.sides[0].players.map((p) => playerSlug(p.name)).join(', ')
+    fail(`${playerArg} has no box line for ${team.name} in ${gameSlugArg}: ${names}`)
+  }
+  const m = night.metrics
+  if (m === null || night.evalAttempts === 0) fail(`${night.player.name} has no priced shot in ${gameSlugArg}: no answers to draw`)
+  // The displayed gaps license the words (ADR-0023): displayedGaps's
+  // arithmetic (src/app/reportCardDisplay.ts, which is not node-safe), as
+  // gameCardSpec repeats it.
+  const gaps = {
+    selection: displayGapUnits(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2)! / 100,
+    making: displayGapUnits(m.making.actualPps, m.selection.playerDietExpectedPps, 2)! / 100,
+  }
+  const l = night.line
+  // The family name keeps the file beside slide one readable
+  // (2026-12-12-den.sensabaugh-chart.feed.png).
+  const family = playerSlug(night.player.name.split(/\s+/).slice(1).join(' ')) || night.player.slug
+  specs.push({
+    kind: 'chart',
+    slug: `${gameSlugArg}/${night.player.slug}`,
+    out: `${OUT_DIR}/${gameSlugArg}.${family}-chart.feed.png`,
+    kicker: card.kicker,
+    name: night.player.name,
+    // The night page's line, less the score (slide one's) and the minutes.
+    line: `${l.points} pts · ${l.fgm}–${l.fga} FG · ${l.tpm}–${l.tpa} 3P · ${l.ftm}–${l.fta} FT · ${l.reb} reb · ${l.ast} ast`,
+    answers: answersOf([
+      {
+        number: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
+        words: selectionAnswer(gaps.selection),
+      },
+      {
+        number: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
+        words: makingAnswer(gaps.making),
+      },
+    ]),
+    shots: night.shots.map((s) => ({ x: s.locX, y: s.locY, made: s.made })),
+    ...(highlightArg !== undefined && {
+      highlight: { ...shotXY(highlightedShot(night, highlightArg)), label: labelArg },
+    }),
+  })
+}
+
+function shotRef(s: GameShot): string {
+  return `${formatPeriod(s.period)} ${formatClock(s.minutesRemaining, s.secondsRemaining)}`
+}
+
+function shotXY(s: GameShot) {
+  return { x: s.locX, y: s.locY }
+}
+
+/** His shot named as the receipt shows it ("Q4 0:01") or by event id. */
+function highlightedShot(night: PlayersNight, ref: string): GameShot {
+  const wanted = ref.trim().replace(/\s+/g, ' ').toUpperCase()
+  const matches = night.shots.filter((s) => String(s.gameEventId) === wanted || shotRef(s).toUpperCase() === wanted)
+  if (matches.length === 1) return matches[0]
+  const list = night.shots
+    .map((s) => `  ${shotRef(s).padEnd(9)} event ${s.gameEventId}  ${s.made ? 'made' : 'missed'} ${s.pointValue}`)
+    .join('\n')
+  return fail(
+    matches.length === 0
+      ? `${night.player.name} has no shot at ${ref} in ${night.slug}; his shots:\n${list}`
+      : `${matches.length} of ${night.player.name}'s shots match ${ref}; name one by event id:\n${list}`,
+  )
+}
+
+if (specs.length === 0) fail(`nothing to draw for ${gameSlugArg}: no photograph and no --player`)
+
+const result = spawnSync('python', ['scripts/generate_feed_cards.py'], {
+  input: JSON.stringify(specs),
+  stdio: ['pipe', 'inherit', 'inherit'],
+})
+if (result.error) fail(`failed to run python: ${result.error.message}`)
+process.exit(result.status ?? 1)
