@@ -16,6 +16,7 @@
     "game:photo": "tsx scripts/game-photo.ts",
     "cards:vertical": "tsx scripts/generate-vertical-cards.ts",
     "cards:panels": "tsx scripts/generate-panel-cards.ts",
+    "cards:feed": "tsx scripts/generate-feed-cards.ts",
     "hero:add": "python ingestion/hero_add.py",
     "hero:sync": "tsx scripts/sync-hero-payload.ts",
     "hero:report": "tsx scripts/hero-report.ts",
