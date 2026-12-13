@@ -207,6 +207,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '52% 40%',
     imagePositionWide: '50% 30%',
   },
+  '2026-12-12-den': {
+    imagePath: 'img/games/2026-12-12-den.jpg',
+    imageAlt: 'Brice Sensabaugh dribbles low with his left arm stretched back across a Denver defender a step behind him, in the white Jazz number 28 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '52% 40%',
+    imagePositionWide: '50% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {

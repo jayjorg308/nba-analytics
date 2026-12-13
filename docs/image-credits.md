@@ -807,3 +807,37 @@ Utah Jazz".
   11-23 frame on file came from the `DSC` body. The box score has George
   on the floor for 35:33. No readable clock is in frame, so no shot is
   matched.
+
+The photo finder listed one team frame for 12-12 after the 06:30 session
+of 2026-12-13 (the game itself published at the 23:45 session of
+2026-12-12), and a rerun later that morning listed the same one. Picked
+the same day. Pulled 2026-12-13 by `game:photo` and retained in
+`data/game-sources/2026-12-12-den.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-12-den.jpg`, Brice Sensabaugh (28, white)
+  dribbling low at his right side with his left arm stretched back across
+  a Denver defender in navy (3, the Denver wordmark in view) a step behind
+  him, the Denver bench and its staff behind the play, a Nuggets player
+  in navy seated with a towel at the right edge, and the crowd beyond: the
+  header of the Jazz's 12-12 recap, posted 12-13 05:22 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/ZMR09297.jpg`
+  (4499x3068). **The game is verified by the uniforms and the player**:
+  the Jazz have hosted Denver twice in 2026-27, on 11-27 and 12-12, and
+  met them twice in preseason, at the CU Events Center in Boulder on
+  10-04 and at the Delta Center on 10-06. They wore black and Denver
+  white on 11-27 (the Nurkić photograph, above), which rules it out. The
+  uniforms do not rule out 10-06, where the Deseret News gallery of the
+  game shows the Jazz in this white and Denver in this navy, but the
+  player does: the NBA's box scores have Sensabaugh "DNP - Coach's
+  Decision" on 10-06 (0012600027) and at 0:00 on 10-04 (0012600067), and
+  Fox Sports' 10-06 box score has no row for him. Sensabaugh was a Jazz
+  player in 2025-26 too, and the patch rules out that season's Denver
+  games: his jersey carries the HealthEquity patch of the 2026-27 frames.
+  He is named by the roster's 28, his number on every 2026-27 roster
+  snapshot, and the box score has him on the floor for 29:59. The Denver
+  defender is not named: no Denver roster is on file and the box score
+  carries no jersey numbers. The counter agrees, following the 11-27
+  photograph's `ZMR01035` on the same body. No game clock is in frame, so
+  no shot is matched.
