@@ -341,8 +341,29 @@ def reconstruct_game_trips(
         shot_id: int | None = None
         if kind == "Flagrant":
             trip_class = "flagrant"
-        elif kind == "Clear Path":
+        elif kind == "Clear Path" and declared == 2:
             trip_class = "clearPath"
+        elif kind == "Clear Path":
+            ctx = _trip_context(
+                actions, first_index, period, clock, player_id, hero_team
+            )
+            if (
+                declared == 1
+                and ctx.foul_subtype == "Clear Path"
+                and not ctx.ft_violation
+            ):
+                # The mislabeled clear path (ADR-0053 as amended 2026-12-15):
+                # a clear-path foul awards two throws, and one throw, which
+                # any player may take, is the transition take foul's award.
+                # A same-second violation could have cut a two-throw visit
+                # short, so that visit still fails totality.
+                trip_class = "transitionTake"
+            else:
+                fail(
+                    f"game {game_id} P{period} {clock}: unclassifiable trip "
+                    f"(M={declared}, Clear Path label, causing foul "
+                    f"{ctx.foul_subtype!r}) — taxonomy totality (ADR-0053)"
+                )
         else:
             ctx = _trip_context(
                 actions, first_index, period, clock, player_id, hero_team
