@@ -20,7 +20,7 @@ past half court) are skipped, never clamped, as on the page.
 Driven by scripts/generate-feed-cards.ts, which builds every number from the
 committed payloads; specs arrive as JSON on stdin:
   [{"kind": "game", "out", "kicker", "score",
-    "answers": [{"question", "number", "words"}],
+    "answers": [{"question", "number", "gap"?, "words"}],
     "photo": {"path", "position", "credit"}},
    {"kind": "chart", "out", "kicker", "name", "line", "answers": [...],
     "shots": [{"x", "y", "made"}], "highlight"?: {"x", "y", "label"}}]
@@ -79,28 +79,51 @@ def draw_wordmark(card: Image.Image) -> None:
                         Image.Resampling.LANCZOS), (MARGIN, MARGIN - 4))
 
 
+GAP_SCALE = 0.46  # an answer's gap, beside its number, at this share of its size
+GAP_SPACE = 0.16  # the space before the gap, as a share of the number's size
+
+
+def number_length(answer: dict, size: int) -> float:
+    """The number's drawn width at a size, its gap included when it has one."""
+    length = load_font(DISPLAY_900, size).getlength(answer["number"])
+    if "gap" in answer:
+        gap_size = round(size * GAP_SCALE)
+        length += size * GAP_SPACE + load_font(DISPLAY_900, gap_size).getlength(answer["gap"])
+    return length
+
+
 def answer_sizes(answers: list[dict]) -> tuple[int, int, int]:
     """The number and words sizes the two answers share (one size per row
     across both, the share card's rule) and the block's height."""
     half = (COLUMN - 40) / 2
-    number_size = min(fit(DISPLAY_900, a["number"], 104, half, 48).size for a in answers)
+    number_size = 104
+    while number_size > 48 and any(number_length(a, number_size) > half for a in answers):
+        number_size -= 2
     words_size = min(fit(SANS_500, a["words"], 26, half, 14).size for a in answers)
     return number_size, words_size, 34 + round(number_size * 0.92) + 14 + words_size + 6
 
 
 def draw_answers(card: Image.Image, answers: list[dict], y: float) -> None:
     """The two answers side by side: the question tracked over the number
-    over the words."""
+    (its gap beside it, smaller, when the answer carries one) over the
+    words."""
     number_size, words_size, _ = answer_sizes(answers)
     draw = ImageDraw.Draw(card)
     half = (COLUMN - 40) / 2
     q_font = load_font(SANS_500, 17)
     number_font = load_font(DISPLAY_900, number_size)
+    gap_font = load_font(DISPLAY_900, round(number_size * GAP_SCALE))
     words_font = load_font(SANS_500, words_size)
     for i, answer in enumerate(answers):
         x = MARGIN + i * (half + 40)
         draw_tracked(card, draw, answer["question"], q_font, x, y, 17 * 0.22, 0.75)
-        draw.text((x, y + 34 - round(number_size * 0.14)), answer["number"], font=number_font, fill=INK)
+        number_y = y + 34 - round(number_size * 0.14)
+        draw.text((x, number_y), answer["number"], font=number_font, fill=INK)
+        if "gap" in answer:
+            # On the number's baseline ("ls": left, baseline).
+            baseline = number_y + number_font.getmetrics()[0]
+            gap_x = x + number_font.getlength(answer["number"]) + number_size * GAP_SPACE
+            draw.text((gap_x, baseline), answer["gap"], font=gap_font, fill=MUTED + (255,), anchor="ls")
         draw.text((x, y + 34 + round(number_size * 0.92) + 14), answer["words"],
                   font=words_font, fill=MUTED + (255,))
 

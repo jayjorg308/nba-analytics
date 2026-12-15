@@ -11,13 +11,25 @@
 //   npm run cards:feed -- <game-slug>
 //   npm run cards:feed -- <game-slug> --player <player-slug>
 //   npm run cards:feed -- <game-slug> --player <player-slug> --highlight "Q4 0:01" --label "the game-winner"
+//   npm run cards:feed -- <game-slug> --player <player-slug> --answers values
 //
 // --highlight names one of his shots as his night's receipt shows it (the
 // period and the clock, "Q4 0:01") or by its NBA event id; an unmatched
 // one lists his shots.
 //
+// --answers picks how his slide draws its two answers. verdict (the
+// default) is the night page's: the two gaps and their answer words.
+// values draws the values in their place: what his shots were worth per
+// shot at the ruler's league rates, beside the league's average shot, and
+// the points per shot he scored. combined draws the same two values with
+// each one's gap beside it, the first against the league's average shot,
+// the second against the league's number on the same shots. Both keep the
+// three anchors the gaps subtract (ADR-0023), so the slide still shows the
+// comparison, without the verdict words.
+//
 // Output: social-exports/games/<game-slug>.feed.png and, with --player,
-// <game-slug>.<family-name>-chart.feed.png — GITIGNORED. Export artifacts a
+// <game-slug>.<family-name>-chart.feed.png (-values.feed.png or
+// -combined.feed.png with --answers) — GITIGNORED. Export artifacts a
 // person posts by hand, like cards:vertical and cards:panels: nothing on the
 // site references them and no build step requires them.
 
@@ -31,7 +43,7 @@ import { buildPlayersNight } from '../src/domain/playersNight'
 import type { PlayersNight } from '../src/domain/playersNight'
 import { parseTeamSeasonIndex } from '../src/domain/teamSeasonIndex'
 import { parseTeamShotPayload } from '../src/domain/teamShotPayload'
-import { displayGapUnits, formatClock, formatPeriod, formatSignedGap } from '../src/format'
+import { displayGapUnits, formatClock, formatPeriod, formatPps2, formatSignedGap } from '../src/format'
 import { SCAFFOLD_SENTINEL } from '../src/heroes/authoring'
 import { makingAnswer, QUESTIONS, selectionAnswer } from '../src/teams/computedCopy'
 import { gamePhotoOf } from '../src/teams/gamePhotos'
@@ -55,7 +67,7 @@ const FEED_QUESTIONS = {
 }
 
 const usage =
-  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>]]'
+  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]]'
 
 function fail(message: string): never {
   console.error(message)
@@ -69,7 +81,7 @@ for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a.startsWith('--')) {
     const name = a.slice(2)
-    if (!['player', 'highlight', 'label'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
+    if (!['player', 'highlight', 'label', 'answers'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
     const value = argv[++i]
     if (value === undefined || value.startsWith('--')) fail(`${a} needs a value\n${usage}`)
     flags.set(name, value)
@@ -84,6 +96,12 @@ const highlightArg = flags.get('highlight')
 const labelArg = flags.get('label')
 if ((highlightArg === undefined) !== (labelArg === undefined)) fail(`--highlight and --label go together\n${usage}`)
 if (highlightArg !== undefined && playerArg === undefined) fail(`--highlight needs --player\n${usage}`)
+const ANSWER_STYLES = ['verdict', 'values', 'combined'] as const
+type AnswerStyle = (typeof ANSWER_STYLES)[number]
+const answersArg = flags.get('answers') ?? 'verdict'
+if (!(ANSWER_STYLES as readonly string[]).includes(answersArg)) fail(`unknown --answers ${answersArg}\n${usage}`)
+const answerStyle = answersArg as AnswerStyle
+if (flags.has('answers') && playerArg === undefined) fail(`--answers needs --player\n${usage}`)
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf-8')) as unknown
 
@@ -175,24 +193,54 @@ if (playerArg !== undefined) {
   // The family name keeps the file beside slide one readable
   // (2026-12-12-den.sensabaugh-chart.feed.png).
   const family = playerSlug(night.player.name.split(/\s+/).slice(1).join(' ')) || night.player.slug
+  // The three anchors the two gaps subtract, at the site's own two-decimal
+  // rounding (formatPps2, the rounding displayGapUnits counts in), so a
+  // reader who subtracts them gets the gaps the verdict slide shows. The
+  // league's average shot stays on the slide: without it the first number
+  // has nothing to be read against (ADR-0002).
+  const worth = formatPps2(m.selection.playerDietExpectedPps)
+  const valueAnswers = [
+    {
+      question: 'His shots were worth',
+      number: worth,
+      words: `points per shot, league average ${formatPps2(m.selection.leagueDietExpectedPps)}`,
+    },
+    { question: 'He scored', number: formatPps2(m.making.actualPps), words: 'points per shot' },
+  ]
+  // combined: each value with its gap, the gap's reference named beneath.
+  // The second's reference is the first's value: what league shooting
+  // scores on the shots he took (the glossary's "on the same shots").
+  const combinedAnswers = [
+    {
+      ...valueAnswers[0],
+      gap: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
+    },
+    {
+      ...valueAnswers[1],
+      gap: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
+      words: `points per shot, league ${worth} on the same shots`,
+    },
+  ]
+  const verdictAnswers = answersOf([
+    {
+      number: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
+      words: selectionAnswer(gaps.selection),
+    },
+    {
+      number: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
+      words: makingAnswer(gaps.making),
+    },
+  ])
+  const answers = { verdict: verdictAnswers, values: valueAnswers, combined: combinedAnswers }[answerStyle]
   specs.push({
     kind: 'chart',
     slug: `${gameSlugArg}/${night.player.slug}`,
-    out: `${OUT_DIR}/${gameSlugArg}.${family}-chart.feed.png`,
+    out: `${OUT_DIR}/${gameSlugArg}.${family}-${answerStyle === 'verdict' ? 'chart' : answerStyle}.feed.png`,
     kicker: card.kicker,
     name: night.player.name,
     // The night page's line, less the score (slide one's) and the minutes.
     line: `${l.points} pts · ${l.fgm}–${l.fga} FG · ${l.tpm}–${l.tpa} 3P · ${l.ftm}–${l.fta} FT · ${l.reb} reb · ${l.ast} ast`,
-    answers: answersOf([
-      {
-        number: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
-        words: selectionAnswer(gaps.selection),
-      },
-      {
-        number: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
-        words: makingAnswer(gaps.making),
-      },
-    ]),
+    answers,
     shots: night.shots.map((s) => ({ x: s.locX, y: s.locY, made: s.made })),
     ...(highlightArg !== undefined && {
       highlight: { ...shotXY(highlightedShot(night, highlightArg)), label: labelArg },
