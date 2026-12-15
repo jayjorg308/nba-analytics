@@ -384,3 +384,57 @@ def test_a_mislabeled_technical_counts_with_the_technicals():
 def test_the_mislabeled_technical_fallback_stays_narrow(game):
     with pytest.raises(SystemExit, match="unclassifiable trip"):
         df.reconstruct_game_trips("0022600100", game, BEY, set())
+
+
+# The mislabeled clear path (ADR-0053 as amended 2026-12-15), shaped like game
+# 0022600364: Sensabaugh steals the ball from McDaniels, McDaniels is called
+# for a clear-path foul, and Markkanen takes one throw labeled
+# 'Free Throw Clear Path 1 of 1', all at PT01M05.00S. A clear-path foul
+# awards two throws; one throw by any player is the transition take foul.
+MARKKANEN, SENSABAUGH, MCDANIELS, MIN = 1628374, 1641729, 1630183, 1610612750
+
+
+def _clear_path_game(throws: tuple = ("Free Throw Clear Path 1 of 1",),
+                     foul_subtype: str = "Clear Path",
+                     after: tuple = ()) -> list:
+    return [
+        _act(167, "PT01M05.00S", "Turnover", "Lost Ball",
+             "McDaniels Lost Ball Turnover (P1.T3)", person=MCDANIELS, team=MIN),
+        _act(168, "PT01M05.00S", "", "", "Sensabaugh STEAL (1 STL)",
+             person=SENSABAUGH),
+        _act(169, "PT01M05.00S", "Foul", foul_subtype,
+             "McDaniels C.P.FOUL (P1.PN) (S.Mitchell)", person=MCDANIELS, team=MIN),
+        *(_act(171 + i, "PT01M05.00S", "Free Throw", sub_type,
+               f"Markkanen {sub_type} (6 PTS)", person=MARKKANEN)
+          for i, sub_type in enumerate(throws)),
+        *after,
+    ]
+
+
+def test_a_two_throw_clear_path_is_a_clear_path_trip():
+    trips, *_ = df.reconstruct_game_trips("0022600364", _clear_path_game(
+        throws=("Free Throw Clear Path 1 of 2", "Free Throw Clear Path 2 of 2")),
+        MARKKANEN, set())
+    assert [(t.trip_class, t.ftm, t.fta) for t in trips] == [("clearPath", 2, 2)]
+
+
+def test_a_one_throw_clear_path_counts_as_a_transition_take():
+    trips, tftm, tfta, sftm, sfta = df.reconstruct_game_trips(
+        "0022600364", _clear_path_game(), MARKKANEN, set())
+    assert [(t.trip_class, t.ftm, t.fta, t.shot_id) for t in trips] == [
+        ("transitionTake", 1, 1, None)]
+    assert (tftm, tfta, sftm, sfta) == (0, 0, 0, 0)
+
+
+@pytest.mark.parametrize("game", [
+    # A violation after the throw may have cut a two-throw visit short.
+    _clear_path_game(after=(_act(173, "PT01M05.00S", "Turnover",
+                                 "Free Throw Violation", "Markkanen Free Throw Violation"),)),
+    # The causing foul is not a clear-path foul.
+    _clear_path_game(foul_subtype="Personal"),
+    # A clear-path foul never awards three throws.
+    _clear_path_game(throws=tuple(f"Free Throw Clear Path {n} of 3" for n in (1, 2, 3))),
+])
+def test_the_mislabeled_clear_path_rule_stays_narrow(game):
+    with pytest.raises(SystemExit, match="unclassifiable trip"):
+        df.reconstruct_game_trips("0022600364", game, MARKKANEN, set())
