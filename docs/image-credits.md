@@ -841,3 +841,37 @@ Utah Jazz".
   carries no jersey numbers. The counter agrees, following the 11-27
   photograph's `ZMR01035` on the same body. No game clock is in frame, so
   no shot is matched.
+
+The photo finder listed one team frame for 12-14 when it was run with the
+game added by hand, before the game published, and the game-night session
+that published it on the morning of 2026-12-15 listed the same one (the
+23:45 session of 2026-12-14 and the 06:30 session of 2026-12-15 halted on
+the one-throw clear path, ADR-0053 as amended 2026-12-15). The finder's
+only other frame, `2309605089.jpg`, names Getty or NBAE on its record and
+is not a candidate. Picked the same day. Pulled 2026-12-15 by `game:photo`
+and retained in `data/game-sources/2026-12-14-min.jpg`; the record carries
+an empty credit and the file no embedded metadata, so it is credited
+"photograph via the Utah Jazz".
+
+- `public/img/games/2026-12-14-min.jpg`, Jaren Jackson Jr. (20, black)
+  driving with the ball low in his right hand, a Minnesota defender in
+  white (the Sezzle patch and part of the Wolves wordmark in view, his
+  number mostly hidden) at his left shoulder, the purple Delta Center
+  floor beneath them, and the crowd beyond: the header of the Jazz's 12-14
+  recap, posted 12-15 04:50 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC02210.jpg`
+  (4824x3291). **The game is verified by the venue and the player**: the
+  Jazz have met Minnesota twice in 2026-27, at Minnesota on 11-08 and at
+  the Delta Center on 12-14, and played no Minnesota preseason game
+  (Denver home and away, San Antonio at home, Phoenix away). The purple
+  floor and the fans in Jazz purple behind the play put the frame at the
+  Delta Center, which rules out 11-08. The NBA's box scores have no row
+  for Jackson in any of the four 2025-26 meetings (0022500036, 0022500205,
+  0022500616, 0022501004), and his jersey carries the HealthEquity patch
+  of the 2026-27 frames. He is named by the roster's 20, his number on
+  every 2026-27 roster snapshot, and the box score has him on the floor
+  for 16:30. The Minnesota defender is not named: his number is mostly
+  hidden, no Minnesota roster is on file, and the box score carries no
+  jersey numbers. The counter does not settle the night: `DSC02210` sits
+  below the 12-06 photograph's `DSC08392`, past a wrap of the counter or
+  from another body. No game clock is in frame, so no shot is matched.

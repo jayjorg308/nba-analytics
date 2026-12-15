@@ -214,6 +214,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '52% 40%',
     imagePositionWide: '50% 30%',
   },
+  '2026-12-14-min': {
+    imagePath: 'img/games/2026-12-14-min.jpg',
+    imageAlt: 'Jaren Jackson Jr. drives with the ball low in his right hand as a Minnesota defender trails at his left shoulder, in the black Jazz number 20 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '76% 35%',
+    imagePositionWide: '50% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
