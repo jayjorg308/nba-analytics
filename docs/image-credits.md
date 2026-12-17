@@ -875,3 +875,43 @@ an empty credit and the file no embedded metadata, so it is credited
   jersey numbers. The counter does not settle the night: `DSC02210` sits
   below the 12-06 photograph's `DSC08392`, past a wrap of the counter or
   from another body. No game clock is in frame, so no shot is matched.
+
+The 12-16 game published on the night, at the 23:45 game-night session of
+2026-12-16, and the Jazz posted no recap of it: the photo finder listed no
+team frame for it at the 06:30 session of 2026-12-17 or at reruns by hand
+at 09:23 and 13:37 MST that day. A rerun at 15:37 MST listed one, the
+header of the Jazz's preview of the next game, and it was picked the same
+day. The finder's only other frame in the window, `2309352735.jpg`, names
+NBAE on its record, is captioned for 12-14, and is not a candidate. Pulled
+2026-12-17 by `game:photo` and retained in
+`data/game-sources/2026-12-16-chi.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-16-chi.jpg`, Lauri Markkanen (23, purple)
+  slapping hands with Keyonte George (3, purple), both with their backs to
+  the camera, beneath the rim, with Nic Claxton (9, Chicago white, his
+  nameplate in view) between them, a second Chicago player in white (7)
+  looking up at the rim with his arms raised, and a third cut off at the
+  left edge (44, the start of his nameplate in view): the header of the
+  Jazz's "Preview: Utah Jazz Continue Road Trip Against Boston Celtics",
+  posted 12-17 22:16 UTC, graded later by the finder,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC03239.jpg`
+  (6609x4525 on the record; the CDN serves 5000x3423). **The game is
+  verified by the venue and the opponent**: the Bulls' white home jerseys,
+  with the Bulls logo on their shorts, put the frame at the United Center,
+  and the Jazz have played at Chicago once in 2026-27, on 12-16, and
+  played no Chicago preseason game (Denver home and away, San Antonio at
+  home, Phoenix away). Of the Jazz's 28 box scores of 2026-27, Claxton is
+  in only the 12-16 game's, for Chicago, on the floor for 18:16. He has
+  no row in the 2025-26 meeting at Chicago (0022500573), and before
+  2025-26 he played for Brooklyn, while the Jazz's purple jersey of this
+  mountain design came with their 2025-26 rebrand. Markkanen and George
+  are named by their nameplates and the roster's 23 and 3, their numbers
+  on every 2026-27 roster snapshot, and the box score has Markkanen on the
+  floor for 26:03 and George for 27:37. The other two Chicago players are
+  not named: no Chicago roster is on file, the box score carries no
+  jersey numbers, and only the start of the 44's nameplate is in view.
+  Neither Jazz patch is in view. The counter agrees, following the 12-14
+  photograph's `DSC02210`. The ribbon boards are out of focus and no game
+  clock is legible, so no shot is matched.

@@ -221,6 +221,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '76% 35%',
     imagePositionWide: '50% 30%',
   },
+  '2026-12-16-chi': {
+    imagePath: 'img/games/2026-12-16-chi.jpg',
+    imageAlt: 'Lauri Markkanen slaps hands with Keyonte George in the purple Jazz number 23 and number 3 jerseys, Chicago players in white behind them',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '90% 40%',
+    imagePositionWide: '55% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
