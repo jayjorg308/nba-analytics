@@ -4,33 +4,33 @@
     "player": "Ace Bailey",
     "playerId": 1642846,
     "season": "2026-27",
-    "dataThrough": "2026-12-14",
-    "gamesIncluded": 27,
-    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-16T063007.json",
-    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-16T063007.json",
-    "leagueTotalsPullDate": "2026-12-16",
-    "seasonFga": 325,
-    "seasonPoints": 380,
-    "seasonFtm": 29,
-    "seasonFta": 36,
+    "dataThrough": "2026-12-16",
+    "gamesIncluded": 28,
+    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-18T063007.json",
+    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-18T063007.json",
+    "leagueTotalsPullDate": "2026-12-18",
+    "seasonFga": 337,
+    "seasonPoints": 394,
+    "seasonFtm": 30,
+    "seasonFta": 39,
     "technicalFtm": 0,
     "technicalFta": 0,
     "splitFtm": 0,
     "splitFta": 0,
-    "totalTrips": 20,
+    "totalTrips": 22,
     "tripClassCounts": {
-      "shootingFoul2": 12,
+      "shootingFoul2": 13,
       "shootingFoul3": 0,
       "bonus": 2,
-      "andOne": 5,
+      "andOne": 6,
       "flagrant": 1,
       "awayFromPlay": 0,
       "transitionTake": 0,
       "clearPath": 0,
       "fouledDuringMake": 0
     },
-    "gamesExpected": 27,
-    "gamesLoaded": 27,
+    "gamesExpected": 28,
+    "gamesLoaded": 28,
     "sourceGames": [
       {
         "gameId": "0022600028",
@@ -156,6 +156,11 @@
         "gameId": "0022600364",
         "playByPlayPullDate": "2026-12-14",
         "boxScorePullDate": "2026-12-14"
+      },
+      {
+        "gameId": "0022600375",
+        "playByPlayPullDate": "2026-12-16",
+        "boxScorePullDate": "2026-12-16"
       },
       {
         "gameId": "0022601206",
@@ -342,6 +347,24 @@
       "shotId": null
     },
     {
+      "gameId": "0022600375",
+      "period": 1,
+      "clock": "PT08M53.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600375",
+      "period": 4,
+      "clock": "PT03M54.00S",
+      "tripClass": "andOne",
+      "ftm": 0,
+      "fta": 1,
+      "shotId": 711
+    },
+    {
       "gameId": "0022601206",
       "period": 2,
       "clock": "PT07M50.00S",
@@ -352,9 +375,9 @@
     }
   ],
   "leagueBaseline": {
-    "ftm": 14184,
-    "fta": 18209,
-    "fga": 66554,
-    "points": 85661
+    "ftm": 14796,
+    "fta": 18983,
+    "fga": 69135,
+    "points": 89056
   }
 }
