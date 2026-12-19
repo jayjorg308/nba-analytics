@@ -915,3 +915,42 @@ Utah Jazz".
   Neither Jazz patch is in view. The counter agrees, following the 12-14
   photograph's `DSC02210`. The ribbon boards are out of focus and no game
   clock is legible, so no shot is matched.
+
+The 12-18 game published on the night, at the 23:45 game-night session of
+2026-12-18, and the photo finder listed one team frame for it at the 06:30
+session of 2026-12-19, the header of the Jazz's 12-18 recap
+(`DSC03887.jpg`, Jaren Jackson Jr. and Svi Mykhailiuk slapping hands). A
+rerun by hand at 15:12 MST that day listed a second, the header of the
+Jazz's preview of the next game, and it was picked the same day over the
+recap's: it has the ball and an opponent in it, and the phone poster holds
+only one of the recap frame's two players. The finder's only other frame
+in the window, `2309577526.jpg`, names Getty or NBAE on its record and is
+not a candidate. Pulled 2026-12-19 by `game:photo` and retained in
+`data/game-sources/2026-12-18-bos.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-18-bos.jpg`, Cam Thomas (24, purple) holding
+  the ball low at his right side, a white T-shirt under his jersey, with
+  Lauri Markkanen (23, purple, his back to the camera and his nameplate in
+  view) between him and a Boston defender in white (the Amica patch and a
+  black band reading 19 at his shoulder in view), the Celtics' logo on the
+  floor beneath them, a hand reaching in at the right edge, and a man in
+  glasses cut off at the lower left: the header of the Jazz's "Preview:
+  Utah Jazz Look to Bounce Back Against Cavaliers", posted 12-19 22:05
+  UTC, graded later by the finder,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC03869.jpg`
+  (3572x2382). **The game is verified by the venue and the player**: the
+  Celtics' floor and their white home jersey put the frame at TD Garden,
+  where the Jazz have played once in 2026-27, on 12-18. Thomas joined the
+  Jazz on the roster snapshots of 2026-11-30, after the preseason, and he
+  has no row in any of the Jazz's 82 games of 2025-26, the 11-03 meeting
+  at Boston (0022500158) among them. His jersey carries the HealthEquity
+  patch of the 2026-27 frames besides. He is named by the roster's 24, his
+  number on every roster snapshot since he joined, and Markkanen by his
+  nameplate and the roster's 23, and the box score has Thomas on the floor
+  for 22:47 and Markkanen for 27:01. The Boston defender is not named: his
+  number is hidden behind Markkanen, no Boston roster is on file, and the
+  box score carries no jersey numbers. The counter agrees, following the
+  12-16 photograph's `DSC03239` and sitting 18 frames before the 12-18
+  recap's `DSC03887`. No game clock is in frame, so no shot is matched.
