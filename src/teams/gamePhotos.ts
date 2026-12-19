@@ -228,6 +228,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '90% 40%',
     imagePositionWide: '55% 30%',
   },
+  '2026-12-18-bos': {
+    imagePath: 'img/games/2026-12-18-bos.jpg',
+    imageAlt: 'Cam Thomas holds the ball low as Lauri Markkanen stands between him and a Boston defender, in the purple Jazz number 24 and number 23 jerseys',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '32% 40%',
+    imagePositionWide: '18% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
