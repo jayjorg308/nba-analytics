@@ -5,14 +5,14 @@
     "playerId": 1642846,
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "pullDate": "2026-12-18",
-    "dataThrough": "2026-12-16",
-    "gamesIncluded": 28,
-    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-18T063007-discovery.json",
-    "totalShots": 337,
+    "pullDate": "2026-12-20",
+    "dataThrough": "2026-12-18",
+    "gamesIncluded": 29,
+    "sourceSnapshot": "data/raw/ace-bailey/2026-27/2026-12-20T063009-discovery.json",
+    "totalShots": 347,
     "zoneConflictsDropped": 0,
     "usagePct": 0.196,
-    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-18T063007.json"
+    "usageSourceSnapshot": "data/raw/_league/2026-27/advanced/2026-12-20T063009.json"
   },
   "shots": [
     {
@@ -5578,6 +5578,186 @@
       "locY": 37
     },
     {
+      "gameId": "0022600387",
+      "gameEventId": 12,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 11,
+      "secondsRemaining": 0,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Right Side Center(RC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 24,
+      "locX": 130,
+      "locY": 207
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 50,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 8,
+      "secondsRemaining": 17,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 24,
+      "locX": -242,
+      "locY": 19
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 114,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 1,
+      "minutesRemaining": 3,
+      "secondsRemaining": 53,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Right Side Center(RC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 25,
+      "locX": 198,
+      "locY": 160
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 296,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 5,
+      "secondsRemaining": 30,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Restricted Area",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 3,
+      "locX": 4,
+      "locY": 33
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 324,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 2,
+      "minutesRemaining": 4,
+      "secondsRemaining": 19,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Center(C)",
+      "zoneRange": "16-24 ft",
+      "distanceFt": 20,
+      "locX": -36,
+      "locY": 201
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 419,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 11,
+      "secondsRemaining": 0,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 22,
+      "locX": -228,
+      "locY": -4
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 448,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 3,
+      "minutesRemaining": 8,
+      "secondsRemaining": 31,
+      "made": false,
+      "pointValue": 3,
+      "zoneBasic": "Above the Break 3",
+      "zoneArea": "Left Side Center(LC)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 24,
+      "locX": -160,
+      "locY": 182
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 605,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 9,
+      "secondsRemaining": 58,
+      "made": false,
+      "pointValue": 2,
+      "zoneBasic": "In The Paint (Non-RA)",
+      "zoneArea": "Center(C)",
+      "zoneRange": "Less Than 8 ft",
+      "distanceFt": 5,
+      "locX": -26,
+      "locY": 49
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 669,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 5,
+      "secondsRemaining": 11,
+      "made": true,
+      "pointValue": 3,
+      "zoneBasic": "Left Corner 3",
+      "zoneArea": "Left Side(L)",
+      "zoneRange": "24+ ft",
+      "distanceFt": 22,
+      "locX": -229,
+      "locY": -18
+    },
+    {
+      "gameId": "0022600387",
+      "gameEventId": 711,
+      "gameDate": "2026-12-18",
+      "opponent": "BOS",
+      "home": false,
+      "period": 4,
+      "minutesRemaining": 2,
+      "secondsRemaining": 7,
+      "made": true,
+      "pointValue": 2,
+      "zoneBasic": "Mid-Range",
+      "zoneArea": "Right Side(R)",
+      "zoneRange": "8-16 ft",
+      "distanceFt": 11,
+      "locX": 105,
+      "locY": 50
+    },
+    {
       "gameId": "0022601206",
       "gameEventId": 11,
       "gameDate": "2026-12-06",
@@ -6086,38 +6266,38 @@
     {
       "grain": "basic",
       "zone": "Restricted Area",
-      "fga": 19399,
-      "fgm": 12743
+      "fga": 20177,
+      "fgm": 13246
     },
     {
       "grain": "basic",
       "zone": "In The Paint (Non-RA)",
-      "fga": 13296,
-      "fgm": 5891
+      "fga": 13805,
+      "fgm": 6140
     },
     {
       "grain": "basic",
       "zone": "Mid-Range",
-      "fga": 7071,
-      "fgm": 2866
+      "fga": 7346,
+      "fgm": 2964
     },
     {
       "grain": "basic",
       "zone": "Left Corner 3",
-      "fga": 4290,
-      "fgm": 1604
+      "fga": 4474,
+      "fgm": 1678
     },
     {
       "grain": "basic",
       "zone": "Right Corner 3",
-      "fga": 3827,
-      "fgm": 1374
+      "fga": 3990,
+      "fgm": 1435
     },
     {
       "grain": "basic",
       "zone": "Above the Break 3",
-      "fga": 21768,
-      "fgm": 7622
+      "fga": 22622,
+      "fgm": 7928
     },
     {
       "grain": "basic",
@@ -6128,14 +6308,14 @@
     {
       "grain": "midRangeBand",
       "band": "8-16 ft",
-      "fga": 3934,
-      "fgm": 1636
+      "fga": 4092,
+      "fgm": 1693
     },
     {
       "grain": "midRangeBand",
       "band": "16-24 ft",
-      "fga": 3137,
-      "fgm": 1230
+      "fga": 3254,
+      "fgm": 1271
     }
   ]
 }

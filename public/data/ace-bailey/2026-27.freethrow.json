@@ -4,22 +4,22 @@
     "player": "Ace Bailey",
     "playerId": 1642846,
     "season": "2026-27",
-    "dataThrough": "2026-12-16",
-    "gamesIncluded": 28,
-    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-18T063007.json",
-    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-18T063007.json",
-    "leagueTotalsPullDate": "2026-12-18",
-    "seasonFga": 337,
-    "seasonPoints": 394,
-    "seasonFtm": 30,
-    "seasonFta": 39,
+    "dataThrough": "2026-12-18",
+    "gamesIncluded": 29,
+    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-20T063009.json",
+    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-20T063009.json",
+    "leagueTotalsPullDate": "2026-12-20",
+    "seasonFga": 347,
+    "seasonPoints": 412,
+    "seasonFtm": 33,
+    "seasonFta": 43,
     "technicalFtm": 0,
     "technicalFta": 0,
     "splitFtm": 0,
     "splitFta": 0,
-    "totalTrips": 22,
+    "totalTrips": 24,
     "tripClassCounts": {
-      "shootingFoul2": 13,
+      "shootingFoul2": 15,
       "shootingFoul3": 0,
       "bonus": 2,
       "andOne": 6,
@@ -29,8 +29,8 @@
       "clearPath": 0,
       "fouledDuringMake": 0
     },
-    "gamesExpected": 28,
-    "gamesLoaded": 28,
+    "gamesExpected": 29,
+    "gamesLoaded": 29,
     "sourceGames": [
       {
         "gameId": "0022600028",
@@ -161,6 +161,11 @@
         "gameId": "0022600375",
         "playByPlayPullDate": "2026-12-16",
         "boxScorePullDate": "2026-12-16"
+      },
+      {
+        "gameId": "0022600387",
+        "playByPlayPullDate": "2026-12-18",
+        "boxScorePullDate": "2026-12-18"
       },
       {
         "gameId": "0022601206",
@@ -365,6 +370,24 @@
       "shotId": 711
     },
     {
+      "gameId": "0022600387",
+      "period": 2,
+      "clock": "PT06M31.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 2,
+      "fta": 2,
+      "shotId": null
+    },
+    {
+      "gameId": "0022600387",
+      "period": 3,
+      "clock": "PT10M38.00S",
+      "tripClass": "shootingFoul2",
+      "ftm": 1,
+      "fta": 2,
+      "shotId": null
+    },
+    {
       "gameId": "0022601206",
       "period": 2,
       "clock": "PT07M50.00S",
@@ -375,9 +398,9 @@
     }
   ],
   "leagueBaseline": {
-    "ftm": 14796,
-    "fta": 18983,
-    "fga": 69135,
-    "points": 89056
+    "ftm": 15358,
+    "fta": 19705,
+    "fga": 71730,
+    "points": 92478
   }
 }
