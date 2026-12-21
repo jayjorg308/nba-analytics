@@ -235,6 +235,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '32% 40%',
     imagePositionWide: '18% 30%',
   },
+  '2026-12-20-cle': {
+    imagePath: 'img/games/2026-12-20-cle.jpg',
+    imageAlt: 'Lauri Markkanen rises for a jumper over a Cleveland defender, in the purple Jazz number 23 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '34% 40%',
+    imagePositionWide: '40% 10%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
