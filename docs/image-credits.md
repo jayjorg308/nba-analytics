@@ -954,3 +954,38 @@ Utah Jazz".
   box score carries no jersey numbers. The counter agrees, following the
   12-16 photograph's `DSC03239` and sitting 18 frames before the 12-18
   recap's `DSC03887`. No game clock is in frame, so no shot is matched.
+
+The photo finder listed one team frame for 12-20 at the 06:30 session of
+2026-12-21, and a rerun by hand at 14:53 MST that day listed the same one.
+The finder's only other frame in the window, `2310921368.jpg`, names Getty
+or NBAE on its record and is not a candidate. Pulled 2026-12-21 by
+`game:photo` and retained in `data/game-sources/2026-12-20-cle.jpg`; the
+record carries an empty credit and the file no embedded metadata, so it is
+credited "photograph via the Utah Jazz".
+
+- `public/img/games/2026-12-20-cle.jpg`, Lauri Markkanen (23, purple, a
+  white sleeve on one arm) with the ball at his fingertips on a jumper as
+  a Cleveland defender in white (31, the ALLEN nameplate in view) reaches
+  up to contest, a second Cleveland player (the Cliffs patch in view)
+  looking up between them, Keyonte George (3, purple, a white T-shirt
+  under his jersey) behind the play at the right, two heads cut off at the
+  bottom edge, and the crowd beyond: the header of the Jazz's 12-20 recap,
+  posted 12-21 02:02 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC04272.jpg`
+  (4225x2860). **The game is verified by the uniforms and the jersey
+  patch**: Cleveland in white beside the Jazz in purple, before a crowd in
+  Cavaliers wine, puts the frame at Cleveland, where the Jazz have played
+  once in 2026-27, on 12-20, and the Jazz played no Cleveland preseason
+  game (Denver home and away, San Antonio at home, Phoenix away). The one
+  look-alike is 2026-01-12 at Cleveland (0022500558), where Markkanen,
+  George, and Jarrett Allen all played, and the patch rules it out:
+  George's is out of focus but plainly two stacked lines, the HealthEquity
+  patch of the 2026-27 frames (the 11-18 George photograph, above), where
+  the 2025-26 purple jersey of the same mountain design carries LVT on one
+  line (the Ace Bailey banner, above). Markkanen is named by his nameplate
+  and the roster's 23 and George by the roster's 3, and the box score has
+  them on the floor for 34:37 and 35:34. The defender's nameplate fits
+  Jarrett Allen, the only Allen in the box score (27:12); the alt text
+  leaves him "a Cleveland defender", the house form. The counter agrees,
+  following the 12-18 photograph's `DSC03869`. No game clock is in frame,
+  so no shot is matched.
