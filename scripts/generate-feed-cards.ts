@@ -6,7 +6,8 @@
 // the season so far, this one lit. Every number comes from the committed
 // payloads, decided the way the pages decide it: slide one from gameCardSpec
 // (src/teams/shareCards.ts), slide two from buildPlayersNight the way
-// PlayersNightPage renders a night, the quadrant from buildReportCard.
+// PlayersNightPage renders a night, the quadrant from buildReportCard, and
+// an optional shot diet slide from aggregateShotMetrics over the game's rows.
 // scripts/generate_feed_cards.py (PIL) draws them, as JSON on stdin.
 //
 // Usage:
@@ -21,6 +22,12 @@
 // headline (the score by default) and --note the line under it; both are the
 // poster's own words, so nothing checks them but one case: a title that is
 // one of the quadrant's corner labels has to be the corner this game is in.
+//
+//   npm run cards:feed -- <game-slug> --diet
+//
+// --diet draws the team's shots on a court shaded by what a shot from each
+// zone is worth at the ruler's league rates, over each zone's share of the
+// team's shots beside the league's. Its words are all computed.
 //
 // --highlight names one of his shots as his night's receipt shows it (the
 // period and the clock, "Q4 0:01") or by its NBA event id; an unmatched
@@ -39,13 +46,17 @@
 // Output: social-exports/games/<game-slug>.feed.png and, with --player,
 // <game-slug>.<family-name>-chart.feed.png (-values.feed.png or
 // -combined.feed.png with --answers), and with --quadrant,
-// <game-slug>.quadrant.feed.png — GITIGNORED. Export artifacts a
+// <game-slug>.quadrant.feed.png, and with --diet, <game-slug>.diet.feed.png
+// — GITIGNORED. Export artifacts a
 // person posts by hand, like cards:vertical and cards:panels: nothing on the
 // site references them and no build step requires them.
 
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
+import { aggregateShotMetrics } from '../src/domain/aggregate'
+import { ZONE_POINT_VALUE } from '../src/domain/constants'
+import type { EvalZone } from '../src/domain/constants'
 import { parseGamePayload } from '../src/domain/gamePayload'
 import type { GamePayload, GameShot } from '../src/domain/gamePayload'
 import { playerSlug } from '../src/domain/playerSeason'
@@ -80,7 +91,7 @@ const FEED_QUESTIONS = {
 }
 
 const usage =
-  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]] [--quadrant [--title <text>] [--note <text>]]'
+  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]] [--quadrant [--title <text>] [--note <text>]] [--diet]'
 
 function fail(message: string): never {
   console.error(message)
@@ -94,7 +105,7 @@ for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a.startsWith('--')) {
     const name = a.slice(2)
-    if (name === 'quadrant') {
+    if (name === 'quadrant' || name === 'diet') {
       flags.set(name, '')
       continue
     }
@@ -120,6 +131,7 @@ if (!(ANSWER_STYLES as readonly string[]).includes(answersArg)) fail(`unknown --
 const answerStyle = answersArg as AnswerStyle
 if (flags.has('answers') && playerArg === undefined) fail(`--answers needs --player\n${usage}`)
 const quadrantArg = flags.has('quadrant')
+const dietArg = flags.has('diet')
 if ((flags.has('title') || flags.has('note')) && !quadrantArg) fail(`--title and --note need --quadrant\n${usage}`)
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf-8')) as unknown
@@ -313,6 +325,67 @@ if (quadrantArg) {
   })
 }
 
+if (dietArg) {
+  const shots = game.sides[0].shots
+  const m = aggregateShotMetrics(shots, game.zoneBaseline)
+  if (m.evalAttempts === 0) fail(`${team.name} has no priced shot in ${gameSlugArg}: no diet to draw`)
+  // The two corners are one row: summed, then divided (ADR-0004), never an
+  // average of the two rates.
+  const row = (label: string, zones: EvalZone[]) => {
+    const rows = m.zones.filter((z) => zones.includes(z.zone))
+    const league = game.zoneBaseline.filter((e) => e.grain === 'basic' && zones.includes(e.zone as EvalZone))
+    const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0)
+    return {
+      label,
+      zones,
+      attempts: sum(rows.map((z) => z.attempts)),
+      share: sum(rows.map((z) => z.attempts)) / m.evalAttempts,
+      leagueShare: sum(rows.map((z) => z.leagueAttemptShare)),
+      worth: (sum(league.map((e) => e.fgm)) / sum(league.map((e) => e.fga))) * ZONE_POINT_VALUE[zones[0]],
+    }
+  }
+  const rim = row('At the rim', ['Restricted Area'])
+  const corners = row('Corner threes', ['Left Corner 3', 'Right Corner 3'])
+  const above = row('Above the break threes', ['Above the Break 3'])
+  const rows = [
+    rim,
+    corners,
+    above,
+    row('Paint, outside the rim', ['In The Paint (Non-RA)']),
+    row('Mid-range', ['Mid-Range']),
+  ]
+  const percent = (v: number) => `${Math.round(v * 100)}%`
+  const outer = [rim, corners, above]
+  const outerShare = outer.reduce((a, r) => a + r.share, 0)
+  const outerLeague = outer.reduce((a, r) => a + r.leagueShare, 0)
+  specs.push({
+    kind: 'diet',
+    slug: `${gameSlugArg}/diet`,
+    out: `${OUT_DIR}/${gameSlugArg}.diet.feed.png`,
+    kicker: card.kicker,
+    title: `${outer.reduce((a, r) => a + r.attempts, 0)} of ${m.evalAttempts} shots`,
+    note: `at the rim or from three, ${percent(outerShare)} to the league’s ${percent(outerLeague)}`,
+    shots: shots.map((s) => ({ x: s.locX, y: s.locY, made: s.made })),
+    rows: rows.map((r) => ({
+      label: r.label,
+      zones: r.zones,
+      worth: r.worth,
+      worthText: formatPps2(r.worth),
+      share: r.share,
+      shareText: percent(r.share),
+      leagueShare: r.leagueShare,
+      leagueText: percent(r.leagueShare),
+    })),
+    heads: { worth: 'worth per shot', share: 'share of shots', team: game.sides[0].tricode, league: 'league' },
+    // The two anchors "Good shots?" subtracts (ADR-0023).
+    total: {
+      label: 'All their shots, at league rates',
+      number: formatPps2(m.selection.playerDietExpectedPps),
+      words: `points per shot, league average ${formatPps2(m.selection.leagueDietExpectedPps)}`,
+    },
+  })
+}
+
 function shotRef(s: GameShot): string {
   return `${formatPeriod(s.period)} ${formatClock(s.minutesRemaining, s.secondsRemaining)}`
 }
@@ -336,7 +409,7 @@ function highlightedShot(night: PlayersNight, ref: string): GameShot {
   )
 }
 
-if (specs.length === 0) fail(`nothing to draw for ${gameSlugArg}: no photograph, no --player, and no --quadrant`)
+if (specs.length === 0) fail(`nothing to draw for ${gameSlugArg}: no photograph, no --player, no --quadrant, and no --diet`)
 
 const result = spawnSync('python', ['scripts/generate_feed_cards.py'], {
   input: JSON.stringify(specs),
