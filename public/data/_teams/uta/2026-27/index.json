@@ -6,8 +6,8 @@
     "tricode": "UTA",
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "dataThrough": "2026-12-20",
-    "gamesIncluded": 30
+    "dataThrough": "2026-12-23",
+    "gamesIncluded": 31
   },
   "games": [
     {
@@ -7096,6 +7096,229 @@
             "band": "16-24 ft",
             "fga": 3254,
             "fgm": 1271
+          }
+        ]
+      }
+    },
+    {
+      "gameId": "0022600429",
+      "slug": "2026-12-23-nyk",
+      "gameDate": "2026-12-23",
+      "opponent": "NYK",
+      "home": false,
+      "teamScore": 127,
+      "opponentScore": 114,
+      "box": {
+        "points": 127,
+        "fgm": 41,
+        "fga": 80,
+        "tpm": 17,
+        "tpa": 46,
+        "ftm": 28,
+        "fta": 30,
+        "ast": 32
+      },
+      "players": [
+        {
+          "playerId": 203994,
+          "name": "Jusuf Nurki\u0107",
+          "minutes": "16:33",
+          "points": 6,
+          "fgm": 2,
+          "fga": 3,
+          "tpm": 0,
+          "tpa": 1,
+          "ftm": 2,
+          "fta": 2,
+          "reb": 2,
+          "ast": 6
+        },
+        {
+          "playerId": 1628374,
+          "name": "Lauri Markkanen",
+          "minutes": "39:41",
+          "points": 30,
+          "fgm": 9,
+          "fga": 15,
+          "tpm": 7,
+          "tpa": 12,
+          "ftm": 5,
+          "fta": 6,
+          "reb": 5,
+          "ast": 1
+        },
+        {
+          "playerId": 1628991,
+          "name": "Jaren Jackson Jr.",
+          "minutes": "19:17",
+          "points": 8,
+          "fgm": 2,
+          "fga": 6,
+          "tpm": 0,
+          "tpa": 2,
+          "ftm": 4,
+          "fta": 4,
+          "reb": 5,
+          "ast": 1
+        },
+        {
+          "playerId": 1629004,
+          "name": "Svi Mykhailiuk",
+          "minutes": "22:15",
+          "points": 6,
+          "fgm": 2,
+          "fga": 5,
+          "tpm": 2,
+          "tpa": 4,
+          "ftm": 0,
+          "fta": 0,
+          "reb": 1,
+          "ast": 3
+        },
+        {
+          "playerId": 1629006,
+          "name": "Josh Okogie",
+          "minutes": "16:53",
+          "points": 3,
+          "fgm": 1,
+          "fga": 2,
+          "tpm": 1,
+          "tpa": 2,
+          "ftm": 0,
+          "fta": 0,
+          "reb": 3,
+          "ast": 1
+        },
+        {
+          "playerId": 1629637,
+          "name": "Jaxson Hayes",
+          "minutes": "20:29",
+          "points": 11,
+          "fgm": 3,
+          "fga": 6,
+          "tpm": 0,
+          "tpa": 0,
+          "ftm": 5,
+          "fta": 5,
+          "reb": 6,
+          "ast": 1
+        },
+        {
+          "playerId": 1630560,
+          "name": "Cam Thomas",
+          "minutes": "12:42",
+          "points": 16,
+          "fgm": 5,
+          "fga": 9,
+          "tpm": 2,
+          "tpa": 5,
+          "ftm": 4,
+          "fta": 4,
+          "reb": 4,
+          "ast": 1
+        },
+        {
+          "playerId": 1641718,
+          "name": "Keyonte George",
+          "minutes": "36:41",
+          "points": 17,
+          "fgm": 5,
+          "fga": 16,
+          "tpm": 1,
+          "tpa": 11,
+          "ftm": 6,
+          "fta": 7,
+          "reb": 6,
+          "ast": 17
+        },
+        {
+          "playerId": 1641729,
+          "name": "Brice Sensabaugh",
+          "minutes": "24:22",
+          "points": 8,
+          "fgm": 3,
+          "fga": 5,
+          "tpm": 2,
+          "tpa": 4,
+          "ftm": 0,
+          "fta": 0,
+          "reb": 2,
+          "ast": 0
+        },
+        {
+          "playerId": 1642846,
+          "name": "Ace Bailey",
+          "minutes": "31:07",
+          "points": 22,
+          "fgm": 9,
+          "fga": 13,
+          "tpm": 2,
+          "tpa": 5,
+          "ftm": 2,
+          "fta": 2,
+          "reb": 3,
+          "ast": 1
+        }
+      ],
+      "ruler": {
+        "kind": "pre-game",
+        "season": "2026-27",
+        "through": "2026-12-22",
+        "games": 437,
+        "zoneBaseline": [
+          {
+            "grain": "basic",
+            "zone": "Restricted Area",
+            "fga": 21308,
+            "fgm": 13952
+          },
+          {
+            "grain": "basic",
+            "zone": "In The Paint (Non-RA)",
+            "fga": 14588,
+            "fgm": 6477
+          },
+          {
+            "grain": "basic",
+            "zone": "Mid-Range",
+            "fga": 7753,
+            "fgm": 3120
+          },
+          {
+            "grain": "basic",
+            "zone": "Left Corner 3",
+            "fga": 4696,
+            "fgm": 1775
+          },
+          {
+            "grain": "basic",
+            "zone": "Right Corner 3",
+            "fga": 4216,
+            "fgm": 1519
+          },
+          {
+            "grain": "basic",
+            "zone": "Above the Break 3",
+            "fga": 23883,
+            "fgm": 8374
+          },
+          {
+            "grain": "basic",
+            "zone": "Backcourt",
+            "fga": 12,
+            "fgm": 8
+          },
+          {
+            "grain": "midRangeBand",
+            "band": "8-16 ft",
+            "fga": 4328,
+            "fgm": 1788
+          },
+          {
+            "grain": "midRangeBand",
+            "band": "16-24 ft",
+            "fga": 3425,
+            "fgm": 1332
           }
         ]
       }
