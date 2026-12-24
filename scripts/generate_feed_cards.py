@@ -22,6 +22,12 @@ THE QUADRANT SLIDE ("quadrant") is the report card's lead chart
 game's in the accent and its corner lit, over the night's two answers and
 their season ranks. The prior season's faded dots stay on the page.
 
+THE SHOT DIET SLIDE ("diet") is the team's shots on a court shaded by what a
+shot from each zone is worth at league rates, the brighter the more. The rows
+beneath carry the same shades as their key: each zone's worth, and its share
+of the team's shots as a bar with the league's share ticked on it. The zone
+shapes are geometry.ts's zoneRegions, presentation only (ADR-0012).
+
 Driven by scripts/generate-feed-cards.ts, which builds every number from the
 committed payloads; specs arrive as JSON on stdin:
   [{"kind": "game", "out", "kicker", "score",
@@ -32,11 +38,17 @@ committed payloads; specs arrive as JSON on stdin:
    {"kind": "quadrant", "out", "kicker", "title", "note"?,
     "answers": [{..., "rank"?}], "dots": [{"x", "y", "tonight"}],
     "corners": {"up-up", "down-up", "up-down", "down-down"}, "corner",
-    "axes": {"x", "y"}, "legend": {"tonight", "season"}}]
+    "axes": {"x", "y"}, "legend": {"tonight", "season"}},
+   {"kind": "diet", "out", "kicker", "title", "note", "shots": [...],
+    "rows": [{"label", "zones", "worth", "worthText", "share", "shareText",
+              "leagueShare", "leagueText"}],
+    "heads": {"worth", "share", "team", "league"},
+    "total": {"label", "number", "words"}}]
 """
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -56,6 +68,7 @@ from card_common import (
 from generate_game_cards import (
     ACCENT,
     BG,
+    CORNER_ARC_JUNCTION_Y,
     COURT_MAX_X,
     COURT_MAX_Y,
     COURT_MIN_X,
@@ -350,7 +363,141 @@ def compose_quadrant(spec: dict) -> Image.Image:
     return card
 
 
-COMPOSERS = {"game": compose_game, "chart": compose_chart, "quadrant": compose_quadrant}
+def draw_zones(card: Image.Image, court: Court, shades: dict[str, int]) -> None:
+    """The six zone regions in zoneRegions' painter order, each in the accent
+    at its shade: ImageDraw overwrites on a layer, so an inner region
+    replaces the one beneath it and never adds to it."""
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+
+    def fill(zone: str):
+        return ACCENT + (shades[zone],)
+
+    draw.rectangle([*court.xy(COURT_MIN_X, COURT_MIN_Y), *court.xy(COURT_MAX_X, COURT_MAX_Y)],
+                   fill=fill("Above the Break 3"))
+    draw.rectangle([*court.xy(COURT_MIN_X, COURT_MIN_Y), *court.xy(-220, CORNER_ARC_JUNCTION_Y)],
+                   fill=fill("Left Corner 3"))
+    draw.rectangle([*court.xy(220, COURT_MIN_Y), *court.xy(COURT_MAX_X, CORNER_ARC_JUNCTION_Y)],
+                   fill=fill("Right Corner 3"))
+    start = math.atan2(CORNER_ARC_JUNCTION_Y, 220)
+    arc = [start + (math.pi - 2 * start) * i / 120 for i in range(121)]
+    draw.polygon([court.xy(-220, COURT_MIN_Y), court.xy(220, COURT_MIN_Y),
+                  *(court.xy(237.5 * math.cos(a), 237.5 * math.sin(a)) for a in arc)],
+                 fill=fill("Mid-Range"))
+    draw.rectangle([*court.xy(-80, COURT_MIN_Y), *court.xy(80, COURT_MIN_Y + 190)],
+                   fill=fill("In The Paint (Non-RA)"))
+    draw.ellipse(court.box(0, 0, 40), fill=fill("Restricted Area"))
+    card.alpha_composite(layer)
+
+
+SHADE_MIN, SHADE_MAX = 14, 170  # a zone's accent alpha, least to most valuable
+DIET_MIN_DEPTH = 300  # stats units; the arc's top is at 237.5
+
+
+def compose_diet(spec: dict) -> Image.Image:
+    card = radial_ground((W, H)).convert("RGBA")
+    draw_wordmark(card)
+    draw = ImageDraw.Draw(card)
+
+    # Top block, the chart slide's: the kicker, the title, the note.
+    y = 168
+    draw_tracked(card, draw, spec["kicker"], load_font(SANS_500, 20), MARGIN, y, 20 * 0.18, 0.85)
+    y += 26 + 26
+    title = spec["title"].upper()
+    title_font = fit(DISPLAY_900, title, 112, COLUMN, 60)
+    draw.text((MARGIN, y - round(title_font.size * 0.14)), title, font=title_font, fill=INK)
+    y += round(title_font.size * 0.92) + 22
+    note_font = fit(SANS_500, spec["note"], 26, COLUMN, 16)
+    draw.text((MARGIN, y), spec["note"], font=note_font, fill=MUTED + (255,))
+    top_end = y + note_font.size + 22
+
+    rows = spec["rows"]
+    low, high = min(r["worth"] for r in rows), max(r["worth"] for r in rows)
+
+    def shade(row: dict) -> int:
+        return round(SHADE_MIN + (SHADE_MAX - SHADE_MIN) * (row["worth"] - low) / (high - low))
+
+    # Bottom block: the rows, then what the whole diet is worth.
+    row_h, head_h, total_h = 41, 32, 62
+    table_y = H - MARGIN - total_h - row_h * len(rows)
+    head = load_font(SANS_500, 17)
+    text = load_font(SANS_500, 23)
+    worth_x, bar_x, bar_end = MARGIN + 400, MARGIN + 452, W - MARGIN - 178
+    team_x, league_x = W - MARGIN - 92, W - MARGIN
+    longest = max(max(r["share"], r["leagueShare"]) for r in rows)
+    heads_y = table_y - head_h + 4
+    draw.text((worth_x, heads_y), spec["heads"]["worth"], font=head, fill=MUTED + (255,), anchor="ra")
+    draw.text((bar_x, heads_y), spec["heads"]["share"], font=head, fill=MUTED + (255,))
+    draw.text((team_x, heads_y), spec["heads"]["team"], font=head, fill=INK + (255,), anchor="ra")
+    draw.text((league_x, heads_y), spec["heads"]["league"], font=head, fill=MUTED + (255,), anchor="ra")
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for i, row in enumerate(rows):
+        mid = table_y + row_h * i + row_h / 2
+        ld.rectangle([MARGIN, mid - 11, MARGIN + 22, mid + 11], fill=ACCENT + (shade(row),), outline=INK + (110,))
+        ld.text((MARGIN + 38, mid), row["label"], font=text, fill=INK + (255,), anchor="lm")
+        ld.text((worth_x, mid), row["worthText"], font=text, fill=MUTED + (255,), anchor="rm")
+        unit = (bar_end - bar_x) / longest
+        ld.rectangle([bar_x, mid - 9, bar_x + row["share"] * unit, mid + 9], fill=INK + (225,))
+        tick = bar_x + row["leagueShare"] * unit
+        ld.rectangle([tick - 3, mid - 16, tick + 3, mid + 16], fill=MUTED + (255,), outline=BG + (255,))
+        ld.text((team_x, mid), row["shareText"], font=text, fill=INK + (255,), anchor="rm")
+        ld.text((league_x, mid), row["leagueText"], font=text, fill=MUTED + (255,), anchor="rm")
+    card.alpha_composite(layer)
+    rule_y = table_y + row_h * len(rows) + 10
+    draw.line([(MARGIN, rule_y), (W - MARGIN, rule_y)], fill=(70, 72, 80, 255), width=1)
+    total = spec["total"]
+    base = H - MARGIN - 6
+    draw.text((MARGIN, base), total["label"], font=text, fill=INK, anchor="ls")
+    words_w = text.getlength(total["words"])
+    draw.text((W - MARGIN, base), total["words"], font=text, fill=MUTED + (255,), anchor="rs")
+    draw.text((W - MARGIN - words_w - 12, base), total["number"], font=load_font(DISPLAY_900, 40), fill=INK, anchor="rs")
+
+    # The court between them, with the made and missed key beneath. It stops
+    # past the deepest shot: the rest of the half court is shaded like any
+    # three, and drawn empty it outweighed the zones the shots came from.
+    legend_h = 38
+    room = table_y - head_h - 14 - legend_h - top_end
+    shots = [s for s in spec["shots"] if on_court(s)]
+    depth = min(COURT_MAX_Y, max(DIET_MIN_DEPTH, *(s["y"] + 25 for s in shots)))
+    per_unit_h = (depth - COURT_MIN_Y + PAD) / (COURT_MAX_X - COURT_MIN_X + 2 * PAD)
+    width = min(COLUMN, room / per_unit_h)
+    # Its top padding goes under the note, so the baseline sits at top_end.
+    scale = width / (COURT_MAX_X - COURT_MIN_X + 2 * PAD)
+    court = Court(left=(W - width) / 2, top=top_end - PAD * scale, width=width)
+    left, right = court.xy(COURT_MIN_X, 0)[0], court.xy(COURT_MAX_X, 0)[0]
+    bottom = round(court.xy(0, depth)[1])
+    floor = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    draw_zones(floor, court, {zone: shade(row) for row in rows for zone in row["zones"]})
+    draw_court(floor, court, [])
+    card.alpha_composite(floor.crop((0, 0, W, bottom)))
+    # The accent is the zones' here, so the dots are ink.
+    dots = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dots)
+    r = DOT_R * court.scale
+    for shot in sorted(shots, key=lambda s: s["made"]):  # misses first, makes on top
+        sx, sy = court.xy(shot["x"], shot["y"])
+        draw_diet_dot(dd, sx, sy, r, shot["made"])
+    key_y = bottom + 24
+    x = left + r
+    for made, word in ((True, "made"), (False, "missed")):
+        draw_diet_dot(dd, x, key_y, r, made)
+        dd.text((x + r + 10, key_y), word, font=load_font(SANS_500, 18), fill=MUTED + (255,), anchor="lm")
+        x += r + 10 + load_font(SANS_500, 18).getlength(word) + 28 + r
+    dd.text((right, key_y), "brighter zones are worth more", font=load_font(SANS_500, 18),
+            fill=MUTED + (255,), anchor="rm")
+    card.alpha_composite(dots)
+    return card
+
+
+def draw_diet_dot(draw: ImageDraw.ImageDraw, x: float, y: float, r: float, made: bool) -> None:
+    if made:
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=INK + (245,), outline=BG + (255,), width=2)
+    else:
+        draw.ellipse([x - r, y - r, x + r, y + r], outline=INK + (165,), width=2)
+
+
+COMPOSERS = {"game": compose_game, "chart": compose_chart, "quadrant": compose_quadrant, "diet": compose_diet}
 
 
 def main() -> None:
