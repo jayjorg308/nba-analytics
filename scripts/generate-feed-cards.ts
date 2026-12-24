@@ -2,9 +2,11 @@
 // game's photograph with the team's night (the share card's score and two
 // answers), slide two one player's shots on the game card's court with his
 // night's two answers (ADR-0096), optionally with one shot ringed and
-// labeled. Every number comes from the committed payloads, decided the way
-// the pages decide it: slide one from gameCardSpec (src/teams/shareCards.ts),
-// slide two from buildPlayersNight the way PlayersNightPage renders a night.
+// labeled, and an optional slide on the report card's quadrant: every game of
+// the season so far, this one lit. Every number comes from the committed
+// payloads, decided the way the pages decide it: slide one from gameCardSpec
+// (src/teams/shareCards.ts), slide two from buildPlayersNight the way
+// PlayersNightPage renders a night, the quadrant from buildReportCard.
 // scripts/generate_feed_cards.py (PIL) draws them, as JSON on stdin.
 //
 // Usage:
@@ -12,6 +14,13 @@
 //   npm run cards:feed -- <game-slug> --player <player-slug>
 //   npm run cards:feed -- <game-slug> --player <player-slug> --highlight "Q4 0:01" --label "the game-winner"
 //   npm run cards:feed -- <game-slug> --player <player-slug> --answers values
+//   npm run cards:feed -- <game-slug> --quadrant [--title <text>] [--note <text>]
+//
+// --quadrant draws the quadrant slide with the two answers beneath it and,
+// from SEASON_RANK_MIN_GAMES games, each one's season rank. --title is its
+// headline (the score by default) and --note the line under it; both are the
+// poster's own words, so nothing checks them but one case: a title that is
+// one of the quadrant's corner labels has to be the corner this game is in.
 //
 // --highlight names one of his shots as his night's receipt shows it (the
 // period and the clock, "Q4 0:01") or by its NBA event id; an unmatched
@@ -29,7 +38,8 @@
 //
 // Output: social-exports/games/<game-slug>.feed.png and, with --player,
 // <game-slug>.<family-name>-chart.feed.png (-values.feed.png or
-// -combined.feed.png with --answers) — GITIGNORED. Export artifacts a
+// -combined.feed.png with --answers), and with --quadrant,
+// <game-slug>.quadrant.feed.png — GITIGNORED. Export artifacts a
 // person posts by hand, like cards:vertical and cards:panels: nothing on the
 // site references them and no build step requires them.
 
@@ -41,11 +51,14 @@ import type { GamePayload, GameShot } from '../src/domain/gamePayload'
 import { playerSlug } from '../src/domain/playerSeason'
 import { buildPlayersNight } from '../src/domain/playersNight'
 import type { PlayersNight } from '../src/domain/playersNight'
+import { buildReportCard } from '../src/domain/reportCard'
+import type { GameDot } from '../src/domain/reportCard'
 import { parseTeamSeasonIndex } from '../src/domain/teamSeasonIndex'
 import { parseTeamShotPayload } from '../src/domain/teamShotPayload'
 import { displayGapUnits, formatClock, formatPeriod, formatPps2, formatSignedGap } from '../src/format'
 import { SCAFFOLD_SENTINEL } from '../src/heroes/authoring'
-import { makingAnswer, QUESTIONS, selectionAnswer } from '../src/teams/computedCopy'
+import { CORNER_LABELS, makingAnswer, QUESTIONS, rankLine, selectionAnswer } from '../src/teams/computedCopy'
+import { REPORT_COPY } from '../src/teams/copy'
 import { gamePhotoOf } from '../src/teams/gamePhotos'
 import { publishedSeasons, TEAMS_ROOT } from '../src/teams/published'
 import { TEAMS } from '../src/teams/registry'
@@ -67,7 +80,7 @@ const FEED_QUESTIONS = {
 }
 
 const usage =
-  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]]'
+  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]] [--quadrant [--title <text>] [--note <text>]]'
 
 function fail(message: string): never {
   console.error(message)
@@ -81,7 +94,11 @@ for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (a.startsWith('--')) {
     const name = a.slice(2)
-    if (!['player', 'highlight', 'label', 'answers'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
+    if (name === 'quadrant') {
+      flags.set(name, '')
+      continue
+    }
+    if (!['player', 'highlight', 'label', 'answers', 'title', 'note'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
     const value = argv[++i]
     if (value === undefined || value.startsWith('--')) fail(`${a} needs a value\n${usage}`)
     flags.set(name, value)
@@ -102,6 +119,8 @@ const answersArg = flags.get('answers') ?? 'verdict'
 if (!(ANSWER_STYLES as readonly string[]).includes(answersArg)) fail(`unknown --answers ${answersArg}\n${usage}`)
 const answerStyle = answersArg as AnswerStyle
 if (flags.has('answers') && playerArg === undefined) fail(`--answers needs --player\n${usage}`)
+const quadrantArg = flags.has('quadrant')
+if ((flags.has('title') || flags.has('note')) && !quadrantArg) fail(`--title and --note need --quadrant\n${usage}`)
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf-8')) as unknown
 
@@ -248,6 +267,52 @@ if (playerArg !== undefined) {
   })
 }
 
+if (quadrantArg) {
+  const report = buildReportCard(
+    game,
+    parseTeamSeasonIndex(readJson(path.join(root, season, 'index.json'))),
+    parseTeamShotPayload(readJson(path.join(root, `${season}.json`))),
+  )
+  // The dots plot the raw deltas, as GameQuadrant does, and the corner is
+  // the one the dot is drawn in.
+  const point = (d: GameDot) => ({
+    x: d.metrics.selection.selectionDelta!,
+    y: d.metrics.making.makingPpsDelta!,
+    tonight: d.gameId === report.tonight.gameId,
+  })
+  const at = point(report.tonight)
+  const corner = `${at.x >= 0 ? 'up' : 'down'}-${at.y >= 0 ? 'up' : 'down'}` as const
+  const title = flags.get('title') ?? card.score
+  const named = Object.values(CORNER_LABELS).find((l) => l.toLowerCase() === title.trim().toLowerCase().replace(/'/g, '’'))
+  if (named !== undefined && named !== CORNER_LABELS[corner]) {
+    fail(`${gameSlugArg} is in the corner "${CORNER_LABELS[corner]}", not "${named}"`)
+  }
+  const { ranks } = report
+  // The slide has no glossary beside it and the font has no arrows: the
+  // axis words are the page's, less the unit and the arrow, which the
+  // composer draws.
+  const axis = (label: string) => label.replace(/[↑→]|\(PPS\)/g, '').trim()
+  specs.push({
+    kind: 'quadrant',
+    slug: `${gameSlugArg}/quadrant`,
+    out: `${OUT_DIR}/${gameSlugArg}.quadrant.feed.png`,
+    kicker: card.kicker,
+    title,
+    note: flags.get('note'),
+    answers: answersOf(card.answers).map((a, i) => ({
+      ...a,
+      ...(ranks !== null && {
+        rank: i === 0 ? rankLine('selection', ranks.selection, ranks.games) : rankLine('making', ranks.making, ranks.games),
+      }),
+    })),
+    dots: report.dots.map(point),
+    corners: CORNER_LABELS,
+    corner,
+    axes: { x: axis(REPORT_COPY.xAxis), y: axis(REPORT_COPY.yAxis) },
+    legend: { tonight: REPORT_COPY.legendTonight, season: REPORT_COPY.legendSeason(season) },
+  })
+}
+
 function shotRef(s: GameShot): string {
   return `${formatPeriod(s.period)} ${formatClock(s.minutesRemaining, s.secondsRemaining)}`
 }
@@ -271,7 +336,7 @@ function highlightedShot(night: PlayersNight, ref: string): GameShot {
   )
 }
 
-if (specs.length === 0) fail(`nothing to draw for ${gameSlugArg}: no photograph and no --player`)
+if (specs.length === 0) fail(`nothing to draw for ${gameSlugArg}: no photograph, no --player, and no --quadrant`)
 
 const result = spawnSync('python', ['scripts/generate_feed_cards.py'], {
   input: JSON.stringify(specs),

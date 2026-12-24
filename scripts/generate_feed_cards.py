@@ -17,13 +17,22 @@ filled in the accent, misses ringed), and his night's two answers. One shot
 may be ringed in ink and labeled (a game-winner). Off-court shots (heaves
 past half court) are skipped, never clamped, as on the page.
 
+THE QUADRANT SLIDE ("quadrant") is the report card's lead chart
+(src/chart/GameQuadrant.tsx): one dot per game of the season so far, this
+game's in the accent and its corner lit, over the night's two answers and
+their season ranks. The prior season's faded dots stay on the page.
+
 Driven by scripts/generate-feed-cards.ts, which builds every number from the
 committed payloads; specs arrive as JSON on stdin:
   [{"kind": "game", "out", "kicker", "score",
     "answers": [{"question", "number", "gap"?, "words"}],
     "photo": {"path", "position", "credit"}},
    {"kind": "chart", "out", "kicker", "name", "line", "answers": [...],
-    "shots": [{"x", "y", "made"}], "highlight"?: {"x", "y", "label"}}]
+    "shots": [{"x", "y", "made"}], "highlight"?: {"x", "y", "label"}},
+   {"kind": "quadrant", "out", "kicker", "title", "note"?,
+    "answers": [{..., "rank"?}], "dots": [{"x", "y", "tonight"}],
+    "corners": {"up-up", "down-up", "up-down", "down-down"}, "corner",
+    "axes": {"x", "y"}, "legend": {"tonight", "season"}}]
 """
 
 from __future__ import annotations
@@ -251,7 +260,97 @@ def draw_legend(card: Image.Image, court: Court) -> None:
     draw.text((x + 2 * r + 10, y), "missed", font=font, fill=MUTED + (255,))
 
 
-COMPOSERS = {"game": compose_game, "chart": compose_chart}
+def draw_arrow(draw: ImageDraw.ImageDraw, x: float, y: float, up: bool) -> None:
+    """An axis arrow centered on (x, y); the webfont subset has none."""
+    n, h = 9, 6
+    lines = ([(x, y + n), (x, y - n)], [(x - h, y - n + h), (x, y - n), (x + h, y - n + h)]) if up else (
+        [(x - n, y), (x + n, y)], [(x + n - h, y - h), (x + n, y), (x + n - h, y + h)])
+    for line in lines:
+        draw.line(line, fill=MUTED + (255,), width=2, joint="curve")
+
+
+def compose_quadrant(spec: dict) -> Image.Image:
+    card = radial_ground((W, H)).convert("RGBA")
+    draw_wordmark(card)
+    draw = ImageDraw.Draw(card)
+
+    # Top block, the chart slide's: the kicker, the title, the note.
+    y = 168
+    draw_tracked(card, draw, spec["kicker"], load_font(SANS_500, 20), MARGIN, y, 20 * 0.18, 0.85)
+    y += 26 + 26
+    title = spec["title"].upper()
+    title_font = fit(DISPLAY_900, title, 112, COLUMN, 60)
+    draw.text((MARGIN, y - round(title_font.size * 0.14)), title, font=title_font, fill=INK)
+    y += round(title_font.size * 0.92) + 22
+    if "note" in spec:
+        note_font = fit(SANS_500, spec["note"], 26, COLUMN, 16)
+        draw.text((MARGIN, y), spec["note"], font=note_font, fill=MUTED + (255,))
+        y += note_font.size + 30
+
+    # Bottom block: the two answers, each over its season rank.
+    answers = spec["answers"]
+    _, _, answers_h = answer_sizes(answers)
+    half = (COLUMN - 40) / 2
+    ranks = [a["rank"] for a in answers if "rank" in a]
+    rank_font = load_font(SANS_500, min((fit(SANS_500, r, 20, half, 14).size for r in ranks), default=20))
+    rank_h = 10 + rank_font.size if ranks else 0
+    answers_y = H - MARGIN - answers_h - rank_h
+    draw_answers(card, answers, answers_y)
+    for i, answer in enumerate(answers):
+        if "rank" in answer:
+            draw.text((MARGIN + i * (half + 40), answers_y + answers_h + 10), answer["rank"],
+                      font=rank_font, fill=INK + (255,))
+
+    # The plot between them: the vertical axis's words above, the
+    # horizontal's and the legend beneath.
+    small = load_font(SANS_500, 18)
+    draw_arrow(draw, MARGIN + 7, y + 12, up=True)
+    draw.text((MARGIN + 24, y), spec["axes"]["y"], font=small, fill=MUTED + (255,))
+    left, top, right, bottom = MARGIN, y + 34, W - MARGIN, answers_y - 78
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    mid_x, mid_y = (left + right) / 2, (top + bottom) / 2
+    east, north = (side == "up" for side in spec["corner"].split("-"))
+    lit = [mid_x if east else left, top if north else mid_y, right if east else mid_x, mid_y if north else bottom]
+    ld.rectangle(lit, fill=ACCENT + (26,))
+    ld.rectangle([left, top, right, bottom], outline=INK + (50,), width=2)
+    ld.line([(mid_x, top), (mid_x, bottom)], fill=INK + (90,), width=2)
+    ld.line([(left, mid_y), (right, mid_y)], fill=INK + (90,), width=2)
+
+    # Symmetric about zero, with GameQuadrant's floors and headroom.
+    x_max = max(0.1, *(abs(d["x"]) for d in spec["dots"])) * 1.15
+    y_max = max(0.3, *(abs(d["y"]) for d in spec["dots"])) * 1.1
+    for dot in sorted(spec["dots"], key=lambda d: d["tonight"]):  # this game on top
+        px = mid_x + dot["x"] / x_max * (right - left) / 2
+        py = mid_y - dot["y"] / y_max * (bottom - top) / 2
+        r = 17 if dot["tonight"] else 9
+        fill = ACCENT + (255,) if dot["tonight"] else MUTED + (190,)
+        ld.ellipse([px - r, py - r, px + r, py + r], fill=fill, outline=BG + (255,), width=2)
+        if dot["tonight"]:
+            ld.ellipse([px - r - 7, py - r - 7, px + r + 7, py + r + 7], outline=INK + (255,), width=3)
+    card.alpha_composite(layer)
+
+    corner_font = load_font(SANS_500, 21)
+    for key, label in spec["corners"].items():
+        is_east, is_north = (side == "up" for side in key.split("-"))
+        draw.text((right - 16 if is_east else left + 16, top + 12 if is_north else bottom - 12), label,
+                  font=corner_font, fill=(INK if key == spec["corner"] else MUTED) + (255,),
+                  anchor=("r" if is_east else "l") + ("a" if is_north else "d"))
+
+    # Beneath: the legend at the left, the horizontal axis's words at the right.
+    row = bottom + 14
+    x = left + 9
+    draw.ellipse([x - 9, row + 3, x + 9, row + 21], fill=ACCENT + (255,))
+    draw.text((x + 18, row), spec["legend"]["tonight"], font=small, fill=MUTED + (255,))
+    x += 18 + small.getlength(spec["legend"]["tonight"]) + 34
+    draw.ellipse([x - 7, row + 5, x + 7, row + 19], fill=MUTED + (190,))
+    draw.text((x + 16, row), spec["legend"]["season"], font=small, fill=MUTED + (255,))
+    draw_arrow(draw, right - 9, row + 12, up=False)
+    draw.text((right - 28, row), spec["axes"]["x"], font=small, fill=MUTED + (255,), anchor="ra")
+    return card
+
+
+COMPOSERS = {"game": compose_game, "chart": compose_chart, "quadrant": compose_quadrant}
 
 
 def main() -> None:
