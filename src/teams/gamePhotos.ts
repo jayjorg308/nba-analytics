@@ -242,6 +242,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '34% 40%',
     imagePositionWide: '40% 10%',
   },
+  '2026-12-23-nyk': {
+    imagePath: 'img/games/2026-12-23-nyk.jpg',
+    imageAlt: 'Lauri Markkanen slaps hands with Keyonte George in the white Jazz number 23 and number 3 jerseys, both seen from behind, a New York player holding the ball beyond them',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '27% 40%',
+    imagePositionWide: '50% 25%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {

@@ -989,3 +989,34 @@ credited "photograph via the Utah Jazz".
   leaves him "a Cleveland defender", the house form. The counter agrees,
   following the 12-18 photograph's `DSC03869`. No game clock is in frame,
   so no shot is matched.
+
+The photo finder listed one team frame for 12-23 at the 06:30 session of
+2026-12-24, and a rerun by hand that day listed the same one. Pulled
+2026-12-24 by `game:photo` and retained in
+`data/game-sources/2026-12-23-nyk.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-23-nyk.jpg`, Lauri Markkanen (23, white, a
+  white sleeve on one arm) slapping hands with Keyonte George (3, white, a
+  white T-shirt under his jersey), both from behind with their nameplates
+  in view, a New York player in a dark uniform holding the ball beyond
+  them, two more Jazz players in white behind George, and the crowd
+  beyond: the header of the Jazz's 12-23 recap, posted 12-24 03:28 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/DSC05486.jpg`
+  (5000x3400 as served; the record says 6158x4187). **The game is verified
+  by New York's uniform**, since the backs of the jerseys hide the patch
+  that dates the other frames. The one look-alike is 2025-12-05 at New
+  York (0022500343), where Markkanen and George both played and the Jazz
+  also wore white. Dated Imagn wire photographs on SI's Jazz pages settle
+  it (evidence only, never candidates): on 2025-12-05 New York wore plain
+  black, the shorts black but for a fading side panel, and on 2026-12-23
+  navy and black vertical stripes with orange trim, shorts included. The
+  New York player here is out of focus, but the blue vertical bands down
+  the front of his shorts and the orange line at the hem are plain. The
+  12-23 wire photographs also show George in the white T-shirt and
+  Markkanen in the sleeve. Both are named by their nameplates and the
+  roster's 23 and 3, and the box score has them on the floor for 39:41 and
+  36:41. The New York player is unnamed: his number is not legible. The
+  counter agrees, following the 12-20 photograph's `DSC04272`. No game
+  clock is in frame, so no shot is matched.
