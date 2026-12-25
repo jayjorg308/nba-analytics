@@ -5,45 +5,45 @@
     "playerId": 1642846,
     "season": "2026-27",
     "seasonType": "Regular Season",
-    "pullDate": "2026-12-22",
-    "dataThrough": "2026-12-20",
-    "gamesIncluded": 30,
-    "sourceSnapshot": "data/raw/ace-bailey/2026-27/tracking/2026-12-22T063008-c0.json",
-    "leagueSourceSnapshot": "data/raw/_league/2026-27/tracking/2026-12-22T063008.json",
-    "seasonFga": 360,
+    "pullDate": "2026-12-25",
+    "dataThrough": "2026-12-23",
+    "gamesIncluded": 31,
+    "sourceSnapshot": "data/raw/ace-bailey/2026-27/tracking/2026-12-25T063008-c0.json",
+    "leagueSourceSnapshot": "data/raw/_league/2026-27/tracking/2026-12-25T063008.json",
+    "seasonFga": 373,
     "trackingShortfall": 0,
     "shotClockUnattributed": 0,
     "defenderUnattributed": 12,
-    "leagueFga": 74164,
-    "leagueShotClockUnattributed": 170,
-    "leagueDefenderUnattributed": 2000
+    "leagueFga": 78785,
+    "leagueShotClockUnattributed": 173,
+    "leagueDefenderUnattributed": 2041
   },
   "general": {
     "player": [
       {
         "context": "Catch and Shoot",
-        "fga": 143,
-        "fgm": 44,
+        "fga": 145,
+        "fgm": 45,
         "fg2a": 16,
         "fg2m": 8,
-        "fg3a": 127,
-        "fg3m": 36
+        "fg3a": 129,
+        "fg3m": 37
       },
       {
         "context": "Pull Ups",
-        "fga": 102,
-        "fgm": 52,
-        "fg2a": 65,
-        "fg2m": 35,
-        "fg3a": 37,
-        "fg3m": 17
+        "fga": 108,
+        "fgm": 55,
+        "fg2a": 68,
+        "fg2m": 37,
+        "fg3a": 40,
+        "fg3m": 18
       },
       {
         "context": "Less than 10 ft",
-        "fga": 111,
-        "fgm": 76,
-        "fg2a": 111,
-        "fg2m": 76,
+        "fga": 116,
+        "fgm": 81,
+        "fg2a": 116,
+        "fg2m": 81,
         "fg3a": 0,
         "fg3m": 0
       },
@@ -60,39 +60,39 @@
     "league": [
       {
         "context": "Catch and Shoot",
-        "fga": 23935,
-        "fgm": 8815,
-        "fg2a": 1542,
-        "fg2m": 680,
-        "fg3a": 22393,
-        "fg3m": 8135
+        "fga": 25487,
+        "fgm": 9418,
+        "fg2a": 1630,
+        "fg2m": 725,
+        "fg3a": 23857,
+        "fg3m": 8693
       },
       {
         "context": "Pull Ups",
-        "fga": 18321,
-        "fgm": 6946,
-        "fg2a": 9445,
-        "fg2m": 3960,
-        "fg3a": 8876,
-        "fg3m": 2986
+        "fga": 19438,
+        "fgm": 7334,
+        "fg2a": 10029,
+        "fg2m": 4185,
+        "fg3a": 9409,
+        "fg3m": 3149
       },
       {
         "context": "Less than 10 ft",
-        "fga": 31008,
-        "fgm": 18097,
-        "fg2a": 30993,
-        "fg2m": 18095,
+        "fga": 32897,
+        "fgm": 19216,
+        "fg2a": 32882,
+        "fg2m": 19214,
         "fg3a": 15,
         "fg3m": 2
       },
       {
         "context": "Other",
-        "fga": 900,
-        "fgm": 333,
-        "fg2a": 357,
-        "fg2m": 137,
-        "fg3a": 543,
-        "fg3m": 196
+        "fga": 963,
+        "fgm": 357,
+        "fg2a": 380,
+        "fg2m": 145,
+        "fg3a": 583,
+        "fg3m": 212
       }
     ]
   },
@@ -109,30 +109,30 @@
       },
       {
         "context": "22-18 Very Early",
-        "fga": 47,
-        "fgm": 30,
-        "fg2a": 32,
-        "fg2m": 24,
-        "fg3a": 15,
-        "fg3m": 6
+        "fga": 50,
+        "fgm": 32,
+        "fg2a": 33,
+        "fg2m": 25,
+        "fg3a": 17,
+        "fg3m": 7
       },
       {
         "context": "18-15 Early",
-        "fga": 56,
-        "fgm": 29,
-        "fg2a": 18,
-        "fg2m": 11,
+        "fga": 57,
+        "fgm": 30,
+        "fg2a": 19,
+        "fg2m": 12,
         "fg3a": 38,
         "fg3m": 18
       },
       {
         "context": "15-7 Average",
-        "fga": 190,
-        "fgm": 85,
-        "fg2a": 99,
-        "fg2m": 63,
-        "fg3a": 91,
-        "fg3m": 22
+        "fga": 195,
+        "fgm": 89,
+        "fg2a": 103,
+        "fg2m": 66,
+        "fg3a": 92,
+        "fg3m": 23
       },
       {
         "context": "7-4 Late",
@@ -145,68 +145,68 @@
       },
       {
         "context": "4-0 Very Late",
-        "fga": 29,
-        "fgm": 10,
-        "fg2a": 17,
-        "fg2m": 8,
-        "fg3a": 12,
+        "fga": 33,
+        "fgm": 12,
+        "fg2a": 19,
+        "fg2m": 10,
+        "fg3a": 14,
         "fg3m": 2
       }
     ],
     "league": [
       {
         "context": "24-22",
-        "fga": 2456,
-        "fgm": 1376,
-        "fg2a": 2304,
-        "fg2m": 1334,
-        "fg3a": 152,
-        "fg3m": 42
+        "fga": 2595,
+        "fgm": 1453,
+        "fg2a": 2435,
+        "fg2m": 1409,
+        "fg3a": 160,
+        "fg3m": 44
       },
       {
         "context": "22-18 Very Early",
-        "fga": 9807,
-        "fgm": 5200,
-        "fg2a": 5897,
-        "fg2m": 3803,
-        "fg3a": 3910,
-        "fg3m": 1397
+        "fga": 10437,
+        "fgm": 5509,
+        "fg2a": 6281,
+        "fg2m": 4041,
+        "fg3a": 4156,
+        "fg3m": 1468
       },
       {
         "context": "18-15 Early",
-        "fga": 11948,
-        "fgm": 5508,
-        "fg2a": 6150,
-        "fg2m": 3408,
-        "fg3a": 5798,
-        "fg3m": 2100
+        "fga": 12658,
+        "fgm": 5853,
+        "fg2a": 6514,
+        "fg2m": 3612,
+        "fg3a": 6144,
+        "fg3m": 2241
       },
       {
         "context": "15-7 Average",
-        "fga": 35912,
-        "fgm": 16570,
-        "fg2a": 20076,
-        "fg2m": 10697,
-        "fg3a": 15836,
-        "fg3m": 5873
+        "fga": 38140,
+        "fgm": 17615,
+        "fg2a": 21283,
+        "fg2m": 11350,
+        "fg3a": 16857,
+        "fg3m": 6265
       },
       {
         "context": "7-4 Late",
-        "fga": 7049,
-        "fgm": 2952,
-        "fg2a": 4081,
-        "fg2m": 1933,
-        "fg3a": 2968,
-        "fg3m": 1019
+        "fga": 7510,
+        "fgm": 3155,
+        "fg2a": 4332,
+        "fg2m": 2059,
+        "fg3a": 3178,
+        "fg3m": 1096
       },
       {
         "context": "4-0 Very Late",
-        "fga": 6822,
-        "fgm": 2521,
-        "fg2a": 3736,
-        "fg2m": 1651,
-        "fg3a": 3086,
-        "fg3m": 870
+        "fga": 7272,
+        "fgm": 2676,
+        "fg2a": 3981,
+        "fg2m": 1752,
+        "fg3a": 3291,
+        "fg3m": 924
       }
     ]
   },
@@ -214,77 +214,77 @@
     "player": [
       {
         "context": "0-2 Feet - Very Tight",
-        "fga": 32,
-        "fgm": 18,
-        "fg2a": 30,
-        "fg2m": 17,
+        "fga": 33,
+        "fgm": 19,
+        "fg2a": 31,
+        "fg2m": 18,
         "fg3a": 2,
         "fg3m": 1
       },
       {
         "context": "2-4 Feet - Tight",
-        "fga": 116,
-        "fgm": 67,
-        "fg2a": 102,
-        "fg2m": 63,
-        "fg3a": 14,
+        "fga": 122,
+        "fgm": 71,
+        "fg2a": 107,
+        "fg2m": 67,
+        "fg3a": 15,
         "fg3m": 4
       },
       {
         "context": "4-6 Feet - Open",
-        "fga": 102,
-        "fgm": 48,
-        "fg2a": 36,
-        "fg2m": 24,
-        "fg3a": 66,
-        "fg3m": 24
+        "fga": 106,
+        "fgm": 50,
+        "fg2a": 37,
+        "fg2m": 25,
+        "fg3a": 69,
+        "fg3m": 25
       },
       {
         "context": "6+ Feet - Wide Open",
-        "fga": 98,
-        "fgm": 33,
-        "fg2a": 15,
-        "fg2m": 9,
-        "fg3a": 83,
-        "fg3m": 24
+        "fga": 100,
+        "fgm": 35,
+        "fg2a": 16,
+        "fg2m": 10,
+        "fg3a": 84,
+        "fg3m": 25
       }
     ],
     "league": [
       {
         "context": "0-2 Feet - Very Tight",
-        "fga": 8902,
-        "fgm": 4292,
-        "fg2a": 8489,
-        "fg2m": 4151,
-        "fg3a": 413,
-        "fg3m": 141
+        "fga": 9440,
+        "fgm": 4566,
+        "fg2a": 9001,
+        "fg2m": 4418,
+        "fg3a": 439,
+        "fg3m": 148
       },
       {
         "context": "2-4 Feet - Tight",
-        "fga": 24829,
-        "fgm": 12510,
-        "fg2a": 20732,
-        "fg2m": 11252,
-        "fg3a": 4097,
-        "fg3m": 1258
+        "fga": 26440,
+        "fgm": 13313,
+        "fg2a": 22044,
+        "fg2m": 11970,
+        "fg3a": 4396,
+        "fg3m": 1343
       },
       {
         "context": "4-6 Feet - Open",
-        "fga": 20301,
-        "fgm": 8860,
-        "fg2a": 8478,
-        "fg2m": 4806,
-        "fg3a": 11823,
-        "fg3m": 4054
+        "fga": 21610,
+        "fgm": 9433,
+        "fg2a": 9009,
+        "fg2m": 5106,
+        "fg3a": 12601,
+        "fg3m": 4327
       },
       {
         "context": "6+ Feet - Wide Open",
-        "fga": 18132,
-        "fgm": 7704,
-        "fg2a": 3326,
-        "fg2m": 2070,
-        "fg3a": 14806,
-        "fg3m": 5634
+        "fga": 19254,
+        "fgm": 8180,
+        "fg2a": 3525,
+        "fg2m": 2179,
+        "fg3a": 15729,
+        "fg3m": 6001
       }
     ]
   }
