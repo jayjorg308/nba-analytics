@@ -249,6 +249,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '27% 40%',
     imagePositionWide: '50% 25%',
   },
+  '2026-12-26-ind': {
+    imagePath: 'img/games/2026-12-26-ind.jpg',
+    imageAlt: 'Cam Thomas lifts the ball overhead for a jumper as an Indiana defender reaches toward him, in the purple Jazz number 24 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '79% 40%',
+    imagePositionWide: '60% 15%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {

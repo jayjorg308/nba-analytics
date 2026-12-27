@@ -1020,3 +1020,32 @@ Utah Jazz".
   36:41. The New York player is unnamed: his number is not legible. The
   counter agrees, following the 12-20 photograph's `DSC04272`. No game
   clock is in frame, so no shot is matched.
+
+The photo finder listed three team frames for 12-26 at the 06:30 session of
+2026-12-27, and a rerun by hand that day listed the same three. Pulled
+2026-12-27 by `game:photo` and retained in
+`data/game-sources/2026-12-26-ind.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz". Of the other two, `ZMR06008.jpg` (the header of the Sacramento
+preview, posted 12-27 01:52 UTC: Ace Bailey and Cam Thomas in purple,
+reaching to slap hands) shows no opponent to settle its game, and
+`2526-Roster-Update-2.png` heads a roster notice and was uploaded in
+2026-02.
+
+- `public/img/games/2026-12-26-ind.jpg`, Cam Thomas (24, purple, a white
+  T-shirt under his jersey) with the ball raised over his head on a jumper
+  as an Indiana defender in yellow pinstripes (2, the NEMBHARD nameplate in
+  view, a white headband) reaches toward him with both hands, a referee
+  with a whistle in his mouth behind the defender, and the crowd beyond:
+  the header of the Jazz's 12-26 recap, posted 12-27 01:05 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/ZMR06633.jpg`
+  (4566x3239). **The game is verified by the opponent and the player**: the
+  nameplate and the uniform are Indiana's, and the Jazz have played Indiana
+  once in 2026-27, on 12-26. Thomas joined the Jazz on the roster snapshots
+  of 2026-11-30, after the preseason, and has no row in any of the Jazz's
+  82 games of 2025-26 (the 12-18 photograph, above), so no earlier meeting
+  can be the frame. He is named by the roster's 24, and the box score has
+  him on the floor for 24:03. The defender's nameplate fits Andrew
+  Nembhard, the only Nembhard in the box score (31:12); the alt text leaves
+  him "an Indiana defender", the house form. No game clock is in frame, so
+  no shot is matched.
