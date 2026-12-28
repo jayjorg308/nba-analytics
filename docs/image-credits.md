@@ -1049,3 +1049,29 @@ reaching to slap hands) shows no opponent to settle its game, and
   Nembhard, the only Nembhard in the box score (31:12); the alt text leaves
   him "an Indiana defender", the house form. No game clock is in frame, so
   no shot is matched.
+
+The photo finder listed one team frame for 12-27 at the 06:30 session of
+2026-12-28, and a rerun by hand that morning listed two. Pulled 2026-12-28
+by `game:photo` and retained in `data/game-sources/2026-12-27-sac.jpeg`; the
+record carries an empty credit and the file no embedded metadata, so it is
+credited "photograph via the Utah Jazz". The other, `DSC05610.jpg` (the
+header of a feature on Cam Thomas, posted 12-28 16:00 UTC: Thomas in white
+holding the ball at his waist), shows no opponent to settle its game.
+
+- `public/img/games/2026-12-27-sac.jpg`, Ace Bailey (19, white, a white
+  headband and wristband) with the ball raised over his head on a jumper, a
+  Sacramento defender (5, purple and black) below him with one hand up and
+  his eyes on the ball, a second Sacramento player from behind at the right
+  edge, and the crowd beyond: the header of the Jazz's 12-27 recap, posted
+  12-28 01:57 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/ZMR07176.jpeg`
+  (4820x3349). **The game is verified by the opponent and the band on his
+  jersey**: the defender's uniform is Sacramento's, and the band at his
+  shoulder reads ADELMAN, the tribute to Rick Adelman (died 2026-06-01) the
+  Kings wear in 2026-27. The Jazz have played Sacramento once in 2026-27, on
+  12-27, and not in the preseason, so the look-alike, 2025-10-24 at
+  Sacramento (0022500098), where Bailey also played, cannot be the frame.
+  He is named by the roster's 19, and the box score has him on the floor
+  for 31:40. The defender is unnamed. The counter agrees, following the
+  12-26 photograph's `ZMR06633`. No game clock is in frame, so no shot is
+  matched.
