@@ -89,9 +89,9 @@ class Court:
         return [x - r, y - r, x + r, y + r]
 
 
-def draw_court(card: Image.Image, court: Court, shots: list[dict]) -> None:
+def draw_court(card: Image.Image, court: Court, shots: list[dict], pen=ImageDraw.Draw) -> None:
     layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(layer)
+    draw = pen(layer)
     line = INK + (90,)  # --text-h at ~0.35, the court-lines stroke
     w = 2
     draw.rectangle([*court.xy(COURT_MIN_X, COURT_MIN_Y), *court.xy(COURT_MAX_X, COURT_MAX_Y)],
@@ -157,11 +157,11 @@ def draw_credit(card: Image.Image, credit: str) -> None:
               stroke_width=2, stroke_fill=(0, 0, 0, 200))
 
 
-def fit(font_path: Path, text: str, size: int, max_width: float, floor: int):
-    font = load_font(font_path, size)
+def fit(font_path: Path, text: str, size: int, max_width: float, floor: int, load=load_font):
+    font = load(font_path, size)
     while font.getlength(text) > max_width and size > floor:
         size -= 2
-        font = load_font(font_path, size)
+        font = load(font_path, size)
     return font
 
 

@@ -111,10 +111,11 @@ def monochrome(cutout: Image.Image) -> Image.Image:
     return Image.merge("RGBA", (gray, gray, gray, cutout.getchannel("A")))
 
 
-def draw_tracked(card, draw, text, font, x, y, tracking, opacity):
-    """Uppercase tracked smallcaps line (letter-spacing has no PIL native)."""
+def draw_tracked(card, draw, text, font, x, y, tracking, opacity, pen=ImageDraw.Draw):
+    """Uppercase tracked smallcaps line (letter-spacing has no PIL native).
+    `pen` makes the layer's drawing object (supersample.Draw on the slides)."""
     layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
-    layer_draw = ImageDraw.Draw(layer)
+    layer_draw = pen(layer)
     fill = INK + (round(255 * opacity),)
     cursor = x
     for ch in text.upper():
