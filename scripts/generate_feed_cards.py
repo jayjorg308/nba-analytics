@@ -15,12 +15,16 @@ SLIDE TWO ("chart") is one player's night (ADR-0096): the kicker, his name
 and box line, his shots on the game card's court (draw_court's lines, makes
 filled in the accent, misses ringed), and his night's two answers. One shot
 may be ringed in ink and labeled (a game-winner). Off-court shots (heaves
-past half court) are skipped, never clamped, as on the page.
+past half court) are skipped, never clamped, as on the page. A pair (--with)
+puts two games' shots on the one court, the earlier game's in ink and the
+later's in the accent, makes filled and misses ringed in their game's color.
 
 THE QUADRANT SLIDE ("quadrant") is the report card's lead chart
 (src/chart/GameQuadrant.tsx): one dot per game of the season so far, this
 game's in the accent and its corner lit, over the night's two answers and
-their season ranks. The prior season's faded dots stay on the page.
+their season ranks. The prior season's faded dots stay on the page. A pair
+(--with) lights two games' dots, each labeled with its matchup, and swaps the
+answers and ranks for a row per game under each question.
 
 THE SHOT DIET SLIDE ("diet") is the team's shots on a court shaded by what a
 shot from each zone is worth at league rates, the brighter the more. The rows
@@ -34,10 +38,12 @@ committed payloads; specs arrive as JSON on stdin:
     "answers": [{"question", "number", "gap"?, "words"}],
     "photo": {"path", "position", "credit"}},
    {"kind": "chart", "out", "kicker", "name", "line", "answers": [...],
-    "shots": [{"x", "y", "made"}], "highlight"?: {"x", "y", "label"}},
+    "shots": [{"x", "y", "made", "game"?}], "games"?: [matchup, matchup],
+    "highlight"?: {"x", "y", "label"}},
    {"kind": "quadrant", "out", "kicker", "title", "note"?,
-    "answers": [{..., "rank"?}], "dots": [{"x", "y", "tonight"}],
-    "corners": {"up-up", "down-up", "up-down", "down-down"}, "corner",
+    "answers": [{..., "rank"?}], "dots": [{"x", "y", "tonight", "label"?}],
+    "pair"?: [{"question", "rows": [{"game", "number", "words"}]}],
+    "corners": {"up-up", "down-up", "up-down", "down-down"}, "lit": [corner],
     "axes": {"x", "y"}, "legend": {"tonight", "season"}},
    {"kind": "diet", "out", "kicker", "title", "note", "shots": [...],
     "rows": [{"label", "zones", "worth", "worthText", "share", "shareText",
@@ -233,7 +239,9 @@ def compose_chart(spec: dict) -> Image.Image:
     shots = [s for s in spec["shots"] if on_court(s)]
     for shot in sorted(shots, key=lambda s: s["made"]):  # misses first, makes on top
         sx, sy = court.xy(shot["x"], shot["y"])
-        if shot["made"]:
+        if "game" in shot:
+            draw_pair_dot(dd, sx, sy, r, shot["made"], shot["game"])
+        elif shot["made"]:
             dd.ellipse([sx - r, sy - r, sx + r, sy + r], fill=ACCENT + (217,), outline=BG + (255,), width=2)
         else:
             dd.ellipse([sx - r, sy - r, sx + r, sy + r], outline=MUTED + (170,), width=3)
@@ -242,8 +250,39 @@ def compose_chart(spec: dict) -> Image.Image:
     highlight = spec.get("highlight")
     if highlight is not None:
         draw_highlight(card, court, highlight)
-    draw_legend(card, court)
+    if "games" in spec:
+        draw_pair_legend(card, court, spec["games"])
+    else:
+        draw_legend(card, court)
     return card
+
+
+PAIR_COLORS = (INK, ACCENT)  # the earlier game, the later
+
+
+def draw_pair_dot(draw: ImageDraw.ImageDraw, x: float, y: float, r: float, made: bool, game: int) -> None:
+    color = PAIR_COLORS[game]
+    if made:
+        draw.ellipse([x - r, y - r, x + r, y + r], fill=color + (230,), outline=BG + (255,), width=2)
+    else:
+        draw.ellipse([x - r, y - r, x + r, y + r], outline=color + (190,), width=3)
+
+
+def draw_pair_legend(card: Image.Image, court: Court, games: list[str]) -> None:
+    """Each game's color at the left, what filled and ringed mean at the right."""
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    font = load_font(SANS_500, 18)
+    r = DOT_R * court.scale
+    y = court.top + court.height + 25
+    x = court.left + 6 + r
+    for game, matchup in enumerate(games):
+        draw_pair_dot(draw, x, y, r, True, game)
+        draw.text((x + r + 10, y), matchup, font=font, fill=MUTED + (255,), anchor="lm")
+        x += r + 10 + font.getlength(matchup) + 28 + r
+    draw.text((court.xy(COURT_MAX_X, 0)[0], y), "filled made, ringed missed", font=font,
+              fill=MUTED + (255,), anchor="rm")
+    card.alpha_composite(layer)
 
 
 def draw_highlight(card: Image.Image, court: Court, shot: dict) -> None:
@@ -282,6 +321,56 @@ def draw_arrow(draw: ImageDraw.ImageDraw, x: float, y: float, up: bool) -> None:
         draw.line(line, fill=MUTED + (255,), width=2, joint="curve")
 
 
+PAIR_ROW_H = 78  # one game's row under a pair's question
+
+
+def draw_pair(card: Image.Image, pair: list[dict], y: float) -> None:
+    """Two games' answers: each question over a row per game, the number with
+    the matchup and the answer's words beside it."""
+    draw = ImageDraw.Draw(card)
+    half = (COLUMN - 40) / 2
+    number_font = load_font(DISPLAY_900, 64)
+    rows = [row for question in pair for row in question["rows"]]
+    text_x = max(number_font.getlength(row["number"]) for row in rows) + 20
+    words_font = load_font(SANS_500, min(fit(SANS_500, row["words"], 23, half - text_x, 14).size for row in rows))
+    for i, question in enumerate(pair):
+        x = MARGIN + i * (half + 40)
+        draw_tracked(card, draw, question["question"], load_font(SANS_500, 17), x, y, 17 * 0.22, 0.75)
+        for j, row in enumerate(question["rows"]):
+            mid = y + 34 + PAIR_ROW_H * (j + 0.5)
+            draw.text((x, mid), row["number"], font=number_font, fill=INK, anchor="lm")
+            draw.text((x + text_x, mid - 15), row["game"], font=load_font(SANS_500, 18), fill=INK + (255,), anchor="lm")
+            draw.text((x + text_x, mid + 12), row["words"], font=words_font, fill=MUTED + (255,), anchor="lm")
+
+
+def draw_dot_labels(layer: Image.Image, dots: list[tuple[float, float, dict]], plot: tuple[float, ...]) -> None:
+    """Each lit dot's matchup beside it, on the first side (right, left,
+    above, below) where it touches no dot, no other label, and no edge."""
+    draw = ImageDraw.Draw(layer)
+    font = load_font(SANS_500, 21)
+    left, top, right, bottom = plot
+    taken = []
+    for px, py, dot in dots:
+        r = 24 if dot["tonight"] else 9  # a lit dot's ring included
+        taken.append((px - r, py - r, px + r, py + r))
+    for px, py, dot in dots:
+        if "label" not in dot:
+            continue
+        w, h, off = font.getlength(dot["label"]), 22, 34
+        spots = [(px + off, py - h / 2), (px - off - w, py - h / 2),
+                 (px - w / 2, py - off - h), (px - w / 2, py + off)]
+        for lx, ly in spots:
+            box = (lx - 4, ly - 2, lx + w + 4, ly + h + 2)
+            inside = box[0] > left and box[1] > top + 44 and box[2] < right and box[3] < bottom - 44
+            if inside and not any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3] for t in taken):
+                break
+        else:
+            sys.exit(f"no clear spot beside the dot for its label: {dot['label']}")
+        taken.append(box)
+        draw.text((lx, ly + h / 2), dot["label"], font=font, fill=INK + (255,), anchor="lm",
+                  stroke_width=3, stroke_fill=BG + (255,))
+
+
 def compose_quadrant(spec: dict) -> Image.Image:
     card = radial_ground((W, H)).convert("RGBA")
     draw_wordmark(card)
@@ -300,19 +389,24 @@ def compose_quadrant(spec: dict) -> Image.Image:
         draw.text((MARGIN, y), spec["note"], font=note_font, fill=MUTED + (255,))
         y += note_font.size + 30
 
-    # Bottom block: the two answers, each over its season rank.
-    answers = spec["answers"]
-    _, _, answers_h = answer_sizes(answers)
-    half = (COLUMN - 40) / 2
-    ranks = [a["rank"] for a in answers if "rank" in a]
-    rank_font = load_font(SANS_500, min((fit(SANS_500, r, 20, half, 14).size for r in ranks), default=20))
-    rank_h = 10 + rank_font.size if ranks else 0
-    answers_y = H - MARGIN - answers_h - rank_h
-    draw_answers(card, answers, answers_y)
-    for i, answer in enumerate(answers):
-        if "rank" in answer:
-            draw.text((MARGIN + i * (half + 40), answers_y + answers_h + 10), answer["rank"],
-                      font=rank_font, fill=INK + (255,))
+    # Bottom block: the two answers, each over its season rank, or a pair's
+    # rows.
+    if "pair" in spec:
+        answers_y = H - MARGIN - 34 - PAIR_ROW_H * len(spec["pair"][0]["rows"])
+        draw_pair(card, spec["pair"], answers_y)
+    else:
+        answers = spec["answers"]
+        _, _, answers_h = answer_sizes(answers)
+        half = (COLUMN - 40) / 2
+        ranks = [a["rank"] for a in answers if "rank" in a]
+        rank_font = load_font(SANS_500, min((fit(SANS_500, r, 20, half, 14).size for r in ranks), default=20))
+        rank_h = 10 + rank_font.size if ranks else 0
+        answers_y = H - MARGIN - answers_h - rank_h
+        draw_answers(card, answers, answers_y)
+        for i, answer in enumerate(answers):
+            if "rank" in answer:
+                draw.text((MARGIN + i * (half + 40), answers_y + answers_h + 10), answer["rank"],
+                          font=rank_font, fill=INK + (255,))
 
     # The plot between them: the vertical axis's words above, the
     # horizontal's and the legend beneath.
@@ -323,9 +417,10 @@ def compose_quadrant(spec: dict) -> Image.Image:
     layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
     mid_x, mid_y = (left + right) / 2, (top + bottom) / 2
-    east, north = (side == "up" for side in spec["corner"].split("-"))
-    lit = [mid_x if east else left, top if north else mid_y, right if east else mid_x, mid_y if north else bottom]
-    ld.rectangle(lit, fill=ACCENT + (26,))
+    for corner in spec["lit"]:
+        east, north = (side == "up" for side in corner.split("-"))
+        ld.rectangle([mid_x if east else left, top if north else mid_y,
+                      right if east else mid_x, mid_y if north else bottom], fill=ACCENT + (26,))
     ld.rectangle([left, top, right, bottom], outline=INK + (50,), width=2)
     ld.line([(mid_x, top), (mid_x, bottom)], fill=INK + (90,), width=2)
     ld.line([(left, mid_y), (right, mid_y)], fill=INK + (90,), width=2)
@@ -333,21 +428,24 @@ def compose_quadrant(spec: dict) -> Image.Image:
     # Symmetric about zero, with GameQuadrant's floors and headroom.
     x_max = max(0.1, *(abs(d["x"]) for d in spec["dots"])) * 1.15
     y_max = max(0.3, *(abs(d["y"]) for d in spec["dots"])) * 1.1
+    placed = []
     for dot in sorted(spec["dots"], key=lambda d: d["tonight"]):  # this game on top
         px = mid_x + dot["x"] / x_max * (right - left) / 2
         py = mid_y - dot["y"] / y_max * (bottom - top) / 2
+        placed.append((px, py, dot))
         r = 17 if dot["tonight"] else 9
         fill = ACCENT + (255,) if dot["tonight"] else MUTED + (190,)
         ld.ellipse([px - r, py - r, px + r, py + r], fill=fill, outline=BG + (255,), width=2)
         if dot["tonight"]:
             ld.ellipse([px - r - 7, py - r - 7, px + r + 7, py + r + 7], outline=INK + (255,), width=3)
+    draw_dot_labels(layer, placed, (left, top, right, bottom))
     card.alpha_composite(layer)
 
     corner_font = load_font(SANS_500, 21)
     for key, label in spec["corners"].items():
         is_east, is_north = (side == "up" for side in key.split("-"))
         draw.text((right - 16 if is_east else left + 16, top + 12 if is_north else bottom - 12), label,
-                  font=corner_font, fill=(INK if key == spec["corner"] else MUTED) + (255,),
+                  font=corner_font, fill=(INK if key in spec["lit"] else MUTED) + (255,),
                   anchor=("r" if is_east else "l") + ("a" if is_north else "d"))
 
     # Beneath: the legend at the left, the horizontal axis's words at the right.
