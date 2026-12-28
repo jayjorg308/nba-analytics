@@ -68,7 +68,7 @@ import { parseTeamSeasonIndex } from '../src/domain/teamSeasonIndex'
 import { parseTeamShotPayload } from '../src/domain/teamShotPayload'
 import { displayGapUnits, formatClock, formatPeriod, formatPps2, formatSignedGap } from '../src/format'
 import { SCAFFOLD_SENTINEL } from '../src/heroes/authoring'
-import { CORNER_LABELS, makingAnswer, QUESTIONS, rankLine, selectionAnswer } from '../src/teams/computedCopy'
+import { CORNER_LABELS, makingAnswer, makingRankLine, QUESTIONS, selectionAnswer, selectionRankLine } from '../src/teams/computedCopy'
 import { REPORT_COPY } from '../src/teams/copy'
 import { gamePhotoOf } from '../src/teams/gamePhotos'
 import { publishedSeasons, TEAMS_ROOT } from '../src/teams/published'
@@ -314,7 +314,10 @@ if (quadrantArg) {
     answers: answersOf(card.answers).map((a, i) => ({
       ...a,
       ...(ranks !== null && {
-        rank: i === 0 ? rankLine('selection', ranks.selection, ranks.games) : rankLine('making', ranks.making, ranks.games),
+        rank:
+          i === 0
+            ? selectionRankLine(ranks.selection, ranks.games)
+            : makingRankLine(report.tonight.metrics.making.makingPpsDelta!, ranks.making, ranks.games),
       }),
     })),
     dots: report.dots.map(point),

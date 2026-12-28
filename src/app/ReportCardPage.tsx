@@ -38,10 +38,11 @@ import {
 import {
   AUTHORED,
   makingAnswer,
+  makingRankLine,
   nightTitle,
   QUESTIONS,
-  rankLine,
   selectionAnswer,
+  selectionRankLine,
 } from '../teams/computedCopy'
 import { REPORT_COPY } from '../teams/copy'
 import type { TeamConfig } from '../teams/registry'
@@ -329,7 +330,7 @@ function Answers({ card, gaps }: { card: ReportCard; gaps: { selection: number; 
             {priced}
           </>
         }
-        rank={card.ranks ? rankLine('selection', card.ranks.selection, card.ranks.games) : null}
+        rank={card.ranks ? selectionRankLine(card.ranks.selection, card.ranks.games) : null}
       />
       <Answer
         question={QUESTIONS.making}
@@ -342,7 +343,7 @@ function Answers({ card, gaps }: { card: ReportCard; gaps: { selection: number; 
             {priced}
           </>
         }
-        rank={card.ranks ? rankLine('making', card.ranks.making, card.ranks.games) : null}
+        rank={card.ranks ? makingRankLine(m.making.makingPpsDelta!, card.ranks.making, card.ranks.games) : null}
       />
       {(heaves > 0 || conflicts > 0) && <p className="answer-note">{REPORT_COPY.unpriced(heaves, conflicts)}</p>}
     </aside>

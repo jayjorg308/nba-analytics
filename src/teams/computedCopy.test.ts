@@ -17,12 +17,13 @@ import {
   MAKING_ANSWERS,
   MAKING_BAND_SCALE,
   makingAnswer,
+  makingRankLine,
   nightTitle,
   ordinal,
   QUESTIONS,
-  rankLine,
   SELECTION_ANSWERS,
   selectionAnswer,
+  selectionRankLine,
   TITLE_WORDS,
   titleOf,
 } from './computedCopy'
@@ -57,7 +58,9 @@ function everyRendering(): string[] {
     for (const m of Object.values(TITLE_WORDS.making)) out.push(titleOf(s, m))
   }
   for (const games of [10, 41, 82]) {
-    for (let rank = 1; rank <= games; rank++) out.push(rankLine('selection', rank, games), rankLine('making', rank, games))
+    for (let rank = 1; rank <= games; rank++) {
+      out.push(selectionRankLine(rank, games), makingRankLine(0.1, rank, games), makingRankLine(-0.1, rank, games))
+    }
   }
   return out
 }
@@ -105,11 +108,21 @@ describe('computed copy templates', () => {
     }
   })
 
-  it('count a rank from whichever end is nearer', () => {
-    expect(rankLine('selection', 1, 82)).toBe('most valuable diet of 82 games so far')
-    expect(rankLine('selection', 54, 82)).toBe('29th-least valuable diet of 82 games so far')
-    expect(rankLine('making', 82, 82)).toBe('furthest below expectation of 82 games so far')
-    expect(rankLine('making', 3, 41)).toBe('3rd-furthest above expectation of 41 games so far')
+  it('count a diet rank from whichever end is nearer', () => {
+    expect(selectionRankLine(1, 82)).toBe('most valuable diet of 82 games so far')
+    expect(selectionRankLine(54, 82)).toBe('29th-least valuable diet of 82 games so far')
+  })
+
+  it('count a making rank from the side of expectation the game landed on', () => {
+    expect(makingRankLine(-0.31, 82, 82)).toBe('furthest below expectation of 82 games so far')
+    expect(makingRankLine(0.28, 3, 41)).toBe('3rd-furthest above expectation of 41 games so far')
+    // The nearer end would put each of these on the wrong side (2026-12-27:
+    // the 12-26 Pacers card read "14th-furthest below expectation" at +0.03).
+    expect(makingRankLine(0.039, 19, 32)).toBe('19th-furthest above expectation of 32 games so far')
+    expect(makingRankLine(-0.023, 9, 17)).toBe('9th-furthest below expectation of 17 games so far')
+  })
+
+  it('spell the ordinals', () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101, 111].map(ordinal)).toEqual([
       '1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '22nd', '23rd', '101st', '111th',
     ])
