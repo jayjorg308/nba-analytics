@@ -2,14 +2,16 @@
 // plan): each committed game builds its card, and its two numbers equal its
 // quadrant dot's and its ledger row's AS DISPLAYED, the gaps of displayed
 // anchors (ADR-0023), so a reader who follows a link never sees a number
-// change. Ranks appear from the minimum game count on. Covers every team
+// change. Ranks appear from the minimum game count on, and a making rank
+// names the side of expectation its own number is on. Covers every team
 // season published on disk, registered or not (ADR-0091). Skips on clean
 // clones.
 
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { formatSignedGap } from '../format'
+import { displayGapUnits, formatSignedGap } from '../format'
+import { makingRankLine } from '../teams/computedCopy'
 import { publishedSeasons, TEAMS_ROOT as teamsRoot } from '../teams/published'
 import { TEAMS } from '../teams/registry'
 import type { ShotMetrics } from './aggregate'
@@ -48,6 +50,13 @@ describe.skipIf(published.length === 0)('deployed report cards', () => {
         expect(displayed(rows.get(g.gameId)!.metrics), g.slug).toEqual(shown)
         expect(card.dots, g.slug).toHaveLength(i + 1)
         expect(card.ranks === null, g.slug).toBe(i + 1 < SEASON_RANK_MIN_GAMES)
+        if (card.ranks !== null) {
+          const m = card.subject.metrics
+          const gap = displayGapUnits(m.making.actualPps, m.selection.playerDietExpectedPps, 2)!
+          const line = makingRankLine(m.making.makingPpsDelta!, card.ranks.making, card.ranks.games)
+          if (gap > 0) expect(line, g.slug).toContain('above expectation')
+          if (gap < 0) expect(line, g.slug).toContain('below expectation')
+        }
       })
     })
   }

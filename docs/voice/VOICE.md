@@ -186,7 +186,9 @@ first set was authored (2026-10-22):
   beats the precise "above-average shots that beat expectation".
 - **"Costly", not "tough".** The selection axis prices a diet; it never
   says how hard a shot was, and difficulty belongs to the contested family.
-- **Ranks place, never grade.** "Least valuable diet", not "worst".
+- **Ranks place, never grade.** "Least valuable diet", not "worst". A making
+  rank names the side of expectation the game landed on, even from the far
+  end of the season ("19th-furthest above expectation of 32").
 
 ## Vocabulary calls settled during the corpus build
 

@@ -139,19 +139,32 @@ export const CORNER_LABELS: Record<`${Direction}-${Direction}`, string> = {
   'down-down': 'costly shots that didn’t fall',
 }
 
-/** A season rank as words, counted from whichever end is nearer, so the
- * bottom half never reads "54th-best of 82". Value and expectation, never
- * best and worst: a rank places a game, it never grades one. */
+/** A season rank as words. Value and expectation, never best and worst: a
+ * rank places a game, it never grades one. */
 export const RANK_WORDS = {
   selection: { top: 'most valuable diet', bottom: 'least valuable diet' },
   making: { top: 'furthest above expectation', bottom: 'furthest below expectation' },
 } as const
 
-export function rankLine(kind: 'selection' | 'making', rank: number, games: number): string {
-  const fromTop = rank <= games - rank + 1
+function rankWords(words: { top: string; bottom: string }, rank: number, games: number, fromTop: boolean): string {
   const n = fromTop ? rank : games - rank + 1
-  const words = RANK_WORDS[kind][fromTop ? 'top' : 'bottom']
-  return `${n === 1 ? words : `${ordinal(n)}-${words}`} of ${games} games so far`
+  const phrase = fromTop ? words.top : words.bottom
+  return `${n === 1 ? phrase : `${ordinal(n)}-${phrase}`} of ${games} games so far`
+}
+
+/** Counted from whichever end is nearer, so the bottom half never reads
+ * "54th-most valuable of 82". Most and least compare the season's games
+ * with each other, so either end is true of any diet. */
+export function selectionRankLine(rank: number, games: number): string {
+  return rankWords(RANK_WORDS.selection, rank, games, rank <= games - rank + 1)
+}
+
+/** Counted from the side of expectation the game landed on, never the
+ * nearer end: "above" and "below" are claims about the gap itself, so a
+ * game at +0.03 ranked 19th of 32 is "19th-furthest above expectation",
+ * and "14th-furthest below" would be false. */
+export function makingRankLine(delta: number, rank: number, games: number): string {
+  return rankWords(RANK_WORDS.making, rank, games, delta >= 0)
 }
 
 export function ordinal(n: number): string {
