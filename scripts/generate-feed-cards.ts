@@ -16,12 +16,24 @@
 //   npm run cards:feed -- <game-slug> --player <player-slug> --highlight "Q4 0:01" --label "the game-winner"
 //   npm run cards:feed -- <game-slug> --player <player-slug> --answers values
 //   npm run cards:feed -- <game-slug> --quadrant [--title <text>] [--note <text>]
+//   npm run cards:feed -- <game-slug> [--player <player-slug>] [--quadrant] --with <earlier-game-slug>
 //
 // --quadrant draws the quadrant slide with the two answers beneath it and,
 // from SEASON_RANK_MIN_GAMES games, each one's season rank. --title is its
 // headline (the score by default) and --note the line under it; both are the
 // poster's own words, so nothing checks them but one case: a title that is
 // one of the quadrant's corner labels has to be the corner this game is in.
+//
+// --with pairs a second, earlier game of the same season (a back-to-back in
+// one post) on the slides that can carry two. On the quadrant both dots are
+// labeled, both corners lit, each question carries a row per game, and the
+// default title is the two scores. The season ranks stay off it: each game's
+// rank was counted among the games played by its own night, so the two do not
+// compare. On --player's slide the shots of both games share the court, a
+// color per game, under the two box lines summed. Its answers are the two
+// games pooled: each game's anchors at its own pre-game ruler (ADR-0089),
+// weighted by his attempts, so they are the sums divided (ADR-0004), never an
+// average of the two nights. Slide one and --diet stay this game's.
 //
 //   npm run cards:feed -- <game-slug> --diet
 //
@@ -46,7 +58,8 @@
 // Output: social-exports/games/<game-slug>.feed.png and, with --player,
 // <game-slug>.<family-name>-chart.feed.png (-values.feed.png or
 // -combined.feed.png with --answers), and with --quadrant,
-// <game-slug>.quadrant.feed.png, and with --diet, <game-slug>.diet.feed.png
+// <game-slug>.quadrant.feed.png, and with --diet, <game-slug>.diet.feed.png;
+// a paired slide's name opens <game-slug>.with-<earlier-game-slug>.
 // — GITIGNORED. Export artifacts a
 // person posts by hand, like cards:vertical and cards:panels: nothing on the
 // site references them and no build step requires them.
@@ -66,7 +79,15 @@ import { buildReportCard } from '../src/domain/reportCard'
 import type { GameDot } from '../src/domain/reportCard'
 import { parseTeamSeasonIndex } from '../src/domain/teamSeasonIndex'
 import { parseTeamShotPayload } from '../src/domain/teamShotPayload'
-import { displayGapUnits, formatClock, formatPeriod, formatPps2, formatSignedGap } from '../src/format'
+import {
+  displayGapUnits,
+  formatClock,
+  formatMatchup,
+  formatMonthDay,
+  formatPeriod,
+  formatPps2,
+  formatSignedGap,
+} from '../src/format'
 import { SCAFFOLD_SENTINEL } from '../src/heroes/authoring'
 import { CORNER_LABELS, makingAnswer, makingRankLine, QUESTIONS, selectionAnswer, selectionRankLine } from '../src/teams/computedCopy'
 import { REPORT_COPY } from '../src/teams/copy'
@@ -91,7 +112,7 @@ const FEED_QUESTIONS = {
 }
 
 const usage =
-  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]] [--quadrant [--title <text>] [--note <text>]] [--diet]'
+  'usage: npm run cards:feed -- <game-slug> [--player <player-slug> [--highlight <"Q4 0:01" | event id> --label <text>] [--answers verdict|values|combined]] [--quadrant [--title <text>] [--note <text>]] [--with <earlier-game-slug>] [--diet]'
 
 function fail(message: string): never {
   console.error(message)
@@ -109,7 +130,7 @@ for (let i = 0; i < argv.length; i++) {
       flags.set(name, '')
       continue
     }
-    if (!['player', 'highlight', 'label', 'answers', 'title', 'note'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
+    if (!['player', 'highlight', 'label', 'answers', 'title', 'note', 'with'].includes(name)) fail(`unknown flag ${a}\n${usage}`)
     const value = argv[++i]
     if (value === undefined || value.startsWith('--')) fail(`${a} needs a value\n${usage}`)
     flags.set(name, value)
@@ -133,6 +154,9 @@ if (flags.has('answers') && playerArg === undefined) fail(`--answers needs --pla
 const quadrantArg = flags.has('quadrant')
 const dietArg = flags.has('diet')
 if ((flags.has('title') || flags.has('note')) && !quadrantArg) fail(`--title and --note need --quadrant\n${usage}`)
+const withArg = flags.get('with')
+if (withArg !== undefined && !quadrantArg && playerArg === undefined) fail(`--with needs --quadrant or --player\n${usage}`)
+if (withArg !== undefined && highlightArg !== undefined) fail(`--highlight names a shot of one game, so it does not go with --with\n${usage}`)
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf-8')) as unknown
 
@@ -171,6 +195,24 @@ const answersOf = (answers: { number: string; words: string }[]) =>
     words: answers[i].words,
   }))
 
+// --with's game: an earlier one of the same published season.
+const seasonGames = parseTeamSeasonIndex(readJson(path.join(root, season, 'index.json'))).games
+const seasonRow = seasonGames.findIndex((g) => g.slug === gameSlugArg)
+const earlier = withArg === undefined ? undefined : seasonGames.slice(0, seasonRow).find((g) => g.slug === withArg)
+if (withArg !== undefined && earlier === undefined) {
+  fail(`${withArg} is not an earlier ${team.name} game of ${season} than ${gameSlugArg}; name the later game first`)
+}
+const earlierGame = earlier === undefined ? undefined : findGame(earlier.slug).game
+const matchup = (g: { opponent: string; home: boolean }) => formatMatchup(g.opponent, g.home)
+// The games a slide that can carry two draws, in the order they were played.
+const paired = earlier === undefined ? [seasonGames[seasonRow]] : [earlier, seasonGames[seasonRow]]
+const pairedOut = `${OUT_DIR}/${gameSlugArg}${earlier === undefined ? '' : `.with-${earlier.slug}`}`
+// A pair names both games, yearless: they share one stated season.
+const pairedKicker =
+  earlier === undefined
+    ? card.kicker
+    : [team.name, ...paired.map((g) => `${formatMonthDay(g.gameDate)} ${matchup(g)}`)].join(' · ')
+
 const specs: object[] = []
 
 // Slide one needs the game's photograph, authored (ADR-0094). Without one
@@ -206,21 +248,39 @@ if (playerArg !== undefined) {
           payload: parseTeamShotPayload(readJson(path.join(root, `${priorSeason}.json`))),
         }
       : undefined
-  const night = buildPlayersNight(playerArg, game, index, payload, prior)
-  if (night === null) {
-    const names = game.sides[0].players.map((p) => playerSlug(p.name)).join(', ')
-    fail(`${playerArg} has no box line for ${team.name} in ${gameSlugArg}: ${names}`)
+  const nightOf = (g: GamePayload, slug: string) => {
+    const night = buildPlayersNight(playerArg, g, index, payload, prior)
+    if (night === null) {
+      const names = g.sides[0].players.map((p) => playerSlug(p.name)).join(', ')
+      return fail(`${playerArg} has no box line for ${team.name} in ${slug}: ${names}`)
+    }
+    const m = night.metrics
+    if (m === null || night.evalAttempts === 0) return fail(`${night.player.name} has no priced shot in ${slug}: no answers to draw`)
+    const anchors = {
+      worth: m.selection.playerDietExpectedPps!,
+      league: m.selection.leagueDietExpectedPps!,
+      scored: m.making.actualPps!,
+    }
+    return { night, anchors }
   }
-  const m = night.metrics
-  if (m === null || night.evalAttempts === 0) fail(`${night.player.name} has no priced shot in ${gameSlugArg}: no answers to draw`)
+  const tonight = nightOf(game, gameSlugArg)
+  const { night } = tonight
+  const nights = earlierGame === undefined ? [tonight] : [nightOf(earlierGame, earlier!.slug), tonight]
+  const total = (f: (n: PlayersNight) => number) => nights.reduce((a, n) => a + f(n.night), 0)
+  // Both games' points over both games' attempts; one game's are its own.
+  const pooled = (key: keyof typeof tonight.anchors) =>
+    nights.length === 1
+      ? tonight.anchors[key]
+      : nights.reduce((a, n) => a + n.night.evalAttempts * n.anchors[key], 0) / total((n) => n.evalAttempts)
+  const his = { worth: pooled('worth'), league: pooled('league'), scored: pooled('scored') }
   // The displayed gaps license the words (ADR-0023): displayedGaps's
   // arithmetic (src/app/reportCardDisplay.ts, which is not node-safe), as
   // gameCardSpec repeats it.
   const gaps = {
-    selection: displayGapUnits(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2)! / 100,
-    making: displayGapUnits(m.making.actualPps, m.selection.playerDietExpectedPps, 2)! / 100,
+    selection: displayGapUnits(his.worth, his.league, 2)! / 100,
+    making: displayGapUnits(his.scored, his.worth, 2)! / 100,
   }
-  const l = night.line
+  const l = (key: 'points' | 'fgm' | 'fga' | 'tpm' | 'tpa' | 'ftm' | 'fta' | 'reb' | 'ast') => total((n) => n.line[key])
   // The family name keeps the file beside slide one readable
   // (2026-12-12-den.sensabaugh-chart.feed.png).
   const family = playerSlug(night.player.name.split(/\s+/).slice(1).join(' ')) || night.player.slug
@@ -229,14 +289,14 @@ if (playerArg !== undefined) {
   // reader who subtracts them gets the gaps the verdict slide shows. The
   // league's average shot stays on the slide: without it the first number
   // has nothing to be read against (ADR-0002).
-  const worth = formatPps2(m.selection.playerDietExpectedPps)
+  const worth = formatPps2(his.worth)
   const valueAnswers = [
     {
       question: 'His shots were worth',
       number: worth,
-      words: `points per shot, league average ${formatPps2(m.selection.leagueDietExpectedPps)}`,
+      words: `points per shot, league average ${formatPps2(his.league)}`,
     },
-    { question: 'He scored', number: formatPps2(m.making.actualPps), words: 'points per shot' },
+    { question: 'He scored', number: formatPps2(his.scored), words: 'points per shot' },
   ]
   // combined: each value with its gap, the gap's reference named beneath.
   // The second's reference is the first's value: what league shooting
@@ -244,21 +304,21 @@ if (playerArg !== undefined) {
   const combinedAnswers = [
     {
       ...valueAnswers[0],
-      gap: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
+      gap: formatSignedGap(his.worth, his.league, 2),
     },
     {
       ...valueAnswers[1],
-      gap: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
+      gap: formatSignedGap(his.scored, his.worth, 2),
       words: `points per shot, league ${worth} on the same shots`,
     },
   ]
   const verdictAnswers = answersOf([
     {
-      number: formatSignedGap(m.selection.playerDietExpectedPps, m.selection.leagueDietExpectedPps, 2),
+      number: formatSignedGap(his.worth, his.league, 2),
       words: selectionAnswer(gaps.selection),
     },
     {
-      number: formatSignedGap(m.making.actualPps, m.selection.playerDietExpectedPps, 2),
+      number: formatSignedGap(his.scored, his.worth, 2),
       words: makingAnswer(gaps.making),
     },
   ])
@@ -266,13 +326,16 @@ if (playerArg !== undefined) {
   specs.push({
     kind: 'chart',
     slug: `${gameSlugArg}/${night.player.slug}`,
-    out: `${OUT_DIR}/${gameSlugArg}.${family}-${answerStyle === 'verdict' ? 'chart' : answerStyle}.feed.png`,
-    kicker: card.kicker,
+    out: `${pairedOut}.${family}-${answerStyle === 'verdict' ? 'chart' : answerStyle}.feed.png`,
+    kicker: pairedKicker,
     name: night.player.name,
     // The night page's line, less the score (slide one's) and the minutes.
-    line: `${l.points} pts · ${l.fgm}–${l.fga} FG · ${l.tpm}–${l.tpa} 3P · ${l.ftm}–${l.fta} FT · ${l.reb} reb · ${l.ast} ast`,
+    line: `${l('points')} pts · ${l('fgm')}–${l('fga')} FG · ${l('tpm')}–${l('tpa')} 3P · ${l('ftm')}–${l('fta')} FT · ${l('reb')} reb · ${l('ast')} ast`,
     answers,
-    shots: night.shots.map((s) => ({ x: s.locX, y: s.locY, made: s.made })),
+    shots: nights.flatMap((n, i) =>
+      n.night.shots.map((s) => ({ x: s.locX, y: s.locY, made: s.made, ...(nights.length > 1 && { game: i }) })),
+    ),
+    ...(nights.length > 1 && { games: paired.map(matchup) }),
     ...(highlightArg !== undefined && {
       highlight: { ...shotXY(highlightedShot(night, highlightArg)), label: labelArg },
     }),
@@ -285,19 +348,25 @@ if (quadrantArg) {
     parseTeamSeasonIndex(readJson(path.join(root, season, 'index.json'))),
     parseTeamShotPayload(readJson(path.join(root, `${season}.json`))),
   )
-  // The dots plot the raw deltas, as GameQuadrant does, and the corner is
-  // the one the dot is drawn in.
+  // The dots plot the raw deltas, as GameQuadrant does, and a corner is the
+  // one its dot is drawn in. --with's game is one of the dots already drawn.
+  const lit = report.dots.filter((d) => paired.some((g) => g.gameId === d.gameId))
   const point = (d: GameDot) => ({
     x: d.metrics.selection.selectionDelta!,
     y: d.metrics.making.makingPpsDelta!,
-    tonight: d.gameId === report.tonight.gameId,
+    tonight: lit.some((g) => g.gameId === d.gameId),
+    ...(earlier !== undefined && lit.some((g) => g.gameId === d.gameId) && { label: matchup(d) }),
   })
-  const at = point(report.tonight)
-  const corner = `${at.x >= 0 ? 'up' : 'down'}-${at.y >= 0 ? 'up' : 'down'}` as const
-  const title = flags.get('title') ?? card.score
+  const cornerOf = (d: GameDot) => {
+    const at = point(d)
+    return `${at.x >= 0 ? 'up' : 'down'}-${at.y >= 0 ? 'up' : 'down'}` as const
+  }
+  const earlierCard = earlierGame === undefined ? undefined : gameCardSpec(team, earlierGame, earlier!.slug)
+  const title = flags.get('title') ?? (earlierCard === undefined ? card.score : `${earlierCard.score}, ${card.score}`)
   const named = Object.values(CORNER_LABELS).find((l) => l.toLowerCase() === title.trim().toLowerCase().replace(/'/g, '’'))
-  if (named !== undefined && named !== CORNER_LABELS[corner]) {
-    fail(`${gameSlugArg} is in the corner "${CORNER_LABELS[corner]}", not "${named}"`)
+  for (const g of lit) {
+    const label = CORNER_LABELS[cornerOf(g)]
+    if (named !== undefined && named !== label) fail(`${g.slug} is in the corner "${label}", not "${named}"`)
   }
   const { ranks } = report
   // The slide has no glossary beside it and the font has no arrows: the
@@ -307,10 +376,21 @@ if (quadrantArg) {
   specs.push({
     kind: 'quadrant',
     slug: `${gameSlugArg}/quadrant`,
-    out: `${OUT_DIR}/${gameSlugArg}.quadrant.feed.png`,
-    kicker: card.kicker,
+    out: `${pairedOut}.quadrant.feed.png`,
+    kicker: pairedKicker,
     title,
     note: flags.get('note'),
+    // A pair's rows, the earlier game first, each its own card's answer.
+    ...(earlierCard !== undefined && {
+      pair: answersOf(card.answers).map(({ question }, i) => ({
+        question,
+        rows: [earlierCard, card].map((c, j) => ({
+          game: matchup(paired[j]),
+          number: c.answers[i].number,
+          words: c.answers[i].words,
+        })),
+      })),
+    }),
     answers: answersOf(card.answers).map((a, i) => ({
       ...a,
       ...(ranks !== null && {
@@ -322,9 +402,9 @@ if (quadrantArg) {
     })),
     dots: report.dots.map(point),
     corners: CORNER_LABELS,
-    corner,
+    lit: [...new Set(lit.map(cornerOf))],
     axes: { x: axis(REPORT_COPY.xAxis), y: axis(REPORT_COPY.yAxis) },
-    legend: { tonight: REPORT_COPY.legendTonight, season: REPORT_COPY.legendSeason(season) },
+    legend: { tonight: earlier === undefined ? REPORT_COPY.legendTonight : 'these two games', season: REPORT_COPY.legendSeason(season) },
   })
 }
 
