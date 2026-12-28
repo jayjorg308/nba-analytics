@@ -256,6 +256,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '79% 40%',
     imagePositionWide: '60% 15%',
   },
+  '2026-12-27-sac': {
+    imagePath: 'img/games/2026-12-27-sac.jpg',
+    imageAlt: 'Ace Bailey rises for a jumper over a Sacramento defender, in the white Jazz number 19 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '52% 40%',
+    imagePositionWide: '50% 5%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
