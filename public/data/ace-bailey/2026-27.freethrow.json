@@ -4,13 +4,13 @@
     "player": "Ace Bailey",
     "playerId": 1642846,
     "season": "2026-27",
-    "dataThrough": "2026-12-23",
-    "gamesIncluded": 31,
-    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-25T063008.json",
-    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-25T063008.json",
-    "leagueTotalsPullDate": "2026-12-25",
-    "seasonFga": 373,
-    "seasonPoints": 458,
+    "dataThrough": "2026-12-27",
+    "gamesIncluded": 33,
+    "sourceShotPayload": "data/derived/ace-bailey/2026-27/2026-12-29T063009.json",
+    "sourceLeagueTotals": "data/raw/_league/2026-27/totals/2026-12-29T063009.json",
+    "leagueTotalsPullDate": "2026-12-29",
+    "seasonFga": 402,
+    "seasonPoints": 490,
     "seasonFtm": 36,
     "seasonFta": 47,
     "technicalFtm": 0,
@@ -29,8 +29,8 @@
       "clearPath": 0,
       "fouledDuringMake": 0
     },
-    "gamesExpected": 31,
-    "gamesLoaded": 31,
+    "gamesExpected": 33,
+    "gamesLoaded": 33,
     "sourceGames": [
       {
         "gameId": "0022600028",
@@ -176,6 +176,16 @@
         "gameId": "0022600429",
         "playByPlayPullDate": "2026-12-23",
         "boxScorePullDate": "2026-12-23"
+      },
+      {
+        "gameId": "0022600440",
+        "playByPlayPullDate": "2026-12-26",
+        "boxScorePullDate": "2026-12-26"
+      },
+      {
+        "gameId": "0022600451",
+        "playByPlayPullDate": "2026-12-27",
+        "boxScorePullDate": "2026-12-27"
       },
       {
         "gameId": "0022601206",
@@ -426,9 +436,9 @@
     }
   ],
   "leagueBaseline": {
-    "ftm": 16883,
-    "fta": 21690,
-    "fga": 79002,
-    "points": 101789
+    "ftm": 17848,
+    "fta": 22925,
+    "fga": 83332,
+    "points": 107319
   }
 }
