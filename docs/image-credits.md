@@ -1075,3 +1075,32 @@ holding the ball at his waist), shows no opponent to settle its game.
   for 31:40. The defender is unnamed. The counter agrees, following the
   12-26 photograph's `ZMR06633`. No game clock is in frame, so no shot is
   matched.
+
+The photo finder listed one team frame for 12-30 at the 06:30 session of
+2026-12-31, and a rerun by hand that day listed the same one. Pulled
+2026-12-31 by `game:photo` and retained in
+`data/game-sources/2026-12-30-nyk.jpg`; the record carries an empty credit
+and the file no embedded metadata, so it is credited "photograph via the
+Utah Jazz".
+
+- `public/img/games/2026-12-30-nyk.jpg`, Svi Mykhailiuk (10, white) from
+  behind, holding his follow-through with both arms up and his wrist
+  dropped, a New York defender (11, blue with orange trim) at the right
+  edge with one hand up toward him, and the bench and the crowd beyond:
+  the header of the Jazz's 12-30 recap, posted 12-31 05:26 UTC,
+  `cdn.nba.com/teams/uploads/sites/1610612762/2026/12/ZMR00699.jpg`
+  (5000x3328 as served; the record says 5879x3913). **The game is verified
+  by the opponent, the venue, and the player**: the defender's jersey reads
+  NEW YORK, and the crowd in Jazz purple and the purple sideline are the
+  home floor's. 12-30 is New York's only visit so far in 2026-27 (12-23 was
+  at New York, where the Knicks wore navy and black stripes), and the Jazz
+  played no New York preseason game (Denver home and away, San Antonio at
+  home, Phoenix away). His back hides the patch that dates the other
+  frames, but the one look-alike, 2026-03-11 at home (0022500949), is ruled
+  out by its box score, which lists Mykhailiuk "DNP - Coach's Decision",
+  and the white jersey of this mountain design came with the 2025-26
+  rebrand, so no earlier visit can be the frame. He is named by his
+  nameplate and the roster's 10, and the box score has him on the floor for
+  26:58. The defender's 11 is Jalen Brunson's (38:56); the alt text leaves
+  him "a New York defender", the house form. No game clock is in frame, so
+  no shot is matched.
