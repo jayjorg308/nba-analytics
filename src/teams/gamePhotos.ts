@@ -263,6 +263,13 @@ export const GAME_PHOTOS: Readonly<Record<string, GamePhoto>> = {
     imagePosition: '52% 40%',
     imagePositionWide: '50% 5%',
   },
+  '2026-12-30-nyk': {
+    imagePath: 'img/games/2026-12-30-nyk.jpg',
+    imageAlt: 'Svi Mykhailiuk holds his follow-through as a New York defender reaches up to contest the shot, in the white Jazz number 10 jersey',
+    imageCredit: 'photograph via the Utah Jazz',
+    imagePosition: '44% 40%',
+    imagePositionWide: '82% 30%',
+  },
 }
 
 export function gamePhotoOf(slug: string): GamePhoto | undefined {
